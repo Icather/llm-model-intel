@@ -403,7 +403,7 @@
    "open_weights": 0,
    "license": "Proprietary",
    "is_latest": 0,
-   "notes": "OpenAI 旗舰三档 Sol/Terra/Luna 中的旗舰档 Sol。AA 智能指数 59；Arena Code Elo 1619；上下文 1.05M。promo 价 $4/$20 至 2026-11-21（list $5/$30）。 2026-09-23 库外事件（不入池）：OpenAI 9/22 同发 **GPT-6 Sol / GPT-6 Luna**（基于 GPT-6 Astra 技术下放）——Sol 定位复杂专业工作/编码/智能体，**$2/$10（较 GPT-5.6 Sol 促销价下调 50%）**；Luna 主打速度与高频低成本，**$0.10/$0.50**，免费版与 Go 用户可在桌面端体验；均已上线 ChatGPT Work、Codex 与 API。llm-stats 2026-09-23 板期 GPT-6 Sol 记 49.4/45.6/35.8/36.7（#21）。库内 gpt-5.6-sol 因整组重标定降至 54.4/53.2/45.5/40.6（原 54.9/54.0/46.0/41.2）。\n2026-09-23 扩池：OpenAI **GPT-6 Sol（$2/$10）已纳入本库评分**（llm-stats 49.4/45.6/35.8/36.7）——**定价腰斩但综合能力低于本行（54.4）**，属价格下放而非换代上位。本行 is_latest 维持 1（两者价位不同、同代并存），仅在定位列标注被反超。 2026-09-27 复核 llm-stats 全量榜：可见 top-30 内 22 个在库模型四维与 9/23 板期逐值一致（Claude Opus 5.5 59.7/57.8/51.7/44.5、GPT-6 Astra 59.5/57.3/49.0/45.9），按 9/12 固化判据不做整组刷新。 2026-09-27 复核 vals.ai SWE-bench Verified：榜期仍为 9/1/2026，本库 13 行逐值未变。 2026-09-28 复核 llm-stats 全量榜：可见 top-30 内 22 个在库模型四维仍与 9/23 板期逐值一致（Claude Opus 5.5 59.7/57.8/51.7/44.5、GPT-6 Astra 59.5/57.3/49.0/45.9、Kimi K3 52.5/51.3/42.3/38.3），按 9/12 固化判据不做整组刷新。**这是 9/23 建板以来的第四次读取（9/23、9/25、9/27、9/28），四次全部逐值相同。** 2026-09-28 复核 vals.ai SWE-bench Verified：榜期仍为 9/1/2026，本库 13 行逐值未变。 2026-09-30 复核 llm-stats 全量榜：**本日发生第二次实质重标定**（9/22 Opus 5.5 入场后的第一次），触发因素为 9/28 Claude Sonnet 5.5（58.0）与 9/29 GPT-6.1 Sol（52.0）双双空降顶部。可见 top-30 内 20 个在库模型中 18 个下移 0.1~0.7（Claude Fable 5.1 Overall 54.5→53.8、Grok 4.7 48.0→47.5、GPT-6 Sol 49.4→49.0），而 **Claude Opus 5.5 逆势上行 59.7→60.3**（Reasoning 57.8→58.4）。按 9/12 固化判据「实读 ≠ 现存快照即整组刷新」执行：删 80 行 @2026-09-23 / 插 80 行 @2026-09-30。⚠️ 库外新模型 Sonnet 5.5 / GPT-6.1 Sol **只记档不入池**（境外厂商不主动扩池）。 2026-09-30 复核 vals.ai SWE-bench Verified：榜期仍为 9/1/2026，本库 13 行逐值未变。 2026-10-11 复核 llm-stats：53.5/52.6/43.7/39.3（−0.6）。⚠️ 10/7 起 ChatGPT 中该模型已被 GPT-6 Sol（October）替换，API 侧 $4/$20 促销价未变。 2026-10-14 复核 llm-stats：53.5/52.7/43.3/39.2（Overall 持平）。API $4/$20 未变。 2026-10-18 复核 llm-stats：53.5/52.6/43.7/39.3（Overall 持平）；API $4/$20 未变，全站第 8。 2026-10-21 复核 llm-stats：53.2/52.6/42.4/39.1（Coding −1.3），全站第 9。⚠️ llm-stats 价格列记 $5/$30，与官方 $4/$20 不一致（疑为含推理档的聚合口径），库内仍取官方价。 ⚠️ 2026-11-08 待核实：llm-stats 把本模型标为 $5 输入 / $30 输出，而库内 INTL 行为 $4/$20（9/22 口径，当时 GPT-6 Sol 上市即对标的「GPT-5.6 促销价」）。本周（11/2–11/6）官方调价清单仅含 GPT-6 Cyber、GPT-Image-2.6、Gemini Omni 1.2 Flash、Opus 4.8 fast mode 下线、xAI 图像改名，**无 GPT-5.6 Sol** → 按「官方源才算调价」纪律暂不改价格行，差异记为第三方读数口径问题。 ⚠️ 2026-11-11 待核实（连续第二次）：llm-stats 仍标 $5 输入 / $30 输出，库内 INTL 行为 $4/$20（9/22 口径）。本周（11/9–11/11）未见任何 OpenAI 官方调价公告 → 继续按「官方源才算调价」纪律不动价格行。"
+   "notes": "OpenAI 旗舰三档 Sol/Terra/Luna 中的旗舰档 Sol。AA 智能指数 59；Arena Code Elo 1619；上下文 1.05M。promo 价 $4/$20 至 2026-11-21（list $5/$30）。 2026-09-23 库外事件（不入池）：OpenAI 9/22 同发 **GPT-6 Sol / GPT-6 Luna**（基于 GPT-6 Astra 技术下放）——Sol 定位复杂专业工作/编码/智能体，**$2/$10（较 GPT-5.6 Sol 促销价下调 50%）**；Luna 主打速度与高频低成本，**$0.10/$0.50**，免费版与 Go 用户可在桌面端体验；均已上线 ChatGPT Work、Codex 与 API。llm-stats 2026-09-23 板期 GPT-6 Sol 记 49.4/45.6/35.8/36.7（#21）。库内 gpt-5.6-sol 因整组重标定降至 54.4/53.2/45.5/40.6（原 54.9/54.0/46.0/41.2）。\n2026-09-23 扩池：OpenAI **GPT-6 Sol（$2/$10）已纳入本库评分**（llm-stats 49.4/45.6/35.8/36.7）——**定价腰斩但综合能力低于本行（54.4）**，属价格下放而非换代上位。本行 is_latest 维持 1（两者价位不同、同代并存），仅在定位列标注被反超。 2026-09-27 复核 llm-stats 全量榜：可见 top-30 内 22 个在库模型四维与 9/23 板期逐值一致（Claude Opus 5.5 59.7/57.8/51.7/44.5、GPT-6 Astra 59.5/57.3/49.0/45.9），按 9/12 固化判据不做整组刷新。 2026-09-27 复核 vals.ai SWE-bench Verified：榜期仍为 9/1/2026，本库 13 行逐值未变。 2026-09-28 复核 llm-stats 全量榜：可见 top-30 内 22 个在库模型四维仍与 9/23 板期逐值一致（Claude Opus 5.5 59.7/57.8/51.7/44.5、GPT-6 Astra 59.5/57.3/49.0/45.9、Kimi K3 52.5/51.3/42.3/38.3），按 9/12 固化判据不做整组刷新。**这是 9/23 建板以来的第四次读取（9/23、9/25、9/27、9/28），四次全部逐值相同。** 2026-09-28 复核 vals.ai SWE-bench Verified：榜期仍为 9/1/2026，本库 13 行逐值未变。 2026-09-30 复核 llm-stats 全量榜：**本日发生第二次实质重标定**（9/22 Opus 5.5 入场后的第一次），触发因素为 9/28 Claude Sonnet 5.5（58.0）与 9/29 GPT-6.1 Sol（52.0）双双空降顶部。可见 top-30 内 20 个在库模型中 18 个下移 0.1~0.7（Claude Fable 5.1 Overall 54.5→53.8、Grok 4.7 48.0→47.5、GPT-6 Sol 49.4→49.0），而 **Claude Opus 5.5 逆势上行 59.7→60.3**（Reasoning 57.8→58.4）。按 9/12 固化判据「实读 ≠ 现存快照即整组刷新」执行：删 80 行 @2026-09-23 / 插 80 行 @2026-09-30。⚠️ 库外新模型 Sonnet 5.5 / GPT-6.1 Sol **只记档不入池**（境外厂商不主动扩池）。 2026-09-30 复核 vals.ai SWE-bench Verified：榜期仍为 9/1/2026，本库 13 行逐值未变。 2026-10-11 复核 llm-stats：53.5/52.6/43.7/39.3（−0.6）。⚠️ 10/7 起 ChatGPT 中该模型已被 GPT-6 Sol（October）替换，API 侧 $4/$20 促销价未变。 2026-10-14 复核 llm-stats：53.5/52.7/43.3/39.2（Overall 持平）。API $4/$20 未变。 2026-10-18 复核 llm-stats：53.5/52.6/43.7/39.3（Overall 持平）；API $4/$20 未变，全站第 8。 2026-10-21 复核 llm-stats：53.2/52.6/42.4/39.1（Coding −1.3），全站第 9。⚠️ llm-stats 价格列记 $5/$30，与官方 $4/$20 不一致（疑为含推理档的聚合口径），库内仍取官方价。 ⚠️ 2026-11-08 待核实：llm-stats 把本模型标为 $5 输入 / $30 输出，而库内 INTL 行为 $4/$20（9/22 口径，当时 GPT-6 Sol 上市即对标的「GPT-5.6 促销价」）。本周（11/2–11/6）官方调价清单仅含 GPT-6 Cyber、GPT-Image-2.6、Gemini Omni 1.2 Flash、Opus 4.8 fast mode 下线、xAI 图像改名，**无 GPT-5.6 Sol** → 按「官方源才算调价」纪律暂不改价格行，差异记为第三方读数口径问题。 ⚠️ 2026-11-11 待核实（连续第二次）：llm-stats 仍标 $5 输入 / $30 输出，库内 INTL 行为 $4/$20（9/22 口径）。本周（11/9–11/11）未见任何 OpenAI 官方调价公告 → 继续按「官方源才算调价」纪律不动价格行。 ｜**2026-11-29 复核（退役日程 + 价格挂账第 3 次）**：OpenAI **2026-11-26 官宣 GPT-5.6 Sol / GPT-5.6 Terra 于 12-23 下线**，GPT-6.2 Sol 顶替聊天默认位（GPT-6.2 系列 11/17 发布，API 价维持 $2/$10）——**属日程事件**，本行 `is_latest` 已为 0，分数与价格行均不动。今日直读 OpenAI 官方定价页：主价目**已不再列出 GPT-5.6 系列**（现列 6.2 Astra $8/$40、6.2 Sol $2/$10、6.1 Terra $1/$5、6 Luna $0.10/$0.50），**因此 $4/$20 与 llm-stats 的 $5/$30 之争已无法从主价目页判定** —— 官方历史价目页需登录，故保持库内 $4/$20 并继续挂账；退役后本行转历史代，价格差异对选型不再有影响。"
   },
   {
    "id": "claude-opus-5",
@@ -1066,7 +1066,7 @@
    "open_weights": 0,
    "license": "未开源（官方称将开源，无时间表）",
    "is_latest": 1,
-   "notes": "🆕 **11/23 发布、11/25 入列**：智谱首个 **Loop Transformer** 旗舰，750B 基座 / 1M 上下文 / 首个带视觉的 GLM。做法是不新增参数量，而是把 GLM-5 基座中间 28 层改为**共享权重循环执行两轮**，物理 78 层撑出 106 层等效深度，基座约 **750B**；官方称智能水平达到 2T–3T 参数区间（厂商自报，无独立验证）。**Hy 系之外首个原生带视觉的 GLM 旗舰**（+24 层视觉编码器），1M 上下文 / 128K 最大输出，输入支持文/图/视频/文件。定位「**泛 Coding**」——用代码驱动 3D 建模、视频动效、机械设计（官方案例含 FreeCAD / Blender 机械臂、Three.js 可漫游场景）。🔴 **定价：官方 Model API 尚未开放**（口径为「完成安全评估后开放」，无时间表），因此**没有官方 per-token 牌价**；当前唯一官方付费通道是 GLM Coding Plan（$18 / $80 / $168 每月，额度制：4.6 信用/万输入、1.1 缓存、16 输出，约为 GLM-5.3 的 2/3，同等额度可覆盖约 1.5 倍 token）。库内价格行取**第三方渠道牌价**：火山引擎 Trae 计费页（2026-11-24 更新）列 GLM-5.4 为 **¥8 入 / ¥2 缓存命中 / ¥28 出**，与 GLM-5.3 同档 → 记为 `estimated`，**不是官方 API 价**，官方开放后须复核替换。⚠️ 权重「计划负责任地开源」，截至 11/25 无时间表 → `open_weights=0`。🔴 **无第三方榜分**：llm-stats 456 条目中无 GLM-5.4，AA 模型索引、vals.ai、tbench.ai 亦均无条目 → 按本库纪律**入「待评级」、不参与综合分**（缺纵轴就不画点）。可查的对比只有厂商/私测：官方称编程能力较 GLM-5.3 +55.8%（未公布完整跑分）；海外评测者 AICodeKing 私测 33.2，与 GPT-6.2 Astra（33.6）基本持平、落后 Opus 5.5（34.7）约 5%；KingBench 4 开源模型第一（工具调用失败率 1.56%、重试恢复率 66%）。速度：非高峰 ≈200 tok/s、高峰 70–80 tok/s。已知局限由官方主动说明（长程任务偶发过度思考）。"
+   "notes": "🆕 **11/23 发布、11/25 入列**：智谱首个 **Loop Transformer** 旗舰，750B 基座 / 1M 上下文 / 首个带视觉的 GLM。做法是不新增参数量，而是把 GLM-5 基座中间 28 层改为**共享权重循环执行两轮**，物理 78 层撑出 106 层等效深度，基座约 **750B**；官方称智能水平达到 2T–3T 参数区间（厂商自报，无独立验证）。**Hy 系之外首个原生带视觉的 GLM 旗舰**（+24 层视觉编码器），1M 上下文 / 128K 最大输出，输入支持文/图/视频/文件。定位「**泛 Coding**」——用代码驱动 3D 建模、视频动效、机械设计（官方案例含 FreeCAD / Blender 机械臂、Three.js 可漫游场景）。🔴 **定价：官方 Model API 尚未开放**（口径为「完成安全评估后开放」，无时间表），因此**没有官方 per-token 牌价**；当前唯一官方付费通道是 GLM Coding Plan（$18 / $80 / $168 每月，额度制：4.6 信用/万输入、1.1 缓存、16 输出，约为 GLM-5.3 的 2/3，同等额度可覆盖约 1.5 倍 token）。库内价格行取**第三方渠道牌价**：火山引擎 Trae 计费页（2026-11-24 更新）列 GLM-5.4 为 **¥8 入 / ¥2 缓存命中 / ¥28 出**，与 GLM-5.3 同档 → 记为 `estimated`，**不是官方 API 价**，官方开放后须复核替换。⚠️ 权重「计划负责任地开源」，截至 11/25 无时间表 → `open_weights=0`。🔴 **无第三方榜分**：llm-stats 456 条目中无 GLM-5.4，AA 模型索引、vals.ai、tbench.ai 亦均无条目 → 按本库纪律**入「待评级」、不参与综合分**（缺纵轴就不画点）。可查的对比只有厂商/私测：官方称编程能力较 GLM-5.3 +55.8%（未公布完整跑分）；海外评测者 AICodeKing 私测 33.2，与 GPT-6.2 Astra（33.6）基本持平、落后 Opus 5.5（34.7）约 5%；KingBench 4 开源模型第一（工具调用失败率 1.56%、重试恢复率 66%）。速度：非高峰 ≈200 tok/s、高峰 70–80 tok/s。已知局限由官方主动说明（长程任务偶发过度思考）。 ｜**2026-11-29 复核**：① **GLM Coding Plan 已全量开放**（含 V2 / V3 / 团队版，额度统一提到原 1.5 倍；ZCode 4.0 / Trae / Qoder / WorkBuddy / OpenCode 同步可用），但**官方 Model API 仍未开放**、Z.ai 价目表仍无此行 → 库内价格仍为火山引擎 Trae 渠道价（`estimated`）。② 官方路线图提到 **GLM-5.5（约 3T 参数）计划 12 月发布**，用来验证 Loop 架构在更大参数规模上是否继续有效 —— **属预告，未落地，不入池**。③ B 站 11/24–11/29 实测共识（8 条、最高 13.5k 播放）：**能力属第一梯队中段、但「雷霆大思考」代价极高**——长任务 token 消耗可达同类 Flash 档 5 倍、单题思考 28 分钟（1680s）后才写第一行代码、有人「几千万 token 写一个小功能」把套餐额度烧穿；**短任务与长任务的结论正好相反**（短题平庸、长构建反超），KingBench 4 最高档 33.2/60 在 19 款里排第 7、开放权重阵营第一（注意该榜是评测者自建，非第三方公共榜）。"
   }
  ],
  "prices": [
@@ -9063,6 +9063,62 @@
    "title": "火山方舟模型发布公告（更新至 2026-11-24）",
    "excerpt": "202611 批：doubao-seed-evolving 滚动升级（多步任务规划 / 工具调用 / 事实一致性改善，统一 Model ID 自动生效）；新发 doubao-seedance-2-5-flash-261115（视频生成，480p/720p）。前者属同 ID 换权重、后者属视频支线 → 均不建行。",
    "tags": "bytedance,release,video,rolling-alias"
+  },
+  {
+   "captured_at": "2026-11-29",
+   "platform": "blog",
+   "url": "https://blog.pebblous.ai/blog/glm-5-4-loop-transformer-lumimax/en",
+   "title": "GLM-5.4 Loop Transformer 拆解：750B 无官方跑分表、Coding Plan 全量开放（2026-11-23 发布）",
+   "excerpt": "英文技术复盘：28 层共享权重跑两轮、逐 token 门控、第二轮复用首轮 KV 与稀疏注意力索引；官方只给了 30B 同构消融（AIME25 19.17→30.42、GPQA-D 47.58→56.26），**750B 旗舰未公布任何基准表**，权重与 API 仍未开放 → 无法外部复现。",
+   "tags": "zhipu,glm-5.4,loop-transformer,no-benchmark"
+  },
+  {
+   "captured_at": "2026-11-29",
+   "platform": "blog",
+   "url": "https://kongchang.com/en/articles/zhipu-glm-5-4-launches-first-commercial-loop-transformer-flagship",
+   "title": "GLM-5.4 商用落地：Coding Plan 全量开放、V2/V3/团队版额度 ×1.5、GLM-5.5（约 3T）计划 12 月",
+   "excerpt": "官方口径转述：SCOTE / TRADE / WorkBody 工作台同步上线；非高峰 ~200 tok/s、高峰 70–80 tok/s、复杂任务输出 token 少 10–14%；GLM-5.5 约 3 万亿参数、12 月发布以验证 Loop 架构在更大规模的有效性（**预告，非既成事实**）。",
+   "tags": "zhipu,glm-5.4,coding-plan,glm-5.5,roadmap"
+  },
+  {
+   "captured_at": "2026-11-29",
+   "platform": "news",
+   "url": "https://technode.com/2026/11/27/tencent-launches-hy3d-3-6-for-professional-3d-asset-generation/",
+   "title": "腾讯混元 11/27 发布 Hy3D 3.6（专业 3D 资产生成，已上腾讯云 Token Hub）",
+   "excerpt": "重点提升高模几何、部件结构与 PBR 材质贴图，可从设定图生成角色/生物/服装/道具；已接入 Miora 创意智能体、LAP 游戏资产平台与 WorkRally 影视平台。**属 3D 生成支线，无通用文本榜分 → 只记档，不建 model 行。**",
+   "tags": "tencent,hy3d,3d,sidelined"
+  },
+  {
+   "captured_at": "2026-11-29",
+   "platform": "news",
+   "url": "https://thinkbar.blog.csdn.net/article/details/171528938",
+   "title": "AI 日报 11/27：腾讯开源草稿模型 DFly2（Hy4 flash 投机采样加速）、蚂蚁开源 Ling-3.2-air",
+   "excerpt": "DFly2 作为 Hy4 flash 的投机解码草稿模型，共享目标模型 KV cache 与索引位置，19 个评测集单项最高提速 4.2 倍、32K 输入/并发 512 时端到端吞吐比 MTP 高 26%，权重与训练代码开源 —— **加速组件，非独立模型，不建行**。蚂蚁 Ling-3.2-air（124B 总参 / 5.5B 激活 MoE，SWE-bench Pro 58.28）属库外厂商（蚂蚁，不在 14 家内）→ 只记档。",
+   "tags": "tencent,draft-model,ant,out-of-pool"
+  },
+  {
+   "captured_at": "2026-11-29",
+   "platform": "changelog",
+   "url": "https://modelcompare.dev/changelog/2026-11-28",
+   "title": "聚合变更日志 11/26–11/28：多为第三方托管/变体，非厂商新模型",
+   "excerpt": "新增条目里真正属 14 家的只有「Macaron V1.1 Venti」——实为 **MindLab** 在阿里云百炼上架的第三方 MoL 模型（9/22 发布，$1.19/$3.74），**不是阿里自研**；其余为 MiMo-V2.6-Flash-MOPD、Qwen3.8 27B (fast)、Kimi K3.1 Pro Fast/Ultrafast、GPT-6.x Healthcare 等托管或领域变体。→ 一律不建行。",
+   "tags": "aggregator,noise,third-party,variants"
+  },
+  {
+   "captured_at": "2026-11-29",
+   "platform": "docs",
+   "url": "https://www.anthropic.com/pricing",
+   "title": "Anthropic 官方定价（11/29 实读）：Fable 5.2 $8/$40、Opus 5.5 $4/$20、Sonnet 5.5 $2/$10、Haiku 5.5 $0.10/$0.50",
+   "excerpt": "缓存读价：Fable 5.2 $0.20、Opus 5.5 $0.20、Sonnet 5.5 $0.10、Haiku 5.5 $0.01（≤100K）。Fable 5.1 / Fable 5 / Sonnet 5 / Opus 5 / Opus 4.x 已归入 Legacy 段但价格未变 → 与库内逐值一致。",
+   "tags": "anthropic,pricing,verified"
+  },
+  {
+   "captured_at": "2026-11-29",
+   "platform": "docs",
+   "url": "https://snowsystem.net/ai/antigravity-models-plan-comparison/",
+   "title": "Google Antigravity 11/30 模型线调整：Argon / 3.8 Flash / GPT-OSS-120b / Claude 4.6 从选择器下线",
+   "excerpt": "Argon 独立配额并入通用池，同批 4 个模型 11/30 起从 **Antigravity（编码代理产品）** 的模型选择器移除。🔴 **这是产品层授权切换，不是 Gemini API 下线** —— 库内 `gemini-4-argon` / `gemini-3-8-flash` 的 API 价与 llm-stats 条目均未受影响，不标记下线、不改 `is_latest`。",
+   "tags": "google,product-level,not-api-retirement"
   }
  ],
  "community_signals": [
@@ -14244,6 +14300,72 @@
    "quote": "AI 圈沸腾：Gemini 代码被曝藏 Helium 订阅档，智谱突袭祭出 GLM-5.4，Loop Transformer 登场（本轮最高播放）",
    "url": "https://www.bilibili.com/video/BV1BHyDzKEJX",
    "platform": "bilibili"
+  },
+  {
+   "model_id": "glm-5.4",
+   "platform": "bilibili",
+   "ref_id": "BV1zb17zjE3D",
+   "author": "云八云",
+   "engagement": 13492,
+   "sentiment": "mixed",
+   "quote": "GLM-5.4 开箱实测：做出了最惊艳的猫咪手机，也让我见识到「雷霆大思考」——三个多小时憋不出一个灯罩、几千万 token 写一个小功能、把自己的套餐额度干爆。能力真强，体验真抽象。",
+   "url": "https://www.bilibili.com/video/BV1zb17zjE3D",
+   "captured_at": "2026-11-29"
+  },
+  {
+   "model_id": "glm-5.4",
+   "platform": "bilibili",
+   "ref_id": "BV1u6yzzsE3w",
+   "author": "圣徒城的小诺",
+   "engagement": 12803,
+   "sentiment": "mixed",
+   "quote": "无宣发无榜单静默上线：跑 8 小时死磕到底，前后端/Debug/Agent 四榜实测，结论是「又强又慢」、额度消耗翻倍；Loop Transformer 技术报告解释了为什么慢。",
+   "url": "https://www.bilibili.com/video/BV1u6yzzsE3w",
+   "captured_at": "2026-11-29"
+  },
+  {
+   "model_id": "glm-5.4",
+   "platform": "bilibili",
+   "ref_id": "BV16i1cziELU",
+   "author": "AI冷科长",
+   "engagement": 4202,
+   "sentiment": "positive",
+   "quote": "不堆参数靠「脑回路循环」逆袭：从隔空捏照片到 3D 团队空间，单次出图/出场景完成度超出预期。",
+   "url": "https://www.bilibili.com/video/BV16i1cziELU",
+   "captured_at": "2026-11-29"
+  },
+  {
+   "model_id": "glm-5.4",
+   "platform": "bilibili",
+   "ref_id": "BV19hyzz8Emr",
+   "author": "-星月凌云-",
+   "engagement": 2449,
+   "sentiment": "negative",
+   "quote": "GLM-5.4 写小说/网文实测：创意类文本明显不如编程类场景，「给我拉了个大的」。",
+   "url": "https://www.bilibili.com/video/BV19hyzz8Emr",
+   "captured_at": "2026-11-29"
+  },
+  {
+   "model_id": "glm-5.4",
+   "platform": "bilibili",
+   "ref_id": "BV1gLyBzXE2o",
+   "author": "进化中的阿陈",
+   "engagement": 2157,
+   "sentiment": "positive",
+   "quote": "KingBench 4 六道全栈长测：最高档 33.2/60，19 款里第 7、开放权重第一；短测档位会因思考超时交不出代码。",
+   "url": "https://www.bilibili.com/video/BV1gLyBzXE2o",
+   "captured_at": "2026-11-29"
+  },
+  {
+   "model_id": "glm-5.4",
+   "platform": "bilibili",
+   "ref_id": "BV1Td1JziESy",
+   "author": "我是张大宁",
+   "engagement": 1120,
+   "sentiment": "mixed",
+   "quote": "六道题对照 GLM-5.3 Flash / DeepSeek V4.1 Flash：短题持平，长任务 token 是另两家 5 倍，但成品确实更好；推箱子只有它走通。日常仍建议 GLM-5.3 Flash。",
+   "url": "https://www.bilibili.com/video/BV1Td1JziESy",
+   "captured_at": "2026-11-29"
   }
  ]
 }
