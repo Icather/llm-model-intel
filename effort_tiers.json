@@ -1,6 +1,6 @@
 {
  "_meta": {
-  "source": "artificialanalysis.ai model pages (SSR payload), fetched 2026-11-22 (Gemini 4 Neon + GPT-6.1 Sol added 11/22)",
+  "source": "artificialanalysis.ai model pages (SSR payload), fetched 2026-11-22 (Gemini 4 Neon + GPT-6.1 Sol added 11/22) ; 2026-12-02: Carbon/Argon cost_per_task rebased x2 (12-01 list price step-up); xmul unchanged",
   "index": "AA Intelligence Index (current build)",
   "anchor": "vendor default effort (AA release.defaultEffort)",
   "placement": "tier y = composite + (aa_tier - aa_anchor);  tier x = price * xmul",
@@ -699,7 +699,7 @@
      "dy": -4.04,
      "xmul": 1.091,
      "out_tok": 86165,
-     "cost_per_task": 7.1866,
+     "cost_per_task": 14.3732,
      "anchor": false
     },
     {
@@ -709,7 +709,7 @@
      "dy": 0.0,
      "xmul": 1.0,
      "out_tok": 103012,
-     "cost_per_task": 6.5858,
+     "cost_per_task": 13.1716,
      "anchor": true
     },
     {
@@ -719,7 +719,7 @@
      "dy": 1.77,
      "xmul": 1.178,
      "out_tok": 122767,
-     "cost_per_task": 7.7555,
+     "cost_per_task": 15.511,
      "anchor": false
     }
    ]
@@ -737,7 +737,7 @@
      "dy": 0.0,
      "xmul": 1.0,
      "out_tok": 100407,
-     "cost_per_task": 4.3146,
+     "cost_per_task": 8.6292,
      "anchor": true
     },
     {
@@ -747,7 +747,7 @@
      "dy": 2.81,
      "xmul": 1.153,
      "out_tok": 116368,
-     "cost_per_task": 4.9733,
+     "cost_per_task": 9.9466,
      "anchor": false
     }
    ]
