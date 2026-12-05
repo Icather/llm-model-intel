@@ -1,12 +1,12 @@
 {
  "_meta": {
-  "source": "artificialanalysis.ai model pages (SSR payload), fetched 2026-11-22 (Gemini 4 Neon + GPT-6.1 Sol added 11/22) ; 2026-12-02: Carbon/Argon cost_per_task rebased x2 (12-01 list price step-up); xmul unchanged",
+  "source": "artificialanalysis.ai model pages (SSR payload), fetched 2026-11-22 (Gemini 4 Neon + GPT-6.1 Sol added 11/22) ; 2026-12-02: Carbon/Argon cost_per_task rebased x2 (12-01 list price step-up); xmul unchanged ; 2026-12-06: MiniMax M4 / Qwen4-35B-A3B added (GLM-5.4 kept out: still unrated, and AA lists a single effort for it) — AA lists a single effort level for each, so they are anchor-only (no ladder)",
   "index": "AA Intelligence Index (current build)",
   "anchor": "vendor default effort (AA release.defaultEffort)",
   "placement": "tier y = composite + (aa_tier - aa_anchor);  tier x = price * xmul",
   "xmul": "cost per intelligence-index task at that tier / same at anchor (AA intelligenceIndexCostPerTask.cost.total; fallback: output tokens per task)",
   "note": "delta-only translation: the AA index and this composite are not the same ruler, so only tier-to-tier differences are mapped, never absolute values.",
-  "mapped": 21,
+  "mapped": 23,
   "dropped_tiers": {
    "gemini-3-8-flash": [
     "low"
@@ -959,6 +959,42 @@
      "out_tok": null,
      "cost_per_task": 1.2721,
      "anchor": false
+    }
+   ]
+  },
+  "minimax-m4": {
+   "aa_name": "MiniMax M4",
+   "aa_slug": "minimax-m4",
+   "aa_default": "max",
+   "anchor": "max",
+   "tiers": [
+    {
+     "effort": "max",
+     "level": 60,
+     "aa": 46.698,
+     "dy": 0.0,
+     "xmul": 1.0,
+     "out_tok": null,
+     "cost_per_task": 1.7372760684669335,
+     "anchor": true
+    }
+   ]
+  },
+  "qwen4-35b-a3b": {
+   "aa_name": "Qwen4 35B A3B",
+   "aa_slug": "qwen4-35b-a3b",
+   "aa_default": "high",
+   "anchor": "high",
+   "tiers": [
+    {
+     "effort": "high",
+     "level": 40,
+     "aa": 24.715,
+     "dy": 0.0,
+     "xmul": 1.0,
+     "out_tok": null,
+     "cost_per_task": 0.5523201843163653,
+     "anchor": true
     }
    ]
   }

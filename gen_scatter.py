@@ -65,8 +65,8 @@ def hist_task_cost(price_cny):
     return (_TIN * (price_cny * 0.25) + _TOUT * price_cny) / 1e6 * _K
 
 TPL = os.path.join(HERE, "scatter_tpl.html")
-OUT = os.path.join(HERE, "scatter_20261202.html")
-DATE = "2026-12-02"
+OUT = os.path.join(HERE, "scatter_20261206.html")
+DATE = "2026-12-06"
 
 # vendor_id -> canonical Chinese name used in history.json + color map
 VENDOR_CN = {
@@ -135,14 +135,14 @@ REPRESENTATIVE = {
     "xai": ["grok-4.7"],
     "meta": ["muse-wonder", "muse-spark-1-3"],
     "zhipu": ["glm-5.3", "glm-5.3-flash"],
-    "alibaba": ["qwen4-max", "qwen3.8-max", "qwen3.8-flash-next", "qwen3.8-27b"],
+    "alibaba": ["qwen4-max", "qwen4-35b-a3b", "qwen3.8-max", "qwen3.8-flash-next"],
     "tencent": ["hy4-flash", "hy3"],
     "deepseek": ["deepseek-v4.1-flash", "deepseek-v4-pro"],
     "moonshot": ["kimi-k3.1-pro"],
     "bytedance": ["doubao-2.1-pro"],
     "baidu": ["ernie-5.5-flash", "ernie-5.1"],
     "xiaomi": ["mimo-v2.6-pro"],
-    "minimax": ["minimax-m3", "minimax-m3.1-flash"],
+    "minimax": ["minimax-m4", "minimax-m3.1-flash"],
 }
 REP_IDS = {i for ids in REPRESENTATIVE.values() for i in ids}
 
@@ -176,7 +176,7 @@ with open(os.path.join(HERE, "history.json"), encoding="utf-8") as f:
 # master table's dedicated column -- say so here instead of silently re-basing x.
 hist_doc["meta"]["price_note"] = (
     "横轴=单任务成本(¥/次)：完成一次 Artificial Analysis Intelligence Index 任务的实际花费，"
-    "取 AA intelligenceIndexCostPerTask（USD）×7.1。23 个模型为 AA 实测，14 个为推算（名字前带 ≈）。"
+    "取 AA intelligenceIndexCostPerTask（USD）×7.1。37 个模型为 AA 实测，16 个为推算（名字前带 ≈）。"
     "历史代无当年实测，按同一 token 画像从其输出价推算。"
     "挂牌价（¥/百万 token）仍在 tooltip 里给出，口径=API 按量标准价，境外美元按 7.1 折算。"
     "促销价/优惠价不入图。"
