@@ -579,7 +579,7 @@
    "open_weights": 1,
    "license": "MIT",
    "is_latest": 1,
-   "notes": "2026-09-10 正式发布（GA）。官方 API 模型名改为 `deepseek-flash`；legacy 名 `deepseek-v4-flash` 与 `deepseek-v4-flash-vision-exp` 同日起 retired，请求由本模型承接并按 Flash 单价计费。官方称经内外部多方测试，V4.1 Flash 在性能、费用、速度、总用时四项上全面超越 V4 Pro；V4 Pro 将于 2026-09-14 12:00 下线，下线后指向 deepseek-v4-pro 的请求全部路由至本模型并按 Flash 价计费。内测反馈生成速度约 284 tok/s（V4 约 97 tok/s，约 3 倍）。采用新结构、原生支持多模态，官方同时把快速/专家/识图三模式合并为统一的智能模式。定价（CNY/百万 token，高峰=工作日 9:00-12:00 & 14:00-18:00）：缓存命中 0.04 / 未命中 2.0 / 输出 8.0；闲时减半：0.02 / 1.0 / 4.0。官方 USD 页同口径为 $0.006/$0.30/$1.20（peak）与 $0.003/$0.15/$0.60（off-peak）。注记修正（2026-09-11）：上一版记录写 open_weights=0 / license=None，**有误**——本模型 2026-09-10 即在 Hugging Face 以 **MIT 许可开源权重**（deepseek-ai/DeepSeek-V4.1-Flash），随附技术报告 《Pushing the Limits of KV Cache Compression》。\n架构细节：552B 主干 + 196B Engram 条件记忆；40 层 = 20 层因果编码器 + 20 层解码器（CED，解码器全局 KV 由编码器末层隐状态投影而来，非各层自建）；384 路由专家 + 1 共享专家、每 token 激活 6 个；prefill 仅激活 8B、decode 激活 16B；CSA2（Full/Reindex/Reuse 三态静态分配）+ SWA Bounded Replay + 层级稀疏索引器；KV cache 量化到 FP4，全局仅 **890 字节/token**（约为 V4-Flash 的 1/4，较 V1 缩 437 倍）；SWA KV 不再落 SSD，改宿主机 DRAM 分布式池（TTL 分钟级），全局 KV 保留 72h。支持 reasoning_effort 1–100 连续可调；最大输出 384K。\n**厂商自报**（DeepSeek 内部 max 推理档，对手分数亦由 DeepSeek 自行测得，无第三方复现）：Terminal-Bench 2.1 = 90.6（Opus 5 = 89.1）、DeepSWE v1.1 = 74.2（Opus 5 = 74.0）、CyberGym = 88.1、AutomationBench = 54.8（Opus 5 = 50.3）、Agent's Last Exam = 31.8；但 Terminal-Bench 3.0 = 30.0 / 4.0 = 31.2 明显落后 Opus 5（43.3 / 51.8），HLE(no tools) 36.8 vs Opus 5 的 56.3 —— 即「强在 agentic 与成本、弱在硬核推理」。上述自报分数**未写入 benchmarks 表**（同版本分组样本不足，避免污染 z 分布），仅作定性参考。\n榜单覆盖（2026-09-11）：llm-stats 首次收录 Overall 51.8 / Reasoning 48.9 / Coding 44.4 / Agent 41.3 （Agent/Coding 分项已超 V4 Pro），已进入统合分与散点图；vals.ai / AA 仍未收录。 ⚠️ 2026-09-12 补充：9/10 记录的「V4 Pro 将于 9/14 12:00 下线并路由至本模型」**已作废**——DeepSeek 9/11 撤回该计划，V4 Pro 继续独立提供 API 服务且计费不变（详见 `deepseek-v4-pro` 注记）。本模型不受影响：官方调用名即 `deepseek-flash`，模型版本 = DeepSeek-V4.1-Flash，legacy 名 `deepseek-v4-flash` / `deepseek-v4-flash-vision-exp` 仍可用但均由本模型承接并按 Flash 价计费。 ⚠️ 2026-09-14 订正：本条前文「V4 Pro 将于 2026-09-14 12:00 下线，下线后请求全部路由至本模型」已被 DeepSeek 9/11 官方撤回——V4 Pro 继续独立提供服务、计费不变（详见 deepseek-v4-pro 注记）。本模型定位不变：`deepseek-flash` 为默认主力，legacy 名仍解析至本模型并按 Flash 价计费。 2026-09-23 复核 api-docs.deepseek.com：`deepseek-flash`（= DeepSeek-V4.1-Flash）官方价未变——CNY 高峰 输入 ¥2 / 缓存命中 ¥0.04 / 输出 ¥8，闲时 ¥1/¥0.02/¥4（USD 高峰 $0.30/$0.006/$1.20，闲时 $0.15/$0.003/$0.60），并发 2500，1M 上下文 / 最大输出 384K。渠道侧：OpenRouter 9/14-9/20 周榜 DeepSeek V4.1-Flash 以 15.8 万亿 token 升至**全球第一**（环比 +219%），该周全球总量 129 万亿、中国模型 67.46 万亿、连续 21 周超过美国。 2026-09-30 复核 llm-stats 全量榜：**本日发生第二次实质重标定**（9/22 Opus 5.5 入场后的第一次），触发因素为 9/28 Claude Sonnet 5.5（58.0）与 9/29 GPT-6.1 Sol（52.0）双双空降顶部。可见 top-30 内 20 个在库模型中 18 个下移 0.1~0.7（Claude Fable 5.1 Overall 54.5→53.8、Grok 4.7 48.0→47.5、GPT-6 Sol 49.4→49.0），而 **Claude Opus 5.5 逆势上行 59.7→60.3**（Reasoning 57.8→58.4）。按 9/12 固化判据「实读 ≠ 现存快照即整组刷新」执行：删 80 行 @2026-09-23 / 插 80 行 @2026-09-30。⚠️ 库外新模型 Sonnet 5.5 / GPT-6.1 Sol **只记档不入池**（境外厂商不主动扩池）。 2026-09-30 复核 vals.ai SWE-bench Verified：榜期仍为 9/1/2026，本库 13 行逐值未变。｜**10/04 复核**：官方价格页（10/04 实读）仍仅 `deepseek-flash` 与 `deepseek-v4-pro` 两个模型，峰谷/缓存价逐值未变；**V4.1 Pro 仍是账号灰度内测，未正式发布**。B站有「V4.1 Flash 单周调用量 +219%、登顶全球第一」的社区口径（库外，未经榜单确认）。｜**10/07 复核**：官方价格页仍只有 `deepseek-flash` 与 `deepseek-v4-pro` 两支，峰谷/缓存价逐值未变；**V4.1 Pro 仍未正式发布**（无 changelog 条目、无价格列、HF 无仓库；第三方 10/4 复核结论一致，预测市场对「10/31 前发布」报价约 24%）。B站社区「V4.1 Flash 登顶全球调用量」为库外口径。 2026-10-11 复核 llm-stats：50.7/48.3/41.9/38.9（−0.5，Coding/Agent 仍超 V4 Pro）。DeepSeek 官方价格页仍仅 `deepseek-flash` 与 `deepseek-v4-pro` 两支、无第三列；V4.1 Pro **仍未 GA**（无日期/ID/价格，预测市场对「10/31 前发布」报价约 24%）。9/30 官方开源面向华为昇腾的全套基础设施组件（TileLang 编译工具 + 计算库 + 分布式通信库）。 2026-10-14 复核 llm-stats：50.7/48.5/41.5/38.6（Overall 持平，Coding/Agent 仍超 V4 Pro）。官方页 `deepseek-flash` 价未变（峰 ¥2/¥8、闲 ¥1/¥4，缓存 ¥0.04/¥0.02，并发 2500）；旧名 `deepseek-v4-flash` / `-vision-exp` 已下线但仍可调用并按 Flash 计费。 2026-10-18 复核 llm-stats：50.7/48.3/41.9/38.9（Coding +0.4、Agent +0.3，Overall 持平），全站第 17。🔴 **10/17 官方把 `deepseek-flash` 升到 DeepSeek-V4.1-Flash-1017**（同一 API ID 换权重）：官方称以自反馈 RL 训练，强化「从零构建完整项目」的许愿式编程，并针对 DeepSeek Harness / 腾讯 CodeBuddy / WorkBuddy 专项优化；权重已开在 HuggingFace + ModelScope。token 价不变（峰 ¥2/¥8、闲 ¥1/¥4，缓存 ¥0.04/¥0.02，并发 2500）；上下文 1M、最大输出 384K。另新增 **Search / Fetch 两个独立计费 API（各 ¥5 / 千次成功请求）**，Harness/Claude Code/Codex 中的调用暂免、2026-11-01 00:00 起收费。 2026-10-21 复核 llm-stats：**改取站点 `DeepSeek-V4.1-Flash-1017` 条目**——51.0/48.6/39.1/38.6，全站第 15。⚠️ 同站另存旧的 `DeepSeek-V4.1-Flash`（#20，49.8/47.7/40.3/38.2）为 9 月权重；因官方 API ID `deepseek-flash` 现已指向 1017，本库按 1017 取数，不双计。token 价未变（峰 ¥2/¥8、闲 ¥1/¥4、缓存 ¥0.04/¥0.02）。 2026-10-25 复核 llm-stats：站点同时挂 `-1017`（#15，51.2/48.8/39.3/38.7，NEW）与旧 `DeepSeek-V4.1-Flash`（#19，50.0/48.0/40.5/38.3）→ 仍按「官方 API ID 指向 1017」只取后者不双计。官方价目未变（峰 $0.30/$1.20、闲 $0.15/$0.60；缓存 $0.006/$0.003）。 2026-10-28 复核：官方价格页逐值未变（`deepseek-flash` 峰 ¥2/¥0.04/¥8、闲 ¥1/¥0.02/¥4；V4 Pro 峰 ¥9/¥0.3/¥27、闲 ¥4.5/¥0.15/¥13.5），脚注仍写明 legacy `deepseek-v4-flash` / `-vision-exp` 已下线、由 1017 承接并按 Flash 价计费；Search/Fetch 各 ¥5/千次成功请求，11/1 00:00 起对 Harness/Claude Code/Codex 内的调用正式收费。渠道侧：OpenRouter 10/19–10/25 周榜**33.6 万亿 token 居全球第一（环比 +801%）**，同名旧条目 18 万亿（-45%）居第二，全球总量 188 万亿（+14.6%）、中国模型 93.5 万亿（连续 26 周超美国）。"
+   "notes": "2026-09-10 正式发布（GA）。官方 API 模型名改为 `deepseek-flash`；legacy 名 `deepseek-v4-flash` 与 `deepseek-v4-flash-vision-exp` 同日起 retired，请求由本模型承接并按 Flash 单价计费。官方称经内外部多方测试，V4.1 Flash 在性能、费用、速度、总用时四项上全面超越 V4 Pro；V4 Pro 将于 2026-09-14 12:00 下线，下线后指向 deepseek-v4-pro 的请求全部路由至本模型并按 Flash 价计费。内测反馈生成速度约 284 tok/s（V4 约 97 tok/s，约 3 倍）。采用新结构、原生支持多模态，官方同时把快速/专家/识图三模式合并为统一的智能模式。定价（CNY/百万 token，高峰=工作日 9:00-12:00 & 14:00-18:00）：缓存命中 0.04 / 未命中 2.0 / 输出 8.0；闲时减半：0.02 / 1.0 / 4.0。官方 USD 页同口径为 $0.006/$0.30/$1.20（peak）与 $0.003/$0.15/$0.60（off-peak）。注记修正（2026-09-11）：上一版记录写 open_weights=0 / license=None，**有误**——本模型 2026-09-10 即在 Hugging Face 以 **MIT 许可开源权重**（deepseek-ai/DeepSeek-V4.1-Flash），随附技术报告 《Pushing the Limits of KV Cache Compression》。\n架构细节：552B 主干 + 196B Engram 条件记忆；40 层 = 20 层因果编码器 + 20 层解码器（CED，解码器全局 KV 由编码器末层隐状态投影而来，非各层自建）；384 路由专家 + 1 共享专家、每 token 激活 6 个；prefill 仅激活 8B、decode 激活 16B；CSA2（Full/Reindex/Reuse 三态静态分配）+ SWA Bounded Replay + 层级稀疏索引器；KV cache 量化到 FP4，全局仅 **890 字节/token**（约为 V4-Flash 的 1/4，较 V1 缩 437 倍）；SWA KV 不再落 SSD，改宿主机 DRAM 分布式池（TTL 分钟级），全局 KV 保留 72h。支持 reasoning_effort 1–100 连续可调；最大输出 384K。\n**厂商自报**（DeepSeek 内部 max 推理档，对手分数亦由 DeepSeek 自行测得，无第三方复现）：Terminal-Bench 2.1 = 90.6（Opus 5 = 89.1）、DeepSWE v1.1 = 74.2（Opus 5 = 74.0）、CyberGym = 88.1、AutomationBench = 54.8（Opus 5 = 50.3）、Agent's Last Exam = 31.8；但 Terminal-Bench 3.0 = 30.0 / 4.0 = 31.2 明显落后 Opus 5（43.3 / 51.8），HLE(no tools) 36.8 vs Opus 5 的 56.3 —— 即「强在 agentic 与成本、弱在硬核推理」。上述自报分数**未写入 benchmarks 表**（同版本分组样本不足，避免污染 z 分布），仅作定性参考。\n榜单覆盖（2026-09-11）：llm-stats 首次收录 Overall 51.8 / Reasoning 48.9 / Coding 44.4 / Agent 41.3 （Agent/Coding 分项已超 V4 Pro），已进入统合分与散点图；vals.ai / AA 仍未收录。 ⚠️ 2026-09-12 补充：9/10 记录的「V4 Pro 将于 9/14 12:00 下线并路由至本模型」**已作废**——DeepSeek 9/11 撤回该计划，V4 Pro 继续独立提供 API 服务且计费不变（详见 `deepseek-v4-pro` 注记）。本模型不受影响：官方调用名即 `deepseek-flash`，模型版本 = DeepSeek-V4.1-Flash，legacy 名 `deepseek-v4-flash` / `deepseek-v4-flash-vision-exp` 仍可用但均由本模型承接并按 Flash 价计费。 ⚠️ 2026-09-14 订正：本条前文「V4 Pro 将于 2026-09-14 12:00 下线，下线后请求全部路由至本模型」已被 DeepSeek 9/11 官方撤回——V4 Pro 继续独立提供服务、计费不变（详见 deepseek-v4-pro 注记）。本模型定位不变：`deepseek-flash` 为默认主力，legacy 名仍解析至本模型并按 Flash 价计费。 2026-09-23 复核 api-docs.deepseek.com：`deepseek-flash`（= DeepSeek-V4.1-Flash）官方价未变——CNY 高峰 输入 ¥2 / 缓存命中 ¥0.04 / 输出 ¥8，闲时 ¥1/¥0.02/¥4（USD 高峰 $0.30/$0.006/$1.20，闲时 $0.15/$0.003/$0.60），并发 2500，1M 上下文 / 最大输出 384K。渠道侧：OpenRouter 9/14-9/20 周榜 DeepSeek V4.1-Flash 以 15.8 万亿 token 升至**全球第一**（环比 +219%），该周全球总量 129 万亿、中国模型 67.46 万亿、连续 21 周超过美国。 2026-09-30 复核 llm-stats 全量榜：**本日发生第二次实质重标定**（9/22 Opus 5.5 入场后的第一次），触发因素为 9/28 Claude Sonnet 5.5（58.0）与 9/29 GPT-6.1 Sol（52.0）双双空降顶部。可见 top-30 内 20 个在库模型中 18 个下移 0.1~0.7（Claude Fable 5.1 Overall 54.5→53.8、Grok 4.7 48.0→47.5、GPT-6 Sol 49.4→49.0），而 **Claude Opus 5.5 逆势上行 59.7→60.3**（Reasoning 57.8→58.4）。按 9/12 固化判据「实读 ≠ 现存快照即整组刷新」执行：删 80 行 @2026-09-23 / 插 80 行 @2026-09-30。⚠️ 库外新模型 Sonnet 5.5 / GPT-6.1 Sol **只记档不入池**（境外厂商不主动扩池）。 2026-09-30 复核 vals.ai SWE-bench Verified：榜期仍为 9/1/2026，本库 13 行逐值未变。｜**10/04 复核**：官方价格页（10/04 实读）仍仅 `deepseek-flash` 与 `deepseek-v4-pro` 两个模型，峰谷/缓存价逐值未变；**V4.1 Pro 仍是账号灰度内测，未正式发布**。B站有「V4.1 Flash 单周调用量 +219%、登顶全球第一」的社区口径（库外，未经榜单确认）。｜**10/07 复核**：官方价格页仍只有 `deepseek-flash` 与 `deepseek-v4-pro` 两支，峰谷/缓存价逐值未变；**V4.1 Pro 仍未正式发布**（无 changelog 条目、无价格列、HF 无仓库；第三方 10/4 复核结论一致，预测市场对「10/31 前发布」报价约 24%）。B站社区「V4.1 Flash 登顶全球调用量」为库外口径。 2026-10-11 复核 llm-stats：50.7/48.3/41.9/38.9（−0.5，Coding/Agent 仍超 V4 Pro）。DeepSeek 官方价格页仍仅 `deepseek-flash` 与 `deepseek-v4-pro` 两支、无第三列；V4.1 Pro **仍未 GA**（无日期/ID/价格，预测市场对「10/31 前发布」报价约 24%）。9/30 官方开源面向华为昇腾的全套基础设施组件（TileLang 编译工具 + 计算库 + 分布式通信库）。 2026-10-14 复核 llm-stats：50.7/48.5/41.5/38.6（Overall 持平，Coding/Agent 仍超 V4 Pro）。官方页 `deepseek-flash` 价未变（峰 ¥2/¥8、闲 ¥1/¥4，缓存 ¥0.04/¥0.02，并发 2500）；旧名 `deepseek-v4-flash` / `-vision-exp` 已下线但仍可调用并按 Flash 计费。 2026-10-18 复核 llm-stats：50.7/48.3/41.9/38.9（Coding +0.4、Agent +0.3，Overall 持平），全站第 17。🔴 **10/17 官方把 `deepseek-flash` 升到 DeepSeek-V4.1-Flash-1017**（同一 API ID 换权重）：官方称以自反馈 RL 训练，强化「从零构建完整项目」的许愿式编程，并针对 DeepSeek Harness / 腾讯 CodeBuddy / WorkBuddy 专项优化；权重已开在 HuggingFace + ModelScope。token 价不变（峰 ¥2/¥8、闲 ¥1/¥4，缓存 ¥0.04/¥0.02，并发 2500）；上下文 1M、最大输出 384K。另新增 **Search / Fetch 两个独立计费 API（各 ¥5 / 千次成功请求）**，Harness/Claude Code/Codex 中的调用暂免、2026-11-01 00:00 起收费。 2026-10-21 复核 llm-stats：**改取站点 `DeepSeek-V4.1-Flash-1017` 条目**——51.0/48.6/39.1/38.6，全站第 15。⚠️ 同站另存旧的 `DeepSeek-V4.1-Flash`（#20，49.8/47.7/40.3/38.2）为 9 月权重；因官方 API ID `deepseek-flash` 现已指向 1017，本库按 1017 取数，不双计。token 价未变（峰 ¥2/¥8、闲 ¥1/¥4、缓存 ¥0.04/¥0.02）。 2026-10-25 复核 llm-stats：站点同时挂 `-1017`（#15，51.2/48.8/39.3/38.7，NEW）与旧 `DeepSeek-V4.1-Flash`（#19，50.0/48.0/40.5/38.3）→ 仍按「官方 API ID 指向 1017」只取后者不双计。官方价目未变（峰 $0.30/$1.20、闲 $0.15/$0.60；缓存 $0.006/$0.003）。 2026-10-28 复核：官方价格页逐值未变（`deepseek-flash` 峰 ¥2/¥0.04/¥8、闲 ¥1/¥0.02/¥4；V4 Pro 峰 ¥9/¥0.3/¥27、闲 ¥4.5/¥0.15/¥13.5），脚注仍写明 legacy `deepseek-v4-flash` / `-vision-exp` 已下线、由 1017 承接并按 Flash 价计费；Search/Fetch 各 ¥5/千次成功请求，11/1 00:00 起对 Harness/Claude Code/Codex 内的调用正式收费。渠道侧：OpenRouter 10/19–10/25 周榜**33.6 万亿 token 居全球第一（环比 +801%）**，同名旧条目 18 万亿（-45%）居第二，全球总量 188 万亿（+14.6%）、中国模型 93.5 万亿（连续 26 周超美国）。 ｜**2026-12-09 复核：V5/V4.2 传闻不成立**。官方更新日志顶部仍是 **2026-11-13**（应用 API 开放），定价页只有 `deepseek-flash`（= V4.1-Flash-1017）与 `deepseek-v4-pro`（= V4-Pro-0813）两个模型。12-06 晚 Command Code 抛出「V5 or V4.2」六个字，**12-08 其官方已澄清「不是 DeepSeek，是一家新 AI 实验室」**；DSH 负责人崔添翼两次在群内否认。所谓「实锤」是 `deepseek-harness` 仓库 `provider.spec.ts` 里 9-24 提交的三个**测试夹具**（deepseek-v5 / -v5-open / -v5-next，其中一个上下文被 override 成 9 tokens）→ 工程痕迹，不是发布信号。另 12-08 官方开源 **DeepInfer**（昇腾平台生产级推理代码，已承载 V4.1 Flash 大流量），属基础设施动态、不改分。**价格页 12-09 与 12-06 逐字节相同**（29,510B / md5 63af76eb…）→ 零价格变动。"
   },
   {
    "id": "mimo-v2.6-pro",
@@ -655,7 +655,7 @@
    "open_weights": 0,
    "license": "Proprietary",
    "is_latest": 1,
-   "notes": "xAI 旗舰（2026-09-21 发布）——换更大基础模型 + 延长 RL，强化长任务、自我检查与长上下文管理。llm-stats 空降 **#25（48.0/37.1/39.6/35.5）**：Overall 较上代 Grok 4.6（45.8）高 2.2，但 **Reasoning 仅 37.1，是 llm-stats 前 30 名里最低的推理分**，能力显著偏科（Coding 39.6 尚可、知识/推理类明显弱）。定价 $2/$6（缓存 $0.50）与上代持平；上下文 500K、知识截止 2026-06。⚠️ **社区首批实测以负面为主**：B站《Grok 4.7 彻底翻车》《连 GLM-5.3 Flash 都不如》等多稿，与本库记录的短板一致。厂商自报（Terminal-Bench 4.0 20.3%→38.0%、CursorBench 4.0 46.3%、称速度约为可比模型 2 倍）不代表综合能力，不并入 z 分布。本库 2026-09-23 扩池纳入评分，同时把 `grok-4.6` 置 is_latest=0。 2026-09-27 复核：Grok 4.7 标准价 $2/缓存 0.5/输出 $6 未变；llm-stats 48.0/37.1/39.6/35.5 未变。 2026-09-28 复核：Grok 4.7 标准价 $2/缓存 0.5/输出 $6 未变。社区实测：Terminal-Bench 4.0 由 20.3%（4.6）升到 38.0%，但输出 token 增加 125%。xAI 另上 Grok Bot 的 Finance 集成（银行/卡/投资账户）→ 产品侧。 2026-09-30 复核：Grok 4.7 标准价 $2/缓存 0.5/输出 $6 未变；llm-stats 47.5/37.0/39.0/34.6（较 9/23 下移）。🆕 **Grok 4.7 已上 Amazon Bedrock**（500K 上下文、四档可配推理力度、跨 Region 推理配置文件）——分发渠道扩展，非新模型。xAI 另发 **Team Bots**（团队共享 Grok 智能体与工作上下文，x.ai/news）。｜**10/04 复核**：**10/1 起 Grok 4.7 从 Grok Build / Bot 扩展到 app 与 web 全量**（成为 Fast/Expert/Build/Heavy 四模式的基座）；API 刊例未变（$2 输入 / $0.50 缓存 / $6 输出，≥200K 提示翻倍为 $4/$1/$12）。⚠️ xAI 在自家 release notes 中已自称 **SpaceXAI**（品牌更名，vendor_id 暂不调整）。grok-voice-transcribe-1.0 于 10/2 EOL，路由至 2.0 同价。｜**10/07 复核**：**10/1 起 Grok 4.7 上架 Amazon Bedrock 与 Google Gemini Enterprise Agent Platform**（替换各平台上的 4.6），API 刊例未变（$2/$0.50/$6，≥200K 翻倍）。仍自称 **SpaceXAI**（品牌），vendor_id 暂不调整。 2026-10-11 复核 llm-stats：47.8/43.5/36.8/34.5 —— **Reasoning 由 37.0 大幅上修至 43.5（+6.5）**，此前「前 30 名 Reasoning 最低、严重偏科」的结论本轮不再成立；Overall 47.8（+0.3）。价格 $2/$6 未变。 2026-10-14 复核：**已跌出 llm-stats 可见 top-30**（本轮不再取数，保留 10/11 板行 47.8/43.5/36.8/34.5）；价格 $2/$6 未变。B站多条实测质疑其真实水平（见 community_signals）。 2026-10-18 复核：**重回 llm-stats 可见 top-30（#30）**，恢复到取数并整组替换 10/11 旧行，四维与 10/11 逐值相同（47.8/43.5/36.8/34.5）。价格 $2/$6 未变。xAI 10/14 发布的是 **Grok Voice 3.0**（语音到语音，$0.08/分钟，与文本线无关），不建行。 2026-10-21 复核：**再次跌出 llm-stats 可见 top-30**（10/18 曾以 #30 短暂回到榜内），不取数、保留 10/18 板行（47.8/43.5/36.8/34.5）。价格 $2/$6 未变。xAI 侧 **Grok 4.8 / Grok 5 均未发布**（官方 API 最新仍 `grok-4.7`，500K 上下文）；10/17 更新的是 Grok Bot 产品层（连接器/速度）。"
+   "notes": "xAI 旗舰（2026-09-21 发布）——换更大基础模型 + 延长 RL，强化长任务、自我检查与长上下文管理。llm-stats 空降 **#25（48.0/37.1/39.6/35.5）**：Overall 较上代 Grok 4.6（45.8）高 2.2，但 **Reasoning 仅 37.1，是 llm-stats 前 30 名里最低的推理分**，能力显著偏科（Coding 39.6 尚可、知识/推理类明显弱）。定价 $2/$6（缓存 $0.50）与上代持平；上下文 500K、知识截止 2026-06。⚠️ **社区首批实测以负面为主**：B站《Grok 4.7 彻底翻车》《连 GLM-5.3 Flash 都不如》等多稿，与本库记录的短板一致。厂商自报（Terminal-Bench 4.0 20.3%→38.0%、CursorBench 4.0 46.3%、称速度约为可比模型 2 倍）不代表综合能力，不并入 z 分布。本库 2026-09-23 扩池纳入评分，同时把 `grok-4.6` 置 is_latest=0。 2026-09-27 复核：Grok 4.7 标准价 $2/缓存 0.5/输出 $6 未变；llm-stats 48.0/37.1/39.6/35.5 未变。 2026-09-28 复核：Grok 4.7 标准价 $2/缓存 0.5/输出 $6 未变。社区实测：Terminal-Bench 4.0 由 20.3%（4.6）升到 38.0%，但输出 token 增加 125%。xAI 另上 Grok Bot 的 Finance 集成（银行/卡/投资账户）→ 产品侧。 2026-09-30 复核：Grok 4.7 标准价 $2/缓存 0.5/输出 $6 未变；llm-stats 47.5/37.0/39.0/34.6（较 9/23 下移）。🆕 **Grok 4.7 已上 Amazon Bedrock**（500K 上下文、四档可配推理力度、跨 Region 推理配置文件）——分发渠道扩展，非新模型。xAI 另发 **Team Bots**（团队共享 Grok 智能体与工作上下文，x.ai/news）。｜**10/04 复核**：**10/1 起 Grok 4.7 从 Grok Build / Bot 扩展到 app 与 web 全量**（成为 Fast/Expert/Build/Heavy 四模式的基座）；API 刊例未变（$2 输入 / $0.50 缓存 / $6 输出，≥200K 提示翻倍为 $4/$1/$12）。⚠️ xAI 在自家 release notes 中已自称 **SpaceXAI**（品牌更名，vendor_id 暂不调整）。grok-voice-transcribe-1.0 于 10/2 EOL，路由至 2.0 同价。｜**10/07 复核**：**10/1 起 Grok 4.7 上架 Amazon Bedrock 与 Google Gemini Enterprise Agent Platform**（替换各平台上的 4.6），API 刊例未变（$2/$0.50/$6，≥200K 翻倍）。仍自称 **SpaceXAI**（品牌），vendor_id 暂不调整。 2026-10-11 复核 llm-stats：47.8/43.5/36.8/34.5 —— **Reasoning 由 37.0 大幅上修至 43.5（+6.5）**，此前「前 30 名 Reasoning 最低、严重偏科」的结论本轮不再成立；Overall 47.8（+0.3）。价格 $2/$6 未变。 2026-10-14 复核：**已跌出 llm-stats 可见 top-30**（本轮不再取数，保留 10/11 板行 47.8/43.5/36.8/34.5）；价格 $2/$6 未变。B站多条实测质疑其真实水平（见 community_signals）。 2026-10-18 复核：**重回 llm-stats 可见 top-30（#30）**，恢复到取数并整组替换 10/11 旧行，四维与 10/11 逐值相同（47.8/43.5/36.8/34.5）。价格 $2/$6 未变。xAI 10/14 发布的是 **Grok Voice 3.0**（语音到语音，$0.08/分钟，与文本线无关），不建行。 2026-10-21 复核：**再次跌出 llm-stats 可见 top-30**（10/18 曾以 #30 短暂回到榜内），不取数、保留 10/18 板行（47.8/43.5/36.8/34.5）。价格 $2/$6 未变。xAI 侧 **Grok 4.8 / Grok 5 均未发布**（官方 API 最新仍 `grok-4.7`，500K 上下文）；10/17 更新的是 Grok Bot 产品层（连接器/速度）。 ｜**2026-12-09 复核：Grok 4.8 仍未发布**。docs.grok.com 模型目录与 release notes 最新仍 `grok-4.7`；Musk 11-17 给的「再打磨一到两周」窗口 12-01 已过；「12-09 发布」源自 12-04 粉丝海报右上角一个模糊数字「9」（TestingCatalog 解读，发帖账号自介为 SpaceXSI 玩梗专员、非官方渠道），预测市场给 12-09 上线概率仅 20~30%。4.8 官方口径：2.5T 参数、RL 与推理栈以 C/C++ 重写、11 月中旬起小范围灰度 Grok Bot 用户。→ 待发布，不入池。"
   },
   {
    "id": "gpt-6-luna",
@@ -731,7 +731,7 @@
    "open_weights": 1,
    "license": null,
    "is_latest": 1,
-   "notes": "2026-10-24 凌晨发布，K3 的后训练版本（K3.1 系列首款），官方口径「3 万亿级参数」（部分媒体沿用 K3 的 2.8T，AI 摘要站另记 2.8T/104B 激活，均非官方）；1,048,576 上下文，输出上限默认 131,072 / 可设至 1,048,576。API 标识 `kimi-k3.1-pro`，另有 `kimi-k3.1-pro-highspeed`（同等智能、2~3 倍输出速度、价格 2 倍）。🔴 权重：官方承诺 **11/4 前**发布完整权重 → 本行 open_weights 暂记 0，许可证未公布，届时复核。能力（第三方/官方混合）：Artificial Analysis 智能指数 **55**（发布即第 4，仅次于 Opus 5.5 / Sonnet 5.5 / Muse Wonder Full），开放权重模型历史最高，AA 称开源与闭源头部差距由 12 分收窄到 3 分；Terminal-Bench 4.0 **65.7%**（GPT-6 Astra 58.2、Opus 5.5 66.4）；Kimi Code Bench 3.0 长程 61.2（K3 55.95）；事实错误率 6.85%（K3 23.35；Hallu Bench Hard 压测口径 8.3%）。⚠️ AA 口径下每任务成本 $1.98 与 K3 的 $2.00 基本持平——单价降 1/3 被每任务输出 token 增加（48k→55k）抵消。llm-stats 尚未收录本模型（10/25 全量榜仅 Kimi K3 #14），故**入「待评级」、不参与综合分**。 💰 2026-10-24 官方价（CNY）：输入 ¥13（未命中）/ ¥1.3（缓存命中）/ 输出 ¥68，较 K3 的 ¥20 / ¥2 / ¥100 三项齐降约 1/3；海外 $2.00 / $0.20 / $10.00。⚠️ 始终开启思考模式（reasoning_effort low/high/max，默认 max，无法关闭）；官方同时宣布 K2 系列 10/31 起停止对新用户开放、12 月底全线下线。 2026-10-28 复核：国内媒体（中国日报 10/27、开源中国/第一财经 10/26）确认 10/24 发布口径（3T 级 / 1M ctx / 3 万亿参数、约 104B 激活）；K3.1 Pro 与 `kimi-k3.1-pro-highspeed`（同智能、2~3 倍速、2 倍价）现已在 Kimi 网页版 / Kimi Work / Kimi Code / Kimi API 全线提供。⚠️ 10/26 官方就「会员使用 K3.1 Pro 出现限流与不必要的额度消耗」致歉，并按月度额度 25%（≈一周用量）对各档订阅统一补偿，同时下线部分不必要的子 Agent 调用。B 站 10/26–10/28 实测密集（「1500 美元实测」「千元 API 半天耗尽」「13 个长程 Agent 任务价格减半但成本并非如此」），**社区共识：能力强于 K3、逼近 Opus 5.5，但按 token 计价的省钱在长任务里被更多输出 token 吃掉**——与 AA 每任务成本 $1.98 的口径一致。权重仍承诺 11/4 前开放；llm-stats 仍未收录（入「待评级」不变）。 🔴 2026-11-08 更新：**权重已于 11/4–11/5 正式放出**（HuggingFace，官方口径「已发布 Kimi K3.1 Pro 的模型权重」；华为昇腾基于 vLLM-Ascend / SGLang 完成 0Day 适配，覆盖 Atlas 800 A3 / 900 A3 SuperPod / 昇腾 950）→ `open_weights` 由 0 改 **1**（10/25 挂的待办已清）。官方口径：3T 级 MoE、总参 2.8 万亿、单次激活约 1040 亿、1M 上下文、原生多模态，采用混合线性注意力（KDA 线性注意力层 + DSA 稀疏注意力层），系 K3 之上扩大后训练而非新基座。**llm-stats 本轮首次收录：Overall 55.57 / Reasoning 54.27 / Coding 42.78 / Agent 41.46，全榜第 5**（仅次于 Opus 5.5 / Gemini 4 Carbon / Sonnet 5.5 / GPT-6 Astra）→ 由「待评级」转为**参与排名**。Arena 官方口径：K3.1 Pro (Max) 在 Agent Arena 开放权重模型第 1、全榜第 13，净改进率 +5.1%（K3 为 +0.9%）、Bash Reliability +7.9%（开放模型第 1，K3 为 −4.5%）、Steerability +6.5%（开放模型第 1）。同日推出 Kimi Hosted Agents 托管智能体服务（7×24 托管 Harness）。⚠️ 许可证条款（Modified MIT 或自定义）尚未逐字核实 → `license` 暂留空，不臆测。 2026-11-11：llm-stats 名次由 #5 退至 **#7**（55.15/53.91/41.73/40.88，四维下移 0.4~1.1），原因是两个新 Claude 模型空降前列，**非本模型退步**；开源权重模型里仍排第 1。社区侧 11/09 起出现「成本争议」新样本：同一组长程任务算下来 Kimi 每百万 token 价格约为 DeepSeek 的 28 倍、四题总花费 ¥50 vs ¥9（BV1FWHM6LEbY），与官方「较 K3 三项齐降 1/3」的叙事并存 → 记为负面信号，不改分。 2026-11-15：llm-stats 名次 **#7 → #7 不变**（54.93 / 53.95 / 40.88 / 40.38，四维再下移 0.1~0.5），仍是全榜开源权重第一。本月新增 **K3.1 Pro Highspeed** 档（智能水平相同、输出速度 2~3 倍、价格 2 倍，官方 CNY ¥13/¥68 → ¥26/¥136）——属速度档变体，不建行、只记档。另豆包工作已接入 K3.1 Pro / GLM-5.3 / DeepSeek-V4.1-Flash（渠道层，不影响库）。"
+   "notes": "2026-10-24 凌晨发布，K3 的后训练版本（K3.1 系列首款），官方口径「3 万亿级参数」（部分媒体沿用 K3 的 2.8T，AI 摘要站另记 2.8T/104B 激活，均非官方）；1,048,576 上下文，输出上限默认 131,072 / 可设至 1,048,576。API 标识 `kimi-k3.1-pro`，另有 `kimi-k3.1-pro-highspeed`（同等智能、2~3 倍输出速度、价格 2 倍）。🔴 权重：官方承诺 **11/4 前**发布完整权重 → 本行 open_weights 暂记 0，许可证未公布，届时复核。能力（第三方/官方混合）：Artificial Analysis 智能指数 **55**（发布即第 4，仅次于 Opus 5.5 / Sonnet 5.5 / Muse Wonder Full），开放权重模型历史最高，AA 称开源与闭源头部差距由 12 分收窄到 3 分；Terminal-Bench 4.0 **65.7%**（GPT-6 Astra 58.2、Opus 5.5 66.4）；Kimi Code Bench 3.0 长程 61.2（K3 55.95）；事实错误率 6.85%（K3 23.35；Hallu Bench Hard 压测口径 8.3%）。⚠️ AA 口径下每任务成本 $1.98 与 K3 的 $2.00 基本持平——单价降 1/3 被每任务输出 token 增加（48k→55k）抵消。llm-stats 尚未收录本模型（10/25 全量榜仅 Kimi K3 #14），故**入「待评级」、不参与综合分**。 💰 2026-10-24 官方价（CNY）：输入 ¥13（未命中）/ ¥1.3（缓存命中）/ 输出 ¥68，较 K3 的 ¥20 / ¥2 / ¥100 三项齐降约 1/3；海外 $2.00 / $0.20 / $10.00。⚠️ 始终开启思考模式（reasoning_effort low/high/max，默认 max，无法关闭）；官方同时宣布 K2 系列 10/31 起停止对新用户开放、12 月底全线下线。 2026-10-28 复核：国内媒体（中国日报 10/27、开源中国/第一财经 10/26）确认 10/24 发布口径（3T 级 / 1M ctx / 3 万亿参数、约 104B 激活）；K3.1 Pro 与 `kimi-k3.1-pro-highspeed`（同智能、2~3 倍速、2 倍价）现已在 Kimi 网页版 / Kimi Work / Kimi Code / Kimi API 全线提供。⚠️ 10/26 官方就「会员使用 K3.1 Pro 出现限流与不必要的额度消耗」致歉，并按月度额度 25%（≈一周用量）对各档订阅统一补偿，同时下线部分不必要的子 Agent 调用。B 站 10/26–10/28 实测密集（「1500 美元实测」「千元 API 半天耗尽」「13 个长程 Agent 任务价格减半但成本并非如此」），**社区共识：能力强于 K3、逼近 Opus 5.5，但按 token 计价的省钱在长任务里被更多输出 token 吃掉**——与 AA 每任务成本 $1.98 的口径一致。权重仍承诺 11/4 前开放；llm-stats 仍未收录（入「待评级」不变）。 🔴 2026-11-08 更新：**权重已于 11/4–11/5 正式放出**（HuggingFace，官方口径「已发布 Kimi K3.1 Pro 的模型权重」；华为昇腾基于 vLLM-Ascend / SGLang 完成 0Day 适配，覆盖 Atlas 800 A3 / 900 A3 SuperPod / 昇腾 950）→ `open_weights` 由 0 改 **1**（10/25 挂的待办已清）。官方口径：3T 级 MoE、总参 2.8 万亿、单次激活约 1040 亿、1M 上下文、原生多模态，采用混合线性注意力（KDA 线性注意力层 + DSA 稀疏注意力层），系 K3 之上扩大后训练而非新基座。**llm-stats 本轮首次收录：Overall 55.57 / Reasoning 54.27 / Coding 42.78 / Agent 41.46，全榜第 5**（仅次于 Opus 5.5 / Gemini 4 Carbon / Sonnet 5.5 / GPT-6 Astra）→ 由「待评级」转为**参与排名**。Arena 官方口径：K3.1 Pro (Max) 在 Agent Arena 开放权重模型第 1、全榜第 13，净改进率 +5.1%（K3 为 +0.9%）、Bash Reliability +7.9%（开放模型第 1，K3 为 −4.5%）、Steerability +6.5%（开放模型第 1）。同日推出 Kimi Hosted Agents 托管智能体服务（7×24 托管 Harness）。⚠️ 许可证条款（Modified MIT 或自定义）尚未逐字核实 → `license` 暂留空，不臆测。 2026-11-11：llm-stats 名次由 #5 退至 **#7**（55.15/53.91/41.73/40.88，四维下移 0.4~1.1），原因是两个新 Claude 模型空降前列，**非本模型退步**；开源权重模型里仍排第 1。社区侧 11/09 起出现「成本争议」新样本：同一组长程任务算下来 Kimi 每百万 token 价格约为 DeepSeek 的 28 倍、四题总花费 ¥50 vs ¥9（BV1FWHM6LEbY），与官方「较 K3 三项齐降 1/3」的叙事并存 → 记为负面信号，不改分。 2026-11-15：llm-stats 名次 **#7 → #7 不变**（54.93 / 53.95 / 40.88 / 40.38，四维再下移 0.1~0.5），仍是全榜开源权重第一。本月新增 **K3.1 Pro Highspeed** 档（智能水平相同、输出速度 2~3 倍、价格 2 倍，官方 CNY ¥13/¥68 → ¥26/¥136）——属速度档变体，不建行、只记档。另豆包工作已接入 K3.1 Pro / GLM-5.3 / DeepSeek-V4.1-Flash（渠道层，不影响库）。 ｜**2026-12-09 平台公告**：官方文档明确 **K2 系列 12 月底全线下线**（10-31 起已停止向新注册用户开放）。库内 K3 / K3.1 Pro 不受影响，但「K3 系列」已接替全部旗舰位，老代退役节奏需持续观察。"
   },
   {
    "id": "hy4",
@@ -843,7 +843,7 @@
    "open_weights": 0,
    "license": "Proprietary",
    "is_latest": 1,
-   "notes": "2026-11-17 发布，11/21 按用户指令正式入池（11/18 只记档）。价格 $8/$0.40/$40，较 GPT-6 Astra 的 $10/$50 降 20%、缓存输入降 60%；上下文 100 万、原生图片输入。llm-stats 11/18 板空降 **#3**（58.04/55.10/47.39/44.85），Coding 47.4 是当前全站最高档之一；AA 智能指数按默认档（medium）57.0，max 档 62.1。单任务成本（AA 默认档）$1.62。思考档位完整 5 级：low 45.7 / medium 57.0 / high 60.1 / xhigh 61.6 / max 62.1。"
+   "notes": "2026-11-17 发布，11/21 按用户指令正式入池（11/18 只记档）。价格 $8/$0.40/$40，较 GPT-6 Astra 的 $10/$50 降 20%、缓存输入降 60%；上下文 100 万、原生图片输入。llm-stats 11/18 板空降 **#3**（58.04/55.10/47.39/44.85），Coding 47.4 是当前全站最高档之一；AA 智能指数按默认档（medium）57.0，max 档 62.1。单任务成本（AA 默认档）$1.62。思考档位完整 5 级：low 45.7 / medium 57.0 / high 60.1 / xhigh 61.6 / max 62.1。 ｜**2026-12-09 复核：GPT-6.3 仍为灰度**。Codex/Plus 用户报告选中 6.2 Astra 后被路由到陌生新模型（社区称 Astra Next / 6.3 Astra + 6.3 Sol），Greg Brockman 发「taste, vision, agency, judgement」四词；OpenAI 官方**无模型 ID、无价目、无公告**，主价目页实读仍只到 GPT-6.2 / 6.1 / 6 / 5.6 系列。→ 只记档，待官方开放后按「有第三方分 + 有价目」入池。"
   },
   {
    "id": "gpt-6.2-sol",
@@ -911,7 +911,7 @@
    "open_weights": 0,
    "license": "Proprietary",
    "is_latest": 1,
-   "notes": "Anthropic 中档主力（09/28），11/21 入池。$2/$10；llm-stats 56.25/54.89/45.68/41.71（全站第 6）；AA 默认档（high）41.5、xhigh 49.9；单任务成本 $1.64。与同价的 GPT-6.2 Sol、Gemini 4 Carbon 直接竞争。"
+   "notes": "Anthropic 中档主力（09/28），11/21 入池。$2/$10；llm-stats 56.25/54.89/45.68/41.71（全站第 6）；AA 默认档（high）41.5、xhigh 49.9；单任务成本 $1.64。与同价的 GPT-6.2 Sol、Gemini 4 Carbon 直接竞争。 ｜**2026-12-09 复核：Sonnet 5.6 / Opus 5.6 仍为灰测**。Claude Code 最新源码出现 5.6 路由配置与 2M 上下文，12-02 起多名开发者在网页/CLI 命中 beta；Anthropic 11-30 称**安全分类器改进完成后才全面开放**，本月可能只有限量访问或顺延到 1 月。无模型 ID、无价目 → 只记档。"
   },
   {
    "id": "claude-haiku-5-5",
@@ -962,7 +962,7 @@
    "open_weights": 0,
    "license": "Proprietary",
    "is_latest": 1,
-   "notes": "Gemini 4 代另一条旗舰（09/30），11/21 入池。$4/$20（12-01 起，引入期 $2/$10 已到期）；llm-stats 52.85/50.62/40.90/39.41；AA 默认档 47.6；单任务成本 $4.31。与 Carbon 同价但弱一档，属早期权重。 ｜**2026-12-02 价格台阶**：Google 引入期价（$2/$10）**2026-11-30 到期**，**2026-12-01 起标准档翻倍至 $4 输入 / $20 输出**（缓存输入 $0.10→$0.20，Batch/Flex 同翻倍），恰好与 Claude Opus 5.5 同价。Neon（$3/$15）与 Hydrogen（$1.50/$7.50）**未变**；Argon 的 Contributor 档（$1/$5，允许 Google 用数据改进产品）是唯一不涨的例外。→ 净效果：Carbon 与 Argon **同价不同能**（llm-stats 差 3.8 分、AA 高 9 分），Argon 的性价比叙事在本日终结，同预算下应直接选 Carbon 或降档到 Neon（便宜 25%）。"
+   "notes": "Gemini 4 代另一条旗舰（09/30），11/21 入池。$4/$20（12-01 起，引入期 $2/$10 已到期）；llm-stats 52.85/50.62/40.90/39.41；AA 默认档 47.6；单任务成本 $4.31。与 Carbon 同价但弱一档，属早期权重。 ｜**2026-12-02 价格台阶**：Google 引入期价（$2/$10）**2026-11-30 到期**，**2026-12-01 起标准档翻倍至 $4 输入 / $20 输出**（缓存输入 $0.10→$0.20，Batch/Flex 同翻倍），恰好与 Claude Opus 5.5 同价。Neon（$3/$15）与 Hydrogen（$1.50/$7.50）**未变**；Argon 的 Contributor 档（$1/$5，允许 Google 用数据改进产品）是唯一不涨的例外。→ 净效果：Carbon 与 Argon **同价不同能**（llm-stats 差 3.8 分、AA 高 9 分），Argon 的性价比叙事在本日终结，同预算下应直接选 Carbon 或降档到 Neon（便宜 25%）。 ｜**2026-12-09 退役预告（官方）**：Gemini API 定价页实读，Argon 已被标 **deprecated**——**2026-12-15 起** Google AI Studio 不再可选，指向 `gemini-4-argon` 的 API 请求**自动路由到 `gemini-4-carbon` 并按 Carbon 费率（$4 入 / $0.20 缓存 / $20 出）计费**，Contributor Tier 资格不随重定向转移。Argon 自身挂牌价仍为 $4/$20/$0.20（与 Carbon 同价）→ **不触发价格阈值**；本行保留到 12-15，届时按「API 入口消失」标 is_latest=0 并复核 llm-stats 条目。"
   },
   {
    "id": "gemini-4-hydrogen",
@@ -1066,7 +1066,7 @@
    "open_weights": 0,
    "license": "未开源（官方称将开源，无时间表）",
    "is_latest": 1,
-   "notes": "🆕 **11/23 发布、11/25 入列**：智谱首个 **Loop Transformer** 旗舰，750B 基座 / 1M 上下文 / 首个带视觉的 GLM。做法是不新增参数量，而是把 GLM-5 基座中间 28 层改为**共享权重循环执行两轮**，物理 78 层撑出 106 层等效深度，基座约 **750B**；官方称智能水平达到 2T–3T 参数区间（厂商自报，无独立验证）。**Hy 系之外首个原生带视觉的 GLM 旗舰**（+24 层视觉编码器），1M 上下文 / 128K 最大输出，输入支持文/图/视频/文件。定位「**泛 Coding**」——用代码驱动 3D 建模、视频动效、机械设计（官方案例含 FreeCAD / Blender 机械臂、Three.js 可漫游场景）。🔴 **定价：官方 Model API 尚未开放**（口径为「完成安全评估后开放」，无时间表），因此**没有官方 per-token 牌价**；当前唯一官方付费通道是 GLM Coding Plan（$18 / $80 / $168 每月，额度制：4.6 信用/万输入、1.1 缓存、16 输出，约为 GLM-5.3 的 2/3，同等额度可覆盖约 1.5 倍 token）。库内价格行取**第三方渠道牌价**：火山引擎 Trae 计费页（2026-11-24 更新）列 GLM-5.4 为 **¥8 入 / ¥2 缓存命中 / ¥28 出**，与 GLM-5.3 同档 → 记为 `estimated`，**不是官方 API 价**，官方开放后须复核替换。⚠️ 权重「计划负责任地开源」，截至 11/25 无时间表 → `open_weights=0`。🔴 **无第三方榜分**：llm-stats 456 条目中无 GLM-5.4，AA 模型索引、vals.ai、tbench.ai 亦均无条目 → 按本库纪律**入「待评级」、不参与综合分**（缺纵轴就不画点）。可查的对比只有厂商/私测：官方称编程能力较 GLM-5.3 +55.8%（未公布完整跑分）；海外评测者 AICodeKing 私测 33.2，与 GPT-6.2 Astra（33.6）基本持平、落后 Opus 5.5（34.7）约 5%；KingBench 4 开源模型第一（工具调用失败率 1.56%、重试恢复率 66%）。速度：非高峰 ≈200 tok/s、高峰 70–80 tok/s。已知局限由官方主动说明（长程任务偶发过度思考）。 ｜**2026-11-29 复核**：① **GLM Coding Plan 已全量开放**（含 V2 / V3 / 团队版，额度统一提到原 1.5 倍；ZCode 4.0 / Trae / Qoder / WorkBuddy / OpenCode 同步可用），但**官方 Model API 仍未开放**、Z.ai 价目表仍无此行 → 库内价格仍为火山引擎 Trae 渠道价（`estimated`）。② 官方路线图提到 **GLM-5.5（约 3T 参数）计划 12 月发布**，用来验证 Loop 架构在更大参数规模上是否继续有效 —— **属预告，未落地，不入池**。③ B 站 11/24–11/29 实测共识（8 条、最高 13.5k 播放）：**能力属第一梯队中段、但「雷霆大思考」代价极高**——长任务 token 消耗可达同类 Flash 档 5 倍、单题思考 28 分钟（1680s）后才写第一行代码、有人「几千万 token 写一个小功能」把套餐额度烧穿；**短任务与长任务的结论正好相反**（短题平庸、长构建反超），KingBench 4 最高档 33.2/60 在 19 款里排第 7、开放权重阵营第一（注意该榜是评测者自建，非第三方公共榜）。 ｜**2026-12-02 复核**：路透 11-26 称 GLM-5.5（约 3T）因芯片管制 + 蒸馏封堵**推迟到 2027Q1**，智谱 IR 与高管（杨昊翊）当日否认，**仍定 12 月发布**；高盛调研纪要口径：参数为 GLM-5.4 的 4 倍、全新架构（Loop Transformer 属过渡设计）、**预训练已完成、后训练收尾**，重点强化复杂编程。→ 仍属**预告**，未落地不入池；GLM-5.4 的**官方 Model API 至今未开放**（安全评估后），Z.ai 价目表仍无此行，库内价格仍是火山引擎 Trae 渠道价（estimated）。 ｜🔴 **2026-12-06：官方 Model API 已开放（12-02 起），价格转正**：文档新增「迁移至 GLM-5.4」专页与「GLM-5.4（New）」模型页，**Model Code `glm-5.4`**，1M 上下文 / 128K 最大输出，强制默认开启深度思考（`thinking={type:'enabled'}`，由 `reasoning_effort` 调档），保留式思考默认开启。官方 API 定价表实读：**¥8 输入 / ¥2 缓存命中 / ¥28 输出** 每百万 token（缓存存储限时免费），**与 GLM-5.3 同价** → 库内价格行由火山引擎 Trae 渠道估价（estimated）改为官方 `standard`（verified）。GLM Coding Plan 侧额度为 GLM-5.3 的 1.5 倍。第三方分：**llm-stats 已收录条目（#437）但四维仍为 null**；**AA 模型页已有分：智能指数 41.68（max 档）、单任务成本 $5.08**（同档 Opus 5.5 $10.0、Fable 5.2 $26.5、Gemini 4 Neon $6.44）——按本库纪律，AA 榜在库内仍是 2026-09-07 的 v4.2 单一板期，**单条 v5 观测不插入旧板**（版本混杂会造出假离群点），GLM-5.4 继续留「待评级」，AA 分只作选型参考入 notes；AA 整组换版仍挂账。B 站 12-02~12-06 新实测转向「能干什么」：像素动画 10 分钟成片、一段提示词出 3D 赛车游戏、国外博主盲测能压 Claude 系列 —— 口碑由「贵而强」转为「泛 Coding 实用」。"
+   "notes": "🆕 **11/23 发布、11/25 入列**：智谱首个 **Loop Transformer** 旗舰，750B 基座 / 1M 上下文 / 首个带视觉的 GLM。做法是不新增参数量，而是把 GLM-5 基座中间 28 层改为**共享权重循环执行两轮**，物理 78 层撑出 106 层等效深度，基座约 **750B**；官方称智能水平达到 2T–3T 参数区间（厂商自报，无独立验证）。**Hy 系之外首个原生带视觉的 GLM 旗舰**（+24 层视觉编码器），1M 上下文 / 128K 最大输出，输入支持文/图/视频/文件。定位「**泛 Coding**」——用代码驱动 3D 建模、视频动效、机械设计（官方案例含 FreeCAD / Blender 机械臂、Three.js 可漫游场景）。🔴 **定价：官方 Model API 尚未开放**（口径为「完成安全评估后开放」，无时间表），因此**没有官方 per-token 牌价**；当前唯一官方付费通道是 GLM Coding Plan（$18 / $80 / $168 每月，额度制：4.6 信用/万输入、1.1 缓存、16 输出，约为 GLM-5.3 的 2/3，同等额度可覆盖约 1.5 倍 token）。库内价格行取**第三方渠道牌价**：火山引擎 Trae 计费页（2026-11-24 更新）列 GLM-5.4 为 **¥8 入 / ¥2 缓存命中 / ¥28 出**，与 GLM-5.3 同档 → 记为 `estimated`，**不是官方 API 价**，官方开放后须复核替换。⚠️ 权重「计划负责任地开源」，截至 11/25 无时间表 → `open_weights=0`。🔴 **无第三方榜分**：llm-stats 456 条目中无 GLM-5.4，AA 模型索引、vals.ai、tbench.ai 亦均无条目 → 按本库纪律**入「待评级」、不参与综合分**（缺纵轴就不画点）。可查的对比只有厂商/私测：官方称编程能力较 GLM-5.3 +55.8%（未公布完整跑分）；海外评测者 AICodeKing 私测 33.2，与 GPT-6.2 Astra（33.6）基本持平、落后 Opus 5.5（34.7）约 5%；KingBench 4 开源模型第一（工具调用失败率 1.56%、重试恢复率 66%）。速度：非高峰 ≈200 tok/s、高峰 70–80 tok/s。已知局限由官方主动说明（长程任务偶发过度思考）。 ｜**2026-11-29 复核**：① **GLM Coding Plan 已全量开放**（含 V2 / V3 / 团队版，额度统一提到原 1.5 倍；ZCode 4.0 / Trae / Qoder / WorkBuddy / OpenCode 同步可用），但**官方 Model API 仍未开放**、Z.ai 价目表仍无此行 → 库内价格仍为火山引擎 Trae 渠道价（`estimated`）。② 官方路线图提到 **GLM-5.5（约 3T 参数）计划 12 月发布**，用来验证 Loop 架构在更大参数规模上是否继续有效 —— **属预告，未落地，不入池**。③ B 站 11/24–11/29 实测共识（8 条、最高 13.5k 播放）：**能力属第一梯队中段、但「雷霆大思考」代价极高**——长任务 token 消耗可达同类 Flash 档 5 倍、单题思考 28 分钟（1680s）后才写第一行代码、有人「几千万 token 写一个小功能」把套餐额度烧穿；**短任务与长任务的结论正好相反**（短题平庸、长构建反超），KingBench 4 最高档 33.2/60 在 19 款里排第 7、开放权重阵营第一（注意该榜是评测者自建，非第三方公共榜）。 ｜**2026-12-02 复核**：路透 11-26 称 GLM-5.5（约 3T）因芯片管制 + 蒸馏封堵**推迟到 2027Q1**，智谱 IR 与高管（杨昊翊）当日否认，**仍定 12 月发布**；高盛调研纪要口径：参数为 GLM-5.4 的 4 倍、全新架构（Loop Transformer 属过渡设计）、**预训练已完成、后训练收尾**，重点强化复杂编程。→ 仍属**预告**，未落地不入池；GLM-5.4 的**官方 Model API 至今未开放**（安全评估后），Z.ai 价目表仍无此行，库内价格仍是火山引擎 Trae 渠道价（estimated）。 ｜🔴 **2026-12-06：官方 Model API 已开放（12-02 起），价格转正**：文档新增「迁移至 GLM-5.4」专页与「GLM-5.4（New）」模型页，**Model Code `glm-5.4`**，1M 上下文 / 128K 最大输出，强制默认开启深度思考（`thinking={type:'enabled'}`，由 `reasoning_effort` 调档），保留式思考默认开启。官方 API 定价表实读：**¥8 输入 / ¥2 缓存命中 / ¥28 输出** 每百万 token（缓存存储限时免费），**与 GLM-5.3 同价** → 库内价格行由火山引擎 Trae 渠道估价（estimated）改为官方 `standard`（verified）。GLM Coding Plan 侧额度为 GLM-5.3 的 1.5 倍。第三方分：**llm-stats 已收录条目（#437）但四维仍为 null**；**AA 模型页已有分：智能指数 41.68（max 档）、单任务成本 $5.08**（同档 Opus 5.5 $10.0、Fable 5.2 $26.5、Gemini 4 Neon $6.44）——按本库纪律，AA 榜在库内仍是 2026-09-07 的 v4.2 单一板期，**单条 v5 观测不插入旧板**（版本混杂会造出假离群点），GLM-5.4 继续留「待评级」，AA 分只作选型参考入 notes；AA 整组换版仍挂账。B 站 12-02~12-06 新实测转向「能干什么」：像素动画 10 分钟成片、一段提示词出 3D 赛车游戏、国外博主盲测能压 Claude 系列 —— 口碑由「贵而强」转为「泛 Coding 实用」。 ｜**2026-12-09 复核**：官方价目逐行未变（GLM-5.4 8 / 28 / 缓存命中 2；GLM-5.3 同价；GLM-5.3-Flash 0.8/2.8；GLM-5.3-FlashX 2/7）。**GLM-5.5 仍无官方公告**：截至 12-07 第三方核查，Z.ai 开发者 release notes 仍停在 8 月 GLM-5.3-Flash、API 价目页最新仍是 GLM-5.4、Hugging Face 无 5.5/6 仓库、OpenRouter 列表止于 glm-5.4；Reuters 11-26 称原定 11 月目标已错过、可能滑到 2027Q1，Z.ai 高管当日晚称该报道「fake news」但**未给任何日期**。→ 继续挂「待发布」，不入池。"
   },
   {
    "id": "minimax-m4",
@@ -1085,7 +1085,7 @@
    "open_weights": 0,
    "license": "闭源权重（官方称安全评测完成后数周内开放）",
    "is_latest": 1,
-   "notes": "🆕 **12-03 晚发布、12-06 入池**：MiniMax 新一代旗舰，**总参 2.74T / 单 token 激活 66B**（较 6-01 的 M3 参数翻 6 倍余、激活约 3 倍），1M 上下文，原生多模态（文/图/视频入、文出）。官方称「迄今训练过最智能的模型」，在编程、专业知识、RSI、芯片设计、金融商业、设计（3D/游戏/视频）与 Computer Use 上达到国内与开源阵营前沿（厂商自报，无独立复现）。架构关键：**全部 68 个注意力层改用 MSA2 稀疏注意力**，每 token 所需 KV 容量降 4 倍，预填充/解码吞吐分别提升 4.48× / 8×；**MFlashKV** 把大部分 KV 放 SSD、HBM 只留热点块与索引，降低对单一高端 GPU 与 HBM 的依赖。国产芯片落点是发布重点：华为昇腾 950DT 与阿里平头哥真武 M890 超节点完成推理部署，SemiAnalysis 口径在 100 tok/s/用户 下单芯片解码 1589 tok/s，同输出速度下吞吐约为 GB300 上 Kimi K3.1 的 3 倍（而昇腾 950DT 的 HBM 容量与算力只有 GB300 的 50% 与 13%，属厂商/SemiAnalysis 联合口径）。**价格（官方 12-03）**：国内 ¥5 入 / ¥20 出 / ¥0.3 缓存读取；海外 $0.80 / $3.10 / $0.05 每百万 token。**权重未开**：官方称完成内部与第三方安全评测后「数周内」开放 → open_weights=0，开放后须复核改 1。第三方分：llm-stats 12-05 板首发即 **#77（41.67 / 41.24 / 29.65 / 28.08）**；AA 智能指数 **46.7（max 档）**、单任务成本 $1.74。⚠️ 库内 `minimax-m3` 旗舰位由本行接替（is_latest→0）。"
+   "notes": "🆕 **12-03 晚发布、12-06 入池**：MiniMax 新一代旗舰，**总参 2.74T / 单 token 激活 66B**（较 6-01 的 M3 参数翻 6 倍余、激活约 3 倍），1M 上下文，原生多模态（文/图/视频入、文出）。官方称「迄今训练过最智能的模型」，在编程、专业知识、RSI、芯片设计、金融商业、设计（3D/游戏/视频）与 Computer Use 上达到国内与开源阵营前沿（厂商自报，无独立复现）。架构关键：**全部 68 个注意力层改用 MSA2 稀疏注意力**，每 token 所需 KV 容量降 4 倍，预填充/解码吞吐分别提升 4.48× / 8×；**MFlashKV** 把大部分 KV 放 SSD、HBM 只留热点块与索引，降低对单一高端 GPU 与 HBM 的依赖。国产芯片落点是发布重点：华为昇腾 950DT 与阿里平头哥真武 M890 超节点完成推理部署，SemiAnalysis 口径在 100 tok/s/用户 下单芯片解码 1589 tok/s，同输出速度下吞吐约为 GB300 上 Kimi K3.1 的 3 倍（而昇腾 950DT 的 HBM 容量与算力只有 GB300 的 50% 与 13%，属厂商/SemiAnalysis 联合口径）。**价格（官方 12-03）**：国内 ¥5 入 / ¥20 出 / ¥0.3 缓存读取；海外 $0.80 / $3.10 / $0.05 每百万 token。**权重未开**：官方称完成内部与第三方安全评测后「数周内」开放 → open_weights=0，开放后须复核改 1。第三方分：llm-stats 12-05 板首发即 **#77（41.67 / 41.24 / 29.65 / 28.08）**；AA 智能指数 **46.7（max 档）**、单任务成本 $1.74。⚠️ 库内 `minimax-m3` 旗舰位由本行接替（is_latest→0）。 ｜**2026-12-09 追记（不改分）**：12-08 新华财经口径——M4 已在**华为昇腾 950DT** 与阿里平头哥真武 M890 超节点完成推理部署，官方称 100 TPS 输出下昇腾 950DT 的吞吐是 GB300 跑 Kimi-K3.1 的 **3 倍**（而该卡 HBM 容量为 GB300 的 50%、算力 13%）；火山方舟 Agent Plan 12-08 上架 `minimax-m4`。价格与权重状态未变（仍 ¥5/¥0.3/¥20、$0.8/$0.05/$3.1，权重未开）。B 站 12-08 集中出现 6 条以上实测（最高 6,395 播放），口碑集中在「3D/建模强、长任务偶有自检失败」。"
   },
   {
    "id": "qwen4-35b-a3b",
@@ -7094,11 +7094,11 @@
   {
    "platform": "docs",
    "url": "https://www.vals.ai/benchmarks/swebench",
-   "title": "vals.ai SWE-bench Verified 已归档（board 冻结在 2026-09-01）",
-   "excerpt": "页面顶部原文：「Archived Benchmark — Since performance on this benchmark has saturated, we no longer run this benchmark on new model releases. Previous results are preserved here for posterity.」榜首仍是 Claude Opus 5 97.00%、DeepSeek V4 Pro 0813 96.40%、GPT-5.6 Sol 96.20%。→ 该基准已达饱和上限、不再产生新分，后续日更不再期待增量，需换用其他独立评测口径。",
-   "tags": "valsai,swebench,archived,methodology",
+   "title": "vals.ai SWE-bench Verified（12-09 复核）：板期仍冻结 2026-09-01，88 条无增减",
+   "excerpt": "页面标注 Updated 9/1/2026；88 systems；榜首 Claude Opus 5 97.00%（±0.76）、DeepSeek V4 Pro 0813 96.40%、GPT-5.6 Sol 96.20%。与 11/29、12/02、12/06 三次读数逐值一致 → 无增量，仍不纳入日更期待。",
+   "tags": "valsai,swebench,archived",
    "fetched_at": "2026-09-05",
-   "captured_at": "2026-12-06"
+   "captured_at": "2026-12-09"
   },
   {
    "platform": "third_party",
@@ -7719,11 +7719,12 @@
    "tags": "bytedance,doubao,ark,pricing,verification,no-change"
   },
   {
-   "platform": "pricing",
+   "platform": "docs",
    "url": "https://platform.moonshot.cn/docs/pricing/chat",
-   "title": "Kimi 官方价目表（2026-09-20 复核：逐项未变）",
-   "excerpt": "K3 系列 kimi-k3（1M tokens）：缓存写入 TTL 5min ¥20.00 / TTL 1h ¥40.00；输入（缓存命中）¥2.00；输入（缓存未命中）¥20.00；输出 ¥100.00；上下文 1,048,576 tokens。K2 系列：kimi-k2.7-code 1.30/6.50/27.00、kimi-k2.7-code-highspeed 2.60/13.00/54.00、kimi-k2.6 1.10/6.50/27.00（262,144 tokens）。库内 kimi-k3 输出价 100 与官方一致 → 无变动。",
-   "tags": "moonshot,kimi,pricing,verification,no-change"
+   "title": "Kimi 官方计费页（12/09 实读）：K3.1 Pro 仍为旗舰，K2 系列 12 月底全线下线",
+   "excerpt": "页面文案：「Kimi K3.1 Pro 是 Kimi 面向长程编程与端到端知识工作的旗舰模型，1M token 上下文」；「K2 系列模型将于 2026 年 10 月 31 日起停止向新注册用户开放，已注册用户不受影响；我们计划在 12 月底下线所有 K2 系列模型」。K3 系列（含 K3.1 Pro）价格与 12-06 逐行一致（页面文本 diff 仅站点元数据）。",
+   "tags": "moonshot,pricing,kimi-k3.1-pro,verified",
+   "captured_at": "2026-12-09"
   },
   {
    "platform": "official_doc",
@@ -9154,10 +9155,10 @@
   {
    "platform": "docs",
    "url": "https://docs.bigmodel.cn/cn/guide/start/pricing",
-   "title": "智谱官方 API 定价（12/06 实读）：GLM-5.4 已上价目表 ¥8 / ¥28，缓存命中 ¥2",
-   "excerpt": "「最新模型」表逐行：GLM-5.4 1M / 8 / 28 / 缓存存储限时免费 / 缓存命中 2 / 输入模态 图片、视频、文件、文本；GLM-5.3 同价 8 / 28；GLM-5.3-Flash 0.8 / 2.8；GLM-5.3-FlashX 2 / 7。→ GLM-5.4 官方 Model API 已开放，价格与 GLM-5.3 齐平，不是溢价档。",
+   "title": "智谱官方定价（12/09 实读）：GLM-5.4 ¥8/¥2/¥28 未变，仍无 GLM-5.5",
+   "excerpt": "「最新模型」表逐行：GLM-5.4 1M / 8 / 28 / 缓存存储限时免费 / 缓存命中 2 / 输入模态 图片、视频、文件、文本；GLM-5.3 同价；GLM-5.3-Flash 0.8 / 2.8；GLM-5.3-FlashX 2 / 7。页面无 GLM-5.5 条目，导航仍为「迁移至 GLM-5.4」。",
    "tags": "zhipu,pricing,glm-5.4,verified",
-   "captured_at": "2026-12-06"
+   "captured_at": "2026-12-09"
   },
   {
    "platform": "official_doc",
@@ -9279,11 +9280,12 @@
    "tags": "tencent,hunyuan,translation,release"
   },
   {
-   "platform": "changelog",
+   "platform": "docs",
    "url": "https://console.volcengine.com/ark/region:cn-beijing/docs/model-release-announcement",
-   "title": "火山方舟模型发布公告（更新至 2026-11-24）",
-   "excerpt": "202611 批：doubao-seed-evolving 滚动升级（多步任务规划 / 工具调用 / 事实一致性改善，统一 Model ID 自动生效）；新发 doubao-seedance-2-5-flash-261115（视频生成，480p/720p）。前者属同 ID 换权重、后者属视频支线 → 均不建行。",
-   "tags": "bytedance,release,video,rolling-alias"
+   "title": "火山方舟模型发布公告（12-08 更新）：202612 仅 GLM-5.4，另 Agent Plan 12-08 上架 minimax-m4",
+   "excerpt": "202612 段仅一条：智谱 glm-5-4-261123（新发布）。202611 段含 doubao-seed-audio-1-5-261128、doubao-seedance-2-5-flash-261115，以及 doubao-seed-evolving 的「更新」（统一 Model ID 每周迭代，非新模型）。Agent Plan 企业版上线记录：12.08 minimax-m4、12.02 glm-5.4。",
+   "tags": "bytedance,volcengine,release-log,verified",
+   "captured_at": "2026-12-09"
   },
   {
    "captured_at": "2026-11-29",
@@ -9342,12 +9344,12 @@
    "tags": "google,product-level,not-api-retirement"
   },
   {
-   "captured_at": "2026-12-02",
+   "captured_at": "2026-12-09",
    "platform": "docs",
    "url": "https://ai.google.dev/gemini-api/docs/pricing",
-   "title": "Google Gemini API 官方价目（12/02 实读）：Carbon / Argon 标准档自 12-01 起 $4/$20，缓存 $0.20",
-   "excerpt": "原文逐字：input「$2.00 through November 30, 2026. $4.00 starting December 1, 2026.」、output「$10.00 through November 30, 2026. $20.00 starting December 1, 2026.」、context caching「$0.10 → $0.20」。Neon $3/$15、Hydrogen $1.50/$7.50 未变；Argon Contributor 档 $1/$5 不涨。另：Gemini 3.8 Flash 现为 $0.75/$3.75 促销价至 12-31，2027-01-01 起回到 $1.50/$7.50。",
-   "tags": "google,pricing,gemini-4,carbon,argon,verified"
+   "title": "Google 官方定价（12/09 实读）：Argon 标 deprecated，12-15 起 API 路由到 Carbon 并按 Carbon 费率",
+   "excerpt": "原文：「Gemini 4 Argon (gemini-4-argon) is deprecated. Effective December 15, 2026, it will no longer be available to select in Google AI Studio. API requests to gemini-4-argon will automatically route to Gemini 4 Carbon (gemini-4-carbon) at Gemini 4 Carbon rates. Contributor Tier eligibility ... does not transfer automatically through the redirect.」同页价目：Carbon $4 / $20 / 缓存 $0.20；Neon $3 / $15 / $0.15；Hydrogen $1.50 / $7.50 / $0.075；Argon 自身仍列 $4 / $20 / $0.20；Gemini 3.8 Flash 促销 $0.75/$3.75 至 2026-12-31，2027-01-01 起 $1.50/$7.50。无 Gemini 4 Krypton 条目。",
+   "tags": "google,pricing,gemini-4-argon,deprecation,verified"
   },
   {
    "captured_at": "2026-12-02",
@@ -9428,6 +9430,62 @@
    "title": "腾讯混元 Hy4 系列单日 100 万亿 token（12-02）：Hy4 flash ¥0.5/¥2 口径不变",
    "excerpt": "12-02 晚官方宣布 Hy4 系列单日 tokens 首破 100 万亿；Hy4 flash 定价 ¥0.5 入 / ¥2 出 / 缓存 ¥0.02，单任务成本约为 Hy4 的 1/20；两款均已开源并放出 GGUF 量化权重（最小约原版 30%，消费级可跑）。OpenCode 数据：11-16~30 两周 Hy4 flash 处理 125 万亿 tokens、试用独立用户 16.48 万；限免延至 12-31。",
    "tags": "tencent,hy4,adoption"
+  },
+  {
+   "captured_at": "2026-12-09",
+   "platform": "news",
+   "url": "https://techpilot.ai/glm-5-5",
+   "title": "GLM-5.5 状态核查（截至 12-07）：未发布、无公告、无模型卡、无价目、无权重",
+   "excerpt": "「As of December 7, 2026, there is no GLM-5.5 and no GLM-6 you can use.」核查点：Z.ai developer release notes 最新条目仍为 8 月 GLM-5.3-Flash；API 定价页最新为 GLM-5.4；Hugging Face zai-org 无 GLM-5.5/GLM-6 仓库；OpenRouter 列表止于 glm-5.4；GLM Coding Plan 仍是 GLM-5.4 的三档。Reuters 11-26 称 11 月目标已错过、或滑至 2027Q1 或更晚，Z.ai 高管同日称延期报道为假但未给日期。",
+   "tags": "zhipu,glm-5.5,status"
+  },
+  {
+   "captured_at": "2026-12-09",
+   "platform": "news",
+   "url": "https://dev.to/aihubmix/deepseek-v5-or-v42-checking-the-release-clues-and-pinning-a-baseline-before-it-ships-41hp",
+   "title": "DeepSeek V5 / V4.2 核查（12-08）：官方日志停在 11-13，v5 只存在于测试夹具",
+   "excerpt": "官方 change log 截止 11-13；Hugging Face 最新权重为 10-17 的 V4.1-Flash-1017；无 V4.2 模型 ID。「V5 or V4.2」出自 Command Code （编码代理公司）X 帖，非 DeepSeek；`deepseek-v5` 仅见于 Harness 仓库 provider.spec.ts 的测试夹具（复制 V4 Pro 夹具改 id，其一上下文被 override 成 9 tokens），首现于 2026-09-24 commit。DeepSeek 官方唯一命名但未发布的是 V4.1 Pro。",
+   "tags": "deepseek,rumour-factcheck,v5"
+  },
+  {
+   "captured_at": "2026-12-09",
+   "platform": "news",
+   "url": "https://finance.sina.cn/tech/2026-12-08/detail-inkcmqtk6038584.d.html",
+   "title": "12-08 更正：Command Code 预告的新模型「不是 DeepSeek」，V4.2 Flash 降价 50% 属传闻",
+   "excerpt": "「CommandCode 官方人员很快表示这次不是 DeepSeek，是一家新的 AI 实验室」；网传 V4.2 Flash 降价（输入 $0.3→$0.15、输出 $1.2→$0.6）被指「0.15/0.6 本来就是现价闲时价」，若真降价闲时还要再砍半。8 万亿参数说法源自 9 月 The Information 对梁文锋投资人演讲的报道，非新消息。",
+   "tags": "deepseek,rumour-factcheck,pricing"
+  },
+  {
+   "captured_at": "2026-12-09",
+   "platform": "news",
+   "url": "https://omidsaffari.com/blog/grok-4-8",
+   "title": "Grok 4.8 状态（截至 12-07）：仅 Grok Bot 灰度，API 仍只有 grok-4.7",
+   "excerpt": "「As of December 7, 2026, Grok 4.8 has had a limited trial with some Grok Bot users, but xAI has announced no general release and lists no 4.8 model for developers to call.」官方 release timeline 仍止于 Grok 4.7；「12-09」源自 12-04 海报角标的数字 9，TestingCatalog 明确说明公司未确认任何日期；Musk 11-17 称「再打磨一到两周」。",
+   "tags": "xai,grok-4.8,status"
+  },
+  {
+   "captured_at": "2026-12-09",
+   "platform": "news",
+   "url": "https://www.qbitai.com/2026/12/515954.html",
+   "title": "GPT-6.3 Astra / Claude Sonnet 5.6 双双灰测（12-07~09）：尚无 ID 与价目",
+   "excerpt": "用户实测把 6.2 Astra 路由到新模型（社区称 6.3 Astra / 6.3 Sol）；Sonnet 5.6 侧 3D 与前端生成样本流出，开发者称「这批四款待发模型（Astra 6.3、Opus 5.6、Sonnet 5.6、Gemini Krypton）里 Sonnet 5.6 最弱」。两家均未公布模型 ID、价目或发布日期；Anthropic 11-30 表示待安全分类器改进完成后再全面开放。",
+   "tags": "openai,anthropic,grey-test,rumour"
+  },
+  {
+   "captured_at": "2026-12-09",
+   "platform": "news",
+   "url": "https://finance.sina.cn/2026-12-08/detail-inkckhxv3170767.d.html",
+   "title": "新华财经 12-08：M4 昇腾 950DT / 真武 M890 部署，DeepSeek 开源 DeepInfer",
+   "excerpt": "MiniMax 官方公众号：M4（2.74T 总参 / 660 亿激活 / 百万上下文 / 原生多模态）已在华为昇腾 950DT 与阿里平头哥真武 M890 超节点完成推理部署；100 TPS 输出下昇腾 950DT 吞吐比 GB300 跑 Kimi-K3.1 大 3 倍，而该卡 HBM 容量与算力分别只有 GB300 的 50% 与 13%。DeepSeek 开源昇腾平台生产级推理代码 DeepInfer，已承接 V4.1 Flash 大规模流量。Qwen4-35B-A3B 权重开源当日昇腾同步适配。",
+   "tags": "minimax,deepseek,chips,domestic"
+  },
+  {
+   "captured_at": "2026-12-09",
+   "platform": "docs",
+   "url": "https://mimo.mi.com/#/docs/news/v2-omni-release",
+   "title": "小米 MiMo-V2-Omni 页（页面更新 12-08）：模型为 2026-03-18 发布，$0.4/$2，非新模型",
+   "excerpt": "页面「更新时间 2026 年 12 月 08 日」，但正文对标 Claude Opus 4.6 与 Gemini 3 Pro（2026 年 2~3 月代际），llm-stats 登记的 release_date 为 2026-03-18（26.05/26.06/18.48/6.96）；API 价 $0.4 入 / $2 出、256K 上下文。→ 页面时间戳 ≠ 发布日，属旧模型页更新，**不建行**（库内亦未收该 omni 条目）。",
+   "tags": "xiaomi,mimo,date-conflation"
   }
  ],
  "community_signals": [
@@ -14818,6 +14876,116 @@
    "quote": "用 GLM-5.4 做近 10 分钟像素动画并出成片：Loop 架构在「长程、连续一致」的生产型任务上确实站得住，对应官方「泛 Coding（视频/3D/机械设计）」定位。",
    "url": "https://www.bilibili.com/video/BV1Ji1YzoEkU",
    "captured_at": "2026-12-06"
+  },
+  {
+   "model_id": "minimax-m4",
+   "platform": "bilibili",
+   "ref_id": "BV1v8Ccz9ESK",
+   "author": "AI幻想局局长",
+   "engagement": 6395,
+   "sentiment": "positive",
+   "quote": "M4 建模渲染实测：「恐怖如斯」——单提示词出带材质的机械/建筑资产，3D 与设计向是这批国产模型里最直观的优势项。",
+   "url": "https://www.bilibili.com/video/BV1v8Ccz9ESK",
+   "captured_at": "2026-12-09"
+  },
+  {
+   "model_id": "minimax-m4",
+   "platform": "bilibili",
+   "ref_id": "BV1KKkfzaE5P",
+   "author": "偏偏懂AI",
+   "engagement": 5802,
+   "sentiment": "positive",
+   "quote": "10 小时连续实测（12-08 最高播放）：日常 Coding 与文档流水线稳定，长会话不崩；代价是思考档拉满时 token 烧得快。",
+   "url": "https://www.bilibili.com/video/BV1KKkfzaE5P",
+   "captured_at": "2026-12-09"
+  },
+  {
+   "model_id": "minimax-m4",
+   "platform": "bilibili",
+   "ref_id": "BV1HvCFzhEWQ",
+   "author": "愚指导",
+   "engagement": 396,
+   "sentiment": "mixed",
+   "quote": "写小说真人盲评：M4 胜率 62%，三款新模型里最高，但距「比较好」还差 3 个点——创作向强于上一代、仍不及头部闭源。",
+   "url": "https://www.bilibili.com/video/BV1HvCFzhEWQ",
+   "captured_at": "2026-12-09"
+  },
+  {
+   "model_id": "qwen4-35b-a3b",
+   "platform": "bilibili",
+   "ref_id": "BV1mqkozaEGY",
+   "author": "玩客笔记",
+   "engagement": 768,
+   "sentiment": "positive",
+   "quote": "RTX 3080 10G 跑 Qwen4-35B：写代码破 106 tok/s，256K 上下文近满仍可用，量化后消费卡门槛进一步下探。",
+   "url": "https://www.bilibili.com/video/BV1mqkozaEGY",
+   "captured_at": "2026-12-09"
+  },
+  {
+   "model_id": "qwen4-35b-a3b",
+   "platform": "bilibili",
+   "ref_id": "BV1Kdk9zXExG",
+   "author": "不确定体验局",
+   "engagement": 909,
+   "sentiment": "positive",
+   "quote": "Mac 24G 统一内存实测：35B-A3B 仅占约 10G，16G 机型也能装，「直逼 DeepSeek 省账单」——开源 + 低激活的性价比叙事成立。",
+   "url": "https://www.bilibili.com/video/BV1Kdk9zXExG",
+   "captured_at": "2026-12-09"
+  },
+  {
+   "model_id": "glm-5.4",
+   "platform": "bilibili",
+   "ref_id": "BV1RxCMzzEFi",
+   "author": "碳基看硅基",
+   "engagement": 168,
+   "sentiment": "mixed",
+   "quote": "编程实测 48.0 分、排第 28：**效率提升但自主交付退步**——单文件与短任务更利落，长链路一次交付完成度不如 GLM-5.3。",
+   "url": "https://www.bilibili.com/video/BV1RxCMzzEFi",
+   "captured_at": "2026-12-09"
+  },
+  {
+   "model_id": "gpt-6.2-astra",
+   "platform": "bilibili",
+   "ref_id": "BV1WZkQzCEee",
+   "author": "爆裂队长NEXT",
+   "engagement": 1279,
+   "sentiment": "positive",
+   "quote": "灰测中的 GPT-6.3 Astra：给 13 张照片用 Three.js 重建冰岛孤屋，几何一致性与材质表现断层领先（灰测样本，非正式版）。",
+   "url": "https://www.bilibili.com/video/BV1WZkQzCEee",
+   "captured_at": "2026-12-09"
+  },
+  {
+   "model_id": "claude-sonnet-5-5",
+   "platform": "bilibili",
+   "ref_id": "BV1ENCVzbEJ6",
+   "author": "AI阿鲁巴",
+   "engagement": 2471,
+   "sentiment": "positive",
+   "quote": "网传 Sonnet 5.6 灰测：一次直出「八方世界」场景，3D/前端口碑反超 Sonnet 5.5 一档；尚无 ID 与价目，仅作观察。",
+   "url": "https://www.bilibili.com/video/BV1ENCVzbEJ6",
+   "captured_at": "2026-12-09"
+  },
+  {
+   "model_id": "grok-4.7",
+   "platform": "bilibili",
+   "ref_id": "BV1GcCAzHEp7",
+   "author": "渐近自由JJZY",
+   "engagement": 61652,
+   "sentiment": "neutral",
+   "quote": "12-05 AI 日报（6.1 万播放）：Gemini 4 新三兄弟现身、Opus/Sonnet 5.6 传下周、**Grok 4.8 传下周三**——全是渠道传闻，官方口径未变。",
+   "url": "https://www.bilibili.com/video/BV1GcCAzHEp7",
+   "captured_at": "2026-12-09"
+  },
+  {
+   "model_id": "deepseek-v4.1-flash",
+   "platform": "bilibili",
+   "ref_id": "BV1o7CbzvEY5",
+   "author": "B站资讯急先锋",
+   "engagement": 453,
+   "sentiment": "neutral",
+   "quote": "12-09 追踪：CommandCode 预告的开源新模型被指不是 DeepSeek，崔添翼再否认 V4.2；「8 万亿参数 + 降价 50%」仍在传，0.15 美元本就是闲时价。",
+   "url": "https://www.bilibili.com/video/BV1o7CbzvEY5",
+   "captured_at": "2026-12-09"
   }
  ]
 }
