@@ -1,12 +1,12 @@
 {
  "_meta": {
-  "source": "artificialanalysis.ai model pages (SSR payload), fetched 2026-11-22 (Gemini 4 Neon + GPT-6.1 Sol added 11/22) ; 2026-12-02: Carbon/Argon cost_per_task rebased x2 (12-01 list price step-up); xmul unchanged ; 2026-12-06: MiniMax M4 / Qwen4-35B-A3B added (GLM-5.4 kept out: still unrated, and AA lists a single effort for it) — AA lists a single effort level for each, so they are anchor-only (no ladder)",
+  "source": "artificialanalysis.ai model pages (SSR payload), fetched 2026-11-22 (Gemini 4 Neon + GPT-6.1 Sol added 11/22) ; 2026-12-02: Carbon/Argon cost_per_task rebased x2 (12-01 list price step-up); xmul unchanged ; 2026-12-06: MiniMax M4 / Qwen4-35B-A3B added (GLM-5.4 kept out: still unrated, and AA lists a single effort for it) — AA lists a single effort level for each, so they are anchor-only (no ladder) ; 2026-12-13: GPT-6.3 Astra added (5 rungs; AA also lists a 'persistent' mode at level 70 / $18.53 per task -- a run mode, not an effort rung, excluded). Muse Ember 1.1 is anchor-only (AA lists a single effort) so it lives in task_cost.json only.",
   "index": "AA Intelligence Index (current build)",
   "anchor": "vendor default effort (AA release.defaultEffort)",
   "placement": "tier y = composite + (aa_tier - aa_anchor);  tier x = price * xmul",
   "xmul": "cost per intelligence-index task at that tier / same at anchor (AA intelligenceIndexCostPerTask.cost.total; fallback: output tokens per task)",
   "note": "delta-only translation: the AA index and this composite are not the same ruler, so only tier-to-tier differences are mapped, never absolute values.",
-  "mapped": 23,
+  "mapped": 24,
   "dropped_tiers": {
    "gemini-3-8-flash": [
     "low"
@@ -995,6 +995,64 @@
      "out_tok": null,
      "cost_per_task": 0.5523201843163653,
      "anchor": true
+    }
+   ]
+  },
+  "gpt-6.3-astra": {
+   "aa_name": "GPT-6.3 Astra",
+   "aa_slug": "gpt-6-3-astra",
+   "aa_default": "medium",
+   "anchor": "medium",
+   "tiers": [
+    {
+     "effort": "low",
+     "level": 20,
+     "aa": 43.245,
+     "dy": -14.0,
+     "xmul": 0.38,
+     "out_tok": null,
+     "cost_per_task": 0.3854,
+     "anchor": false
+    },
+    {
+     "effort": "medium",
+     "level": 30,
+     "aa": 57.242,
+     "dy": 0.0,
+     "xmul": 1.0,
+     "out_tok": null,
+     "cost_per_task": 1.0136,
+     "anchor": true
+    },
+    {
+     "effort": "high",
+     "level": 40,
+     "aa": 61.052,
+     "dy": 3.81,
+     "xmul": 1.925,
+     "out_tok": null,
+     "cost_per_task": 1.951,
+     "anchor": false
+    },
+    {
+     "effort": "xhigh",
+     "level": 50,
+     "aa": 62.166,
+     "dy": 4.92,
+     "xmul": 2.7,
+     "out_tok": null,
+     "cost_per_task": 2.7371,
+     "anchor": false
+    },
+    {
+     "effort": "max",
+     "level": 60,
+     "aa": 64.03,
+     "dy": 6.79,
+     "xmul": 6.049,
+     "out_tok": null,
+     "cost_per_task": 6.1309,
+     "anchor": false
     }
    ]
   }
