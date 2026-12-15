@@ -65,8 +65,8 @@ def hist_task_cost(price_cny):
     return (_TIN * (price_cny * 0.25) + _TOUT * price_cny) / 1e6 * _K
 
 TPL = os.path.join(HERE, "scatter_tpl.html")
-OUT = os.path.join(HERE, "scatter_20261213.html")
-DATE = "2026-12-13"
+OUT = os.path.join(HERE, "scatter_20261216.html")
+DATE = "2026-12-16"
 
 # vendor_id -> canonical Chinese name used in history.json + color map
 VENDOR_CN = {
@@ -137,7 +137,7 @@ REPRESENTATIVE = {
     "zhipu": ["glm-5.3", "glm-5.3-flash"],
     "alibaba": ["qwen4-max", "qwen4-35b-a3b", "qwen3.8-max", "qwen3.8-flash-next"],
     "tencent": ["hy4-flash", "hy3"],
-    "deepseek": ["deepseek-v4.1-flash", "deepseek-v4-pro"],
+    "deepseek": ["deepseek-v4.1-flash-1214", "deepseek-v4-pro"],
     "moonshot": ["kimi-k3.1-pro"],
     "bytedance": ["doubao-2.1-pro"],
     "baidu": ["ernie-5.5-flash", "ernie-5.1"],

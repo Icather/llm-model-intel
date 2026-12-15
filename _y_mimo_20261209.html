@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+    <!-- 声明仅支持浅色，避免小米/Chromium「网页强制深色」自动反色 -->
+    <meta name="color-scheme" content="light only" />
+    <meta name="supported-color-schemes" content="light" />
+    <script>
+      // 与 BANNER_STORAGE_KEY（announce_banner_dismissed）保持一致；首帧前写入，避免关闭态 Banner 闪入
+      (function () {
+        try {
+          if (localStorage.getItem('announce_banner_dismissed')) {
+            document.documentElement.setAttribute('data-banner-dismissed', '1')
+          }
+        } catch (e) {}
+      })()
+    </script>
+    <style>
+      html[data-banner-dismissed='1'] [data-announce-banner] {
+        display: none !important;
+      }
+    </style>
+    
+    <title>Xiaomi MiMo 开放平台</title>
+    <meta property="og:url" content="https://platform.xiaomimimo.com/page?_v=20260528" />
+
+    <meta
+      name="description"
+      content="旗舰性能 · 全模态 · 面向专业场景优化 | 团队版 TokenPlan · 批量推理（Batch API） 现已搭载 V2.6 模型。"
+    />
+    <meta property="og:title" content="Xiaomi MiMo-V2.6 系列 3 款全新模型正式发布" />
+    <meta
+      property="og:description"
+      content="旗舰性能 · 全模态 · 面向专业场景优化 | 团队版 TokenPlan · 批量推理（Batch API） 现已搭载 V2.6 模型。"
+    />
+
+    <meta property="twitter:title" content="Xiaomi MiMo-V2.6 系列 3 款全新模型正式发布" />
+    <meta
+      property="twitter:description"
+      content="旗舰性能 · 全模态 · 面向专业场景优化 | 团队版 TokenPlan · 批量推理（Batch API） 现已搭载 V2.6 模型。"
+    />
+
+    
+    <meta name="twitter:card" content="summary_large_image" />
+    
+    <meta property="og:image" content="https://platform.xiaomimimo.com/og-image.jpg" />
+    <meta name="twitter:image" content="https://platform.xiaomimimo.com/og-image.jpg" />
+    
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <meta name="google-site-verification" content="fApb5wSvB0DyjGLkmMp1PESdGrmfOtPfyhdYUboSJzE" />
+    <style id="mimo-document-css-before"></style>
+  <link rel="icon" href="/platform/favicon.png"><link rel="preload" href="/platform/static/main.a4645f7901e2e1c2.chunk.js" as="script"><link rel="preload" href="/platform/static/main.0cf00839.chunk.css" as="style"><link rel="preload" href="/platform/static/max.dc77b7f93e688db3.svg" as="image" type="image/svg+xml" fetchpriority="high"><link rel="preload" href="/platform/static/MiSans-Medium.90bf93063efa3ccb.woff2" as="font" type="font/woff2" crossorigin><style id="mimo-font-misans">@font-face{font-family:'MiSans Fallback';src:local('Arial');size-adjust:106%;ascent-override:92%;descent-override:24%;line-gap-override:0%;}@font-face{font-family:'MiSans';src:url('/platform/static/MiSans-Medium.90bf93063efa3ccb.woff2') format('woff2');font-weight:500;font-style:normal;font-display:optional;}</style></head>
+  <body>
+    <div id="root"></div>
+  <script>!function(){var e,t,n,r,o,a,c,f={58828:function(e,t,n){Promise.all([n.e(429),n.e(889)]).then(n.bind(n,20106))}},i={};function u(e){var t=i[e];if(void 0!==t)return t.exports;var n=i[e]={exports:{}};return f[e].call(n.exports,n,n.exports,u),n.exports}if(u.m=f,u.n=function(e){var t=e&&e.__esModule?function(){return e.default}:function(){return e};return u.d(t,{a:t}),t},t=Object.getPrototypeOf?function(e){return Object.getPrototypeOf(e)}:function(e){return e.__proto__},u.t=function(n,r){if(1&r&&(n=this(n)),8&r||"object"==typeof n&&n&&(4&r&&n.__esModule||16&r&&"function"==typeof n.then))return n;var o=Object.create(null);u.r(o);var a={};e=e||[null,t({}),t([]),t(t)];for(var c=2&r&&n;("object"==typeof c||"function"==typeof c)&&!~e.indexOf(c);c=t(c))Object.getOwnPropertyNames(c).forEach(function(e){a[e]=function(){return n[e]}});return a.default=function(){return n},u.d(o,a),o},u.d=function(e,t,n){var r=function(t,n){for(var r in t)if(u.o(t,r)&&!u.o(e,r)){var o={enumerable:!0};o[n]=t[r],Object.defineProperty(e,r,o)}};r(t,"get"),r(n,"value")},u.f={},u.e=function(e){return Promise.all(Object.keys(u.f).reduce(function(t,n){return u.f[n](e,t),t},[]))},u.u=function(e){return"static/"+(889===e?"main":e)+"."+({119:"c5ee9862ba4f8711",121:"bfeee712d1c58871",128:"48bb93f0de25b7f8",138:"cd6527d73c4a7676",146:"95af5a296f1fc1cb",184:"02c0732be1e56928",214:"aa4c2da204a19489",215:"f0d1ed7c17d2262b",220:"8dc94c7e69024ba4",221:"825e3c7d51b3d184",244:"ef67db3edd7d1443",246:"1ec396f5dc6dbe4e",289:"e062bca1f96a4093",326:"9811d9b73212c6cf",34:"a93e9e5a2cc247b0",354:"bfc09061338bd933",383:"514819ec9bff814f",389:"225e6040f002f6fd",427:"04c38a7190a04d37",429:"829b1fe567e0053a",455:"ada49e39af6b802b",5:"94fe62a3f471ea4b",531:"32abda86e545c44e",535:"aa3ee56bbfc1a2d2",536:"07d58b8bead4d3fd",543:"00b4c469313afc92",548:"bdb2816de2089e66",580:"407e9eb3ab483b05",583:"cf83b41e66a84a11",610:"901c720e19e4dd4d",638:"6f0a6b5c3373f5d8",643:"7dccbbeb65a3f402",669:"c23ff366d9ab9626",725:"ff3fdb1877ec868e",73:"6c8600025f4941b2",758:"30117ec6bc4da366",796:"4cae392df1238676",8:"f59e29bac50cbc6b",825:"51ffd3ef8309e2c6",833:"8c54d89b86bfb709",838:"aa63efb842555c7e",844:"517e8fdd6dc51870",871:"5bb36abbc657a866",876:"5004404a5e166b26",889:"a4645f7901e2e1c2",924:"581a9a394c00447c",932:"96072af4600922e2",951:"effc09430694f97c"})[e]+".chunk.js"},u.miniCssF=function(e){return"static/"+(889===e?"main":e)+"."+({119:"584127eb",138:"52d79193",146:"998b2d0d",221:"a7457a33",244:"8ad56155",289:"0b565d8f",326:"bf538de6",429:"7be7cda0",535:"bc5b3baf",536:"bf0ffe88",548:"ab70b621",580:"9dbf1cf0",610:"4abfbbc2",669:"d054edaa",725:"2ab558cb",825:"b7b3336a",833:"4a6daeaa",838:"e9705927",871:"48b2a35f",889:"0cf00839",951:"d9c3a7b7"})[e]+".chunk.css"},u.g=function(){if("object"==typeof globalThis)return globalThis;try{return this||Function("return this")()}catch(e){if("object"==typeof window)return window}}(),u.o=function(e,t){return Object.prototype.hasOwnProperty.call(e,t)},n={},r="mimo_document:",u.l=function(e,t,o,a){if(n[e])return void n[e].push(t);if(void 0!==o)for(var c,f,i=document.getElementsByTagName("script"),d=0;d<i.length;d++){var l=i[d];if(l.getAttribute("src")==e||l.getAttribute("data-rspack")==r+o){c=l;break}}c||(f=!0,(c=document.createElement("script")).timeout=120,u.nc&&c.setAttribute("nonce",u.nc),c.setAttribute("data-rspack",r+o),c.src=e,0!==c.src.indexOf(window.location.origin+"/")&&(c.crossOrigin="anonymous")),n[e]=[t];var b=function(t,r){c.onerror=c.onload=null,clearTimeout(s);var o=n[e];if(delete n[e],c.parentNode&&c.parentNode.removeChild(c),o&&o.forEach(function(e){return e(r)}),t)return t(r)},s=setTimeout(b.bind(null,void 0,{type:"timeout",target:c}),12e4);c.onerror=b.bind(null,c.onerror),c.onload=b.bind(null,c.onload),f&&document.head.appendChild(c)},u.r=function(e){"u">typeof Symbol&&Symbol.toStringTag&&Object.defineProperty(e,Symbol.toStringTag,{value:"Module"}),Object.defineProperty(e,"__esModule",{value:!0})},u.p="/platform/","u">typeof document){var d=function(e,t,n,r,o,a){var c=document.createElement("link");return c.rel="stylesheet",c.type="text/css",u.nc&&(c.nonce=u.nc),c.href=t,0!==c.href.indexOf(window.location.origin+"/")&&(c.crossOrigin="anonymous"),c.onerror=c.onload=function(n){if(c.onerror=c.onload=null,"load"===n.type)r();else{var a=n&&("load"===n.type?"missing":n.type),f=n&&n.target&&n.target.href||t,i=Error("Loading CSS chunk "+e+" failed.\\n("+f+")");i.code="CSS_CHUNK_LOAD_FAILED",i.type=a,i.request=f,c.parentNode&&c.parentNode.removeChild(c),o(i)}},n?n.parentNode.insertBefore(c,n.nextSibling):document.head.appendChild(c),c},l=function(e,t){for(var n=document.getElementsByTagName("link"),r=0;r<n.length;r++){var o=n[r],a=o.getAttribute("data-href")||o.getAttribute("href");if(a&&(a=a.split("?")[0]),"stylesheet"===o.rel&&(a===e||a===t))return o}for(var c=document.getElementsByTagName("style"),r=0;r<c.length;r++){var o=c[r],a=o.getAttribute("data-href");if(a===e||a===t)return o}},b={474:0};u.f.miniCss=function(e,t,n){if(b[e])t.push(b[e]);else 0!==b[e]&&({119:1,138:1,146:1,221:1,244:1,289:1,326:1,429:1,535:1,536:1,548:1,580:1,610:1,669:1,725:1,825:1,833:1,838:1,871:1,889:1,951:1})[e]&&t.push(b[e]=new Promise(function(t,r){var o=u.miniCssF(e),a=u.p+o;if(l(o,a))return t();d(e,a,null,t,r,n)}).then(function(){b[e]=0},function(t){throw delete b[e],t}))}}o={474:0},u.f.j=function(e,t){var n=u.o(o,e)?o[e]:void 0;if(0!==n)if(n)t.push(n[2]);else{var r=new Promise(function(t,r){n=o[e]=[t,r]});t.push(n[2]=r);var a=u.p+u.u(e),c=Error();u.l(a,function(t){if(u.o(o,e)&&(0!==(n=o[e])&&(o[e]=void 0),n)){var r=t&&("load"===t.type?"missing":t.type),a=t&&t.target&&t.target.src;c.message="Loading chunk "+e+" failed.\n("+r+": "+a+")",c.name="ChunkLoadError",c.type=r,c.request=a,n[1](c)}},"chunk-"+e,e)}},a=function(e,t){var n,r,a=t[0],c=t[1],f=t[2],i=0;if(a.some(function(e){return 0!==o[e]})){for(n in c)u.o(c,n)&&(u.m[n]=c[n]);f&&f(u)}for(e&&e(t);i<a.length;i++)r=a[i],u.o(o,r)&&o[r]&&o[r][0](),o[r]=0},(c=self.rspackChunkmimo_document=self.rspackChunkmimo_document||[]).forEach(a.bind(null,0)),c.push=a.bind(null,c.push.bind(c)),u(58828)}();</script></body>
+</html>

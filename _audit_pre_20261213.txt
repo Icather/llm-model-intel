@@ -1,0 +1,28 @@
+integrity audit  |  db=D:\workbuddy工作区\电脑调试与tailnet\model_intel\llm_intel.db
+                 |  baseline=D:\workbuddy工作区\电脑调试与tailnet\model_intel\baseline.json
+
+  ERROR 215  missing_rows
+  WARN   22  untraceable_benchmarks
+  WARN    4  undated_benchmarks
+  WARN   19  ignored_single_observation_boards
+
+
+[ERROR] missing_rows  (215)
+    in baseline but never seeded into DB
+     {"model_id": "claude-fable-5-2", "leaderboard": "llm-stats-Overall", "metric": "ts_overall"}
+     {"model_id": "claude-fable-5-2", "leaderboard": "llm-stats-Reasoning", "metric": "ts_reasoning"}
+     {"model_id": "claude-fable-5-2", "leaderboard": "llm-stats-Coding", "metric": "ts_coding"}
+     {"model_id": "claude-fable-5-2", "leaderboard": "llm-stats-Agent", "metric": "ts_agent"}
+     {"model_id": "claude-mythos-5-2", "leaderboard": "llm-stats-Overall", "metric": "ts_overall"}
+     {"model_id": "claude-mythos-5-2", "leaderboard": "llm-stats-Reasoning", "metric": "ts_reasoning"}
+     {"model_id": "claude-mythos-5-2", "leaderboard": "llm-stats-Coding", "metric": "ts_coding"}
+     {"model_id": "claude-mythos-5-2", "leaderboard": "llm-stats-Agent", "metric": "ts_agent"}
+     {"model_id": "gemini-4-neon", "leaderboard": "llm-stats-Overall", "metric": "ts_overall"}
+     {"model_id": "gemini-4-neon", "leaderboard": "llm-stats-Reasoning", "metric": "ts_reasoning"}
+     {"model_id": "gemini-4-neon", "leaderboard": "llm-stats-Coding", "metric": "ts_coding"}
+     {"model_id": "gemini-4-neon", "leaderboard": "llm-stats-Agent", "metric": "ts_agent"}
+    ... and 203 more (use --verbose to list all)
+
+(WARN categories are known/expected conditions; run with --verbose to list them)
+
+215 ERROR finding(s): composite scores or durable data are affected. Fix before trusting a ranking.
