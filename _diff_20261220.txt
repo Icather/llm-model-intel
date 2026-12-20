@@ -1,0 +1,522 @@
+targets: 56
+unmatched: [('ernie-5.1', '文心 ERNIE 5.1', False), ('hy4-lite', 'Hy4 preview 轻量版', False), ('hy4', '混元 Hy4', False)]
+
+=== CHANGES vs DB (219) ===
+  claude-fable-5-2               Overall    59.90 -> 59.32  (#1)
+  claude-fable-5-2               Reasoning  58.99 -> 59.07  (#1)
+  claude-fable-5-2               Coding     49.62 -> 45.97  (#1)
+  claude-fable-5-2               Agent      46.75 -> 44.48  (#1)
+  claude-mythos-5-2              Overall    57.65 -> 57.10  (#2)
+  claude-mythos-5-2              Reasoning  51.56 -> 51.63  (#2)
+  claude-mythos-5-2              Coding     42.80 -> 39.89  (#2)
+  claude-mythos-5-2              Agent      43.55 -> 41.64  (#2)
+  gemini-4-neon                  Overall    57.44 -> 56.97  (#3)
+  gemini-4-neon                  Reasoning  55.99 -> 56.07  (#3)
+  gemini-4-neon                  Coding     43.21 -> 40.41  (#3)
+  gemini-4-neon                  Agent      45.05 -> 43.13  (#3)
+  gpt-6.3-astra                  Overall    57.31 -> 56.88  (#4)
+  gpt-6.3-astra                  Reasoning  54.70 -> 54.78  (#4)
+  gpt-6.3-astra                  Coding     47.56 -> 44.56  (#4)
+  gpt-6.3-astra                  Agent      46.07 -> 44.14  (#4)
+  claude-opus-5-5                Overall    57.20 -> 56.60  (#5)
+  claude-opus-5-5                Reasoning  55.96 -> 56.05  (#5)
+  claude-opus-5-5                Coding     47.03 -> 43.28  (#5)
+  claude-opus-5-5                Agent      43.30 -> 40.98  (#5)
+  gpt-6.2-astra                  Overall    56.65 -> 56.21  (#6)
+  gpt-6.2-astra                  Reasoning  54.52 -> 54.60  (#6)
+  gpt-6.2-astra                  Coding     45.49 -> 42.44  (#6)
+  gpt-6.2-astra                  Agent      44.06 -> 42.08  (#6)
+  gemini-4-carbon                Overall    55.63 -> 55.12  (#7)
+  gemini-4-carbon                Reasoning  52.60 -> 52.67  (#7)
+  gemini-4-carbon                Coding     44.14 -> 40.94  (#7)
+  gemini-4-carbon                Agent      42.87 -> 40.84  (#7)
+  claude-sonnet-5-5              Overall    55.49 -> 54.89  (#8)
+  claude-sonnet-5-5              Reasoning  53.96 -> 54.05  (#8)
+  claude-sonnet-5-5              Coding     45.28 -> 41.49  (#8)
+  claude-sonnet-5-5              Agent      41.55 -> 39.22  (#8)
+  gpt-6-astra                    Overall    54.82 -> 54.34  (#9)
+  gpt-6-astra                    Reasoning  53.58 -> 53.67  (#9)
+  gpt-6-astra                    Coding     42.71 -> 39.14  (#9)
+  gpt-6-astra                    Agent      41.80 -> 39.76  (#9)
+  kimi-k3.1-pro                  Overall    53.34 -> 52.89  (#10)
+  kimi-k3.1-pro                  Reasoning  52.33 -> 52.42  (#10)
+  kimi-k3.1-pro                  Coding     40.21 -> 36.73  (#10)
+  kimi-k3.1-pro                  Agent      39.76 -> 37.68  (#10)
+  gpt-6.2-sol                    Overall    52.59 -> 52.15  (#12)
+  gpt-6.2-sol                    Reasoning  48.59 -> 48.67  (#12)
+  gpt-6.2-sol                    Coding     41.03 -> 37.78  (#12)
+  gpt-6.2-sol                    Agent      39.52 -> 37.48  (#12)
+  gemini-4-argon                 Overall    52.25 -> 51.69  (#13)
+  gemini-4-argon                 Reasoning  49.59 -> 49.67  (#13)
+  gemini-4-argon                 Coding     41.13 -> 37.69  (#13)
+  gemini-4-argon                 Agent      39.44 -> 37.25  (#13)
+  gpt-6.1-sol                    Overall    51.81 -> 51.27  (#14)
+  gpt-6.1-sol                    Reasoning  48.70 -> 48.78  (#14)
+  gpt-6.1-sol                    Coding     37.18 -> 33.50  (#14)
+  gpt-6.1-sol                    Agent      35.90 -> 33.64  (#14)
+  claude-opus-5                  Overall    51.60 -> 51.04  (#15)
+  claude-opus-5                  Reasoning  51.61 -> 51.70  (#15)
+  claude-opus-5                  Coding     37.46 -> 33.32  (#15)
+  claude-opus-5                  Agent      36.62 -> 34.48  (#15)
+  claude-fable-5-1               Overall    51.13 -> 50.70  (#17)
+  claude-fable-5-1               Reasoning  48.91 -> 48.99  (#17)
+  claude-fable-5-1               Coding     33.96 -> 30.95  (#17)
+  claude-fable-5-1               Agent      37.03 -> 34.97  (#17)
+  claude-fable-5                 Overall    51.01 -> 50.47  (#18)
+  claude-fable-5                 Reasoning  48.91 -> 49.00  (#18)
+  claude-fable-5                 Coding     41.49 -> 37.75  (#18)
+  claude-fable-5                 Agent      36.77 -> 34.36  (#18)
+  gpt-5.6-sol                    Overall    50.87 -> 50.38  (#19)
+  gpt-5.6-sol                    Reasoning  50.08 -> 50.17  (#19)
+  gpt-5.6-sol                    Coding     39.62 -> 35.82  (#19)
+  gpt-5.6-sol                    Agent      37.01 -> 34.77  (#19)
+  ernie-5.5-flash                Overall    50.42 -> 49.87  (#21)
+  ernie-5.5-flash                Reasoning  48.63 -> 48.72  (#21)
+  ernie-5.5-flash                Coding     36.63 -> 32.98  (#21)
+  ernie-5.5-flash                Agent      37.57 -> 35.48  (#21)
+  muse-spark-1-3                 Overall    50.35 -> 49.79  (#22)
+  muse-spark-1-3                 Reasoning  48.74 -> 48.83  (#22)
+  muse-spark-1-3                 Coding     37.56 -> 33.74  (#22)
+  muse-spark-1-3                 Agent      36.27 -> 34.01  (#22)
+  qwen4-max                      Overall    49.61 -> 49.06  (#23)
+  qwen4-max                      Reasoning  48.46 -> 48.55  (#23)
+  qwen4-max                      Coding     36.86 -> 33.10  (#23)
+  qwen4-max                      Agent      37.54 -> 35.27  (#23)
+  kimi-k3                        Overall    49.43 -> 49.01  (#24)
+  kimi-k3                        Reasoning  49.01 -> 49.11  (#24)
+  kimi-k3                        Coding     38.41 -> 34.75  (#24)
+  kimi-k3                        Agent      35.55 -> 33.37  (#24)
+  qwen3.8-max                    Overall    48.86 -> 48.44  (#26)
+  qwen3.8-max                    Reasoning  47.88 -> 47.97  (#26)
+  qwen3.8-max                    Coding     35.77 -> 31.98  (#26)
+  qwen3.8-max                    Agent      34.20 -> 31.78  (#26)
+  glm-5.3                        Overall    48.83 -> 48.27  (#27)
+  glm-5.3                        Reasoning  48.68 -> 48.76  (#27)
+  glm-5.3                        Coding     37.55 -> 33.80  (#27)
+  glm-5.3                        Agent      35.17 -> 32.84  (#27)
+  deepseek-v4-pro                Overall    47.93 -> 47.50  (#31)
+  deepseek-v4-pro                Reasoning  46.21 -> 46.30  (#31)
+  deepseek-v4-pro                Coding     36.57 -> 33.26  (#31)
+  deepseek-v4-pro                Agent      33.12 -> 30.90  (#31)
+  deepseek-v4.1-flash            Overall    47.93 -> 47.46  (#32)
+  deepseek-v4.1-flash            Reasoning  46.12 -> 46.21  (#32)
+  deepseek-v4.1-flash            Coding     38.28 -> 34.51  (#32)
+  deepseek-v4.1-flash            Agent      36.29 -> 33.98  (#32)
+  claude-haiku-5-5               Overall    47.63 -> 47.07  (#33)
+  claude-haiku-5-5               Reasoning  44.78 -> 44.87  (#33)
+  claude-haiku-5-5               Coding     36.75 -> 33.15  (#33)
+  claude-haiku-5-5               Agent      32.59 -> 30.27  (#33)
+  muse-wonder                    Overall    47.65 -> 47.04  (#34)
+  muse-wonder                    Reasoning  34.93 -> 35.00  (#34)
+  muse-wonder                    Coding     38.26 -> 34.61  (#34)
+  muse-wonder                    Agent      36.11 -> 33.91  (#34)
+  hy4-preview                    Overall    47.24 -> 46.82  (#35)
+  hy4-preview                    Reasoning  47.32 -> 47.41  (#35)
+  hy4-preview                    Coding     35.43 -> 32.07  (#35)
+  hy4-preview                    Agent      32.90 -> 30.63  (#35)
+  glm-5.3-flash                  Overall    47.19 -> 46.64  (#37)
+  glm-5.3-flash                  Reasoning  46.39 -> 46.48  (#37)
+  glm-5.3-flash                  Coding     30.22 -> 26.13  (#37)
+  glm-5.3-flash                  Agent      32.82 -> 30.38  (#37)
+  gemini-3-8-flash               Overall    47.12 -> 46.49  (#38)
+  gemini-3-8-flash               Reasoning  44.61 -> 44.69  (#38)
+  gemini-3-8-flash               Coding     32.74 -> 28.71  (#38)
+  gemini-3-8-flash               Agent      32.49 -> 30.16  (#38)
+  gemini-4-hydrogen              Overall    46.96 -> 46.49  (#39)
+  gemini-4-hydrogen              Reasoning  45.06 -> 45.14  (#39)
+  gemini-4-hydrogen              Coding     25.05 -> 22.64  (#39)
+  gemini-4-hydrogen              Agent      34.90 -> 33.02  (#39)
+  mimo-v2.6-pro                  Overall    47.12 -> 46.49  (#40)
+  mimo-v2.6-pro                  Reasoning  44.80 -> 44.88  (#40)
+  mimo-v2.6-pro                  Coding     36.66 -> 32.88  (#40)
+  mimo-v2.6-pro                  Agent      34.97 -> 32.64  (#40)
+  minimax-m3.1-flash             Overall    46.98 -> 46.42  (#41)
+  minimax-m3.1-flash             Reasoning  44.17 -> 44.25  (#41)
+  minimax-m3.1-flash             Coding     36.35 -> 32.68  (#41)
+  minimax-m3.1-flash             Agent      34.64 -> 32.37  (#41)
+  qwen3.8-flash-next             Overall    46.35 -> 45.90  (#44)
+  qwen3.8-flash-next             Reasoning  47.08 -> 47.18  (#44)
+  qwen3.8-flash-next             Coding     31.15 -> 27.30  (#44)
+  qwen3.8-flash-next             Agent      30.88 -> 28.24  (#44)
+  gemini-3.7-flash               Overall    45.59 -> 44.98  (#48)
+  gemini-3.7-flash               Reasoning  43.07 -> 43.15  (#48)
+  gemini-3.7-flash               Coding     29.77 -> 25.64  (#48)
+  gemini-3.7-flash               Agent      30.19 -> 27.79  (#48)
+  gpt-6.1-terra                  Overall    45.26 -> 44.80  (#51)
+  gpt-6.1-terra                  Reasoning  45.96 -> 46.04  (#51)
+  gpt-6.1-terra                  Coding     34.64 -> 31.59  (#51)
+  gpt-6.1-terra                  Agent      35.99 -> 34.03  (#51)
+  gpt-6-sol                      Overall    45.20 -> 44.40  (#54)
+  gpt-6-sol                      Reasoning  42.01 -> 42.08  (#54)
+  gpt-6-sol                      Coding     31.49 -> 27.07  (#54)
+  gpt-6-sol                      Agent      32.83 -> 30.36  (#54)
+  muse-ember-1.1                 Overall    44.69 -> 44.17  (#55)
+  muse-ember-1.1                 Reasoning  40.40 -> 40.47  (#55)
+  muse-ember-1.1                 Agent      34.17 -> 32.11  (#55)
+  doubao-2.1-pro                 Overall    44.06 -> 43.80  (#57)
+  doubao-2.1-pro                 Reasoning  45.55 -> 45.64  (#57)
+  doubao-2.1-pro                 Coding     30.56 -> 27.48  (#57)
+  doubao-2.1-pro                 Agent      29.49 -> 27.50  (#57)
+  grok-4.7                       Overall    44.30 -> 43.60  (#58)
+  grok-4.7                       Reasoning  40.78 -> 40.86  (#58)
+  grok-4.7                       Coding     32.46 -> 28.58  (#58)
+  grok-4.7                       Agent      32.10 -> 29.75  (#58)
+  muse-ember                     Overall    43.61 -> 43.07  (#62)
+  muse-ember                     Reasoning  45.42 -> 45.50  (#62)
+  muse-ember                     Coding     26.82 -> 23.76  (#62)
+  muse-ember                     Agent      30.41 -> 28.33  (#62)
+  mimo-v2.6-flash                Overall    43.29 -> 42.65  (#65)
+  mimo-v2.6-flash                Reasoning  41.87 -> 41.95  (#65)
+  mimo-v2.6-flash                Coding     31.97 -> 28.09  (#65)
+  mimo-v2.6-flash                Agent      30.75 -> 28.39  (#65)
+  qwen3.8-27b                    Overall    42.53 -> 42.14  (#69)
+  qwen3.8-27b                    Reasoning  42.40 -> 42.49  (#69)
+  qwen3.8-27b                    Coding     27.31 -> 23.56  (#69)
+  qwen3.8-27b                    Agent      27.43 -> 24.93  (#69)
+  grok-4.6                       Overall    42.43 -> 41.83  (#74)
+  grok-4.6                       Reasoning  44.33 -> 44.41  (#74)
+  grok-4.6                       Coding     30.95 -> 26.67  (#74)
+  grok-4.6                       Agent      32.15 -> 29.76  (#74)
+  deepseek-v4-flash-vision-exp   Overall    41.56 -> 41.10  (#79)
+  deepseek-v4-flash-vision-exp   Reasoning  38.20 -> 38.28  (#79)
+  deepseek-v4-flash-vision-exp   Coding     31.37 -> 28.14  (#79)
+  deepseek-v4-flash-vision-exp   Agent      28.13 -> 25.92  (#79)
+  minimax-m4                     Overall    41.28 -> 40.82  (#80)
+  minimax-m4                     Reasoning  40.99 -> 41.07  (#80)
+  minimax-m4                     Coding     29.41 -> 26.14  (#80)
+  minimax-m4                     Agent      27.91 -> 25.81  (#80)
+  hy3                            Overall    41.03 -> 40.81  (#81)
+  hy3                            Reasoning  41.35 -> 41.45  (#81)
+  hy3                            Coding     30.16 -> 27.73  (#81)
+  hy3                            Agent      25.30 -> 23.48  (#81)
+  gpt-6-luna                     Overall    41.06 -> 40.26  (#89)
+  gpt-6-luna                     Reasoning  37.35 -> 37.43  (#89)
+  gpt-6-luna                     Coding     27.07 -> 22.65  (#89)
+  gpt-6-luna                     Agent      28.41 -> 25.87  (#89)
+  deepseek-v4-flash              Overall    40.68 -> 40.24  (#90)
+  deepseek-v4-flash              Reasoning  38.65 -> 38.74  (#90)
+  deepseek-v4-flash              Coding     29.40 -> 26.24  (#90)
+  deepseek-v4-flash              Agent      26.95 -> 24.77  (#90)
+  qwen4-35b-a3b                  Overall    40.70 -> 40.14  (#92)
+  qwen4-35b-a3b                  Reasoning  38.17 -> 38.26  (#92)
+  qwen4-35b-a3b                  Coding     26.30 -> 21.99  (#92)
+  qwen4-35b-a3b                  Agent      29.21 -> 26.75  (#92)
+  hy4-flash                      Overall    40.37 -> 39.78  (#94)
+  hy4-flash                      Reasoning  40.14 -> 40.22  (#94)
+  hy4-flash                      Coding     23.80 -> 19.37  (#94)
+  hy4-flash                      Agent      27.76 -> 25.28  (#94)
+  minimax-m3                     Overall    39.78 -> 39.54  (#97)
+  minimax-m3                     Reasoning  39.79 -> 39.88  (#97)
+  minimax-m3                     Coding     29.04 -> 26.47  (#97)
+  minimax-m3                     Agent      24.74 -> 22.86  (#97)
+  gemini-3-pro                   Overall    37.28 -> 37.25  (#109)
+  gemini-3-pro                   Reasoning  37.44 -> 37.52  (#109)
+  gemini-3-pro                   Coding     23.74 -> 22.98  (#109)
+  gemini-3-pro                   Agent      14.14 -> 13.13  (#109)
+  deepseek-v4.1-flash-1214       Overall    32.56 -> 32.21  (#156)
+  deepseek-v4.1-flash-1214       Reasoning  31.76 -> 31.82  (#156)
+  deepseek-v4.1-flash-1214       Coding     24.10 -> 21.69  (#156)
+  deepseek-v4.1-flash-1214       Agent      23.59 -> 22.06  (#156)
+  mimo-v2.5-pro                  Overall    24.53 -> 24.20  (#222)
+  mimo-v2.5-pro                  Reasoning  23.07 -> 22.87  (#222)
+  mimo-v2.5-pro                  Coding     30.73 -> 28.78  (#222)
+  mimo-v2.5-pro                  Agent      22.32 -> 20.50  (#222)
+
+rows: 219  models: 55
+skipped models with no ls entry: []
+
+=== ranked order (tracked) ===
+#1    claude-fable-5-2                 claude-fable-5-2             59.32/59.07/45.97/44.48
+#2    claude-mythos-5-2                claude-mythos-5-2            57.1/51.63/39.89/41.64
+#3    gemini-4-neon                    gemini-4-neon                56.97/56.07/40.41/43.13
+#4    gpt-6.3-astra                    gpt-6.3-astra                56.88/54.78/44.56/44.14
+#5    claude-opus-5-5                  claude-opus-5-5              56.6/56.05/43.28/40.98
+#6    gpt-6.2-astra                    gpt-6.2-astra                56.21/54.6/42.44/42.08
+#7    gemini-4-carbon                  gemini-4-carbon              55.12/52.67/40.94/40.84
+#8    claude-sonnet-5-5                claude-sonnet-5-5            54.89/54.05/41.49/39.22
+#9    gpt-6-astra                      gpt-6-astra                  54.34/53.67/39.14/39.76
+#10   kimi-k3.1-pro                    kimi-k3.1-pro                52.89/52.42/36.73/37.68
+#12   gpt-6.2-sol                      gpt-6.2-sol                  52.15/48.67/37.78/37.48
+#13   gemini-4-argon                   gemini-4-argon               51.69/49.67/37.69/37.25
+#14   gpt-6.1-sol                      gpt-6.1-sol                  51.27/48.78/33.5/33.64
+#15   claude-opus-5                    claude-opus-5                51.04/51.7/33.32/34.48
+#17   claude-fable-5-1                 claude-fable-5-1             50.7/48.99/30.95/34.97
+#18   claude-fable-5                   claude-fable-5               50.47/49/37.75/34.36
+#19   gpt-5.6-sol                      gpt-5.6-sol                  50.38/50.17/35.82/34.77
+#21   ernie-5.5-flash                  ernie-5.5-flash-preview      49.87/48.72/32.98/35.48
+#22   muse-spark-1-3                   muse-spark-1.3               49.79/48.83/33.74/34.01
+#23   qwen4-max                        qwen4-max                    49.06/48.55/33.1/35.27
+#24   kimi-k3                          kimi-k3                      49.01/49.11/34.75/33.37
+#26   qwen3.8-max                      qwen3.8-max                  48.44/47.97/31.98/31.78
+#27   glm-5.3                          glm-5.3                      48.27/48.76/33.8/32.84
+#31   deepseek-v4-pro                  deepseek-v4-pro-0813         47.5/46.3/33.26/30.9
+#32   deepseek-v4.1-flash              deepseek-v4.1-flash          47.46/46.21/34.51/33.98
+#33   claude-haiku-5-5                 claude-haiku-5-5             47.07/44.87/33.15/30.27
+#34   muse-wonder                      muse-wonder                  47.04/35/34.61/33.91
+#35   hy4-preview                      hy4-preview                  46.82/47.41/32.07/30.63
+#37   glm-5.3-flash                    glm-5.3-flash                46.64/46.48/26.13/30.38
+#38   gemini-3-8-flash                 gemini-3.8-flash             46.49/44.69/28.71/30.16
+#39   gemini-4-hydrogen                gemini-4-hydrogen            46.49/45.14/22.64/33.02
+#40   mimo-v2.6-pro                    mimo-v2.6-pro                46.49/44.88/32.88/32.64
+#41   minimax-m3.1-flash               minimax-m3.1-flash           46.42/44.25/32.68/32.37
+#44   qwen3.8-flash-next               qwen3.8-flash-next           45.9/47.18/27.3/28.24
+#48   gemini-3.7-flash                 gemini-3.7-flash             44.98/43.15/25.64/27.79
+#51   gpt-6.1-terra                    gpt-6.1-terra                44.8/46.04/31.59/34.03
+#54   gpt-6-sol                        gpt-6-sol                    44.4/42.08/27.07/30.36
+#55   muse-ember-1.1                   muse-ember-1.1               44.17/40.47/None/32.11
+#57   doubao-2.1-pro                   seed-2.1-pro                 43.8/45.64/27.48/27.5
+#58   grok-4.7                         grok-4.7                     43.6/40.86/28.58/29.75
+#62   muse-ember                       muse-ember-1.0               43.07/45.5/23.76/28.33
+#65   mimo-v2.6-flash                  mimo-v2.6-flash              42.65/41.95/28.09/28.39
+#69   qwen3.8-27b                      qwen3.8-27b                  42.14/42.49/23.56/24.93
+#74   grok-4.6                         grok-4.6                     41.83/44.41/26.67/29.76
+#79   deepseek-v4-flash-vision-exp     deepseek-v4-flash-vision-exp 41.1/38.28/28.14/25.92
+#80   minimax-m4                       minimax-m4                   40.82/41.07/26.14/25.81
+#81   hy3                              hy3                          40.81/41.45/27.73/23.48
+#89   gpt-6-luna                       gpt-6-luna                   40.26/37.43/22.65/25.87
+#90   deepseek-v4-flash                deepseek-v4-flash-0731       40.24/38.74/26.24/24.77
+#92   qwen4-35b-a3b                    qwen4-35b-a3b                40.14/38.26/21.99/26.75
+#94   hy4-flash                        hy4-flash                    39.78/40.22/19.37/25.28
+#97   minimax-m3                       minimax-m3                   39.54/39.88/26.47/22.86
+#109  gemini-3-pro                     gemini-3-pro-preview         37.25/37.52/22.98/13.13
+#156  deepseek-v4.1-flash-1214         deepseek-v4.1-flash-1214     32.21/31.82/21.69/22.06
+#222  mimo-v2.5-pro                    mimo-v2.5-pro                24.2/22.87/28.78/20.5
+#449  glm-5.4                          glm-5.4                      None/None/None/None
+
+=== NEW candidate detail ===
+
+=== ALL DeepSeek rows on board ===
+#25   DeepSeek-V4.1-Flash-1017         deepseek-v4.1-flash-1017           48.79/46.65/34.55/35.17 rel=2026-10-17 $0.3/$1.2 lic=mit
+#31   DeepSeek-V4-Pro-0813             deepseek-v4-pro-0813               47.5/46.3/33.26/30.9 rel=2026-08-13 $1.3/$2.6 lic=mit
+#32   DeepSeek-V4.1-Flash              deepseek-v4.1-flash                47.46/46.21/34.51/33.98 rel=2026-09-10 $0.22/$0.66 lic=mit
+#75   DeepSeek-V4-Pro-Max              deepseek-v4-pro-max                41.6/42.18/28.34/20.65 rel=2026-04-23 $1.3/$2.6 lic=mit
+#79   DeepSeek-V4-Flash-Vision-Exp     deepseek-v4-flash-vision-exp       41.1/38.28/28.14/25.92 rel=2026-08-21 $0.44/$1.32 lic=unknown
+#90   DeepSeek-V4-Flash-0731           deepseek-v4-flash-0731             40.24/38.74/26.24/24.77 rel=2026-07-31 $0.06/$0.18 lic=mit
+#103  DeepSeek-V4-Flash-Max            deepseek-v4-flash-max              37.8/38.73/26.38/15.75 rel=2026-04-23 $0.09/$0.18 lic=mit
+#133  DeepSeek-V4-Flash-0423           deepseek-v4-flash-0423             34.86/35.98/24.72/13.18 rel=2026-04-23 $0.09/$0.18 lic=mit
+#152  DeepSeek-V3.2-Speciale           deepseek-v3.2-speciale             32.6/31.31/17.59/8.83 rel=2025-12-01 $None/$None lic=mit
+#156  DeepSeek-V4.1-Flash-1214         deepseek-v4.1-flash-1214           32.21/31.82/21.69/22.06 rel=2026-12-14 $0.3/$1.2 lic=mit
+#157  DeepSeek-V3.2                    deepseek-v3.2                      32.02/32.14/21.84/9.83 rel=2025-12-01 $0.26/$0.38 lic=mit
+#160  DeepSeek-V3.2 (Thinking)         deepseek-reasoner                  31.37/31.49/21.7/8.94 rel=2025-12-01 $None/$None lic=mit
+#197  DeepSeek-V3.2-Exp                deepseek-v3.2-exp                  27.08/27.04/16.78/4.41 rel=2025-09-29 $None/$None lic=mit
+#231  DeepSeek-R1-0528                 deepseek-r1-0528                   23.06/22.69/7.48/-12.94 rel=2025-05-28 $0.5/$2.15 lic=mit
+#243  DeepSeek-V3.1                    deepseek-v3.1                      21.01/21.33/11.94/-1.11 rel=2025-01-10 $0.25/$0.95 lic=mit
+#292  DeepSeek R1 Zero                 deepseek-r1-zero                   15.28/15.63/4.34/None rel=2025-01-20 $None/$None lic=mit
+#298  DeepSeek-V3                      deepseek-v3                        14.43/13.72/5.51/None rel=2024-12-25 $0.32/$0.89 lic=mit_+_model_license_(commercial_use_allowed)
+#304  DeepSeek R1 Distill Llama 70B    deepseek-r1-distill-llama-70b      13.71/14.05/8.54/None rel=2025-01-20 $None/$None lic=mit
+#311  DeepSeek-V3 0324                 deepseek-v3-0324                   12.68/13.01/4.03/None rel=2025-03-25 $0.24/$0.9 lic=mit_+_model_license_(commercial_use_allowed)
+#315  DeepSeek R1 Distill Qwen 32B     deepseek-r1-distill-qwen-32b       12.21/12.58/8.12/None rel=2025-01-20 $None/$None lic=mit
+#329  DeepSeek R1 Distill Qwen 14B     deepseek-r1-distill-qwen-14b       10.03/10.43/5.52/None rel=2025-01-20 $None/$None lic=mit
+#350  DeepSeek R1 Distill Qwen 7B      deepseek-r1-distill-qwen-7b        7.42/7.82/1.65/None rel=2025-01-20 $None/$None lic=mit
+#352  DeepSeek-V2.5                    deepseek-v2.5                      7.28/7.34/5.75/None rel=2024-05-08 $None/$None lic=deepseek
+#362  DeepSeek R1 Distill Llama 8B     deepseek-r1-distill-llama-8b       5.99/6.37/2.14/None rel=2025-01-20 $None/$None lic=mit
+#382  DeepSeek VL2                     deepseek-vl2                       1.91/-2.69/None/None rel=2024-12-13 $None/$None lic=deepseek
+#392  DeepSeek VL2 Small               deepseek-vl2-small                 0.24/-4.8/None/None rel=2024-12-13 $None/$None lic=deepseek
+#415  DeepSeek R1 Distill Qwen 1.5B    deepseek-r1-distill-qwen-1.5b      -3.82/-3.43/-4.93/None rel=2025-01-20 $None/$None lic=mit
+#425  DeepSeek VL2 Tiny                deepseek-vl2-tiny                  -5.66/-13.49/None/None rel=2024-12-13 $None/$None lic=deepseek
+#443  DeepSeek-V3.2 (Non-thinking)     deepseek-chat                      None/None/None/None rel=2025-12-01 $0.28/$0.42 lic=mit
+#444  DeepSeek-R1                      deepseek-r1                        None/None/None/None rel=2025-01-20 $None/$None lic=mit
+
+=== tracked-vendor rows NOT in DB ===
+#11   Claude Mythos Preview          claude-mythos-preview          anthropic   52.41   53.8  39.26  32.92 rel=None        lic=proprietary  $None/$None
+#16   Muse Wonder Full               muse-wonder-full-1.0           meta        50.84  43.78  38.48  37.77 rel=2026-10-12  lic=proprietary  $None/$None
+#20   Muse Wonder Full               muse-wonder-full               meta        50.26  38.98  37.38  37.35 rel=2026-10-12  lic=proprietary  $None/$None
+#25   DeepSeek-V4.1-Flash-1017       deepseek-v4.1-flash-1017       deepseek    48.79  46.65  34.55  35.17 rel=2026-10-17  lic=mit          $0.3/$1.2
+#29   Claude Opus 4.8                claude-opus-4-8                anthropic    47.7  48.37   33.8  29.86 rel=2026-05-28  lic=proprietary  $5/$25
+#30   Muse Wonder                    muse-wonder-1.0                meta         47.6  40.25  35.94  34.43 rel=2026-10-12  lic=proprietary  $4/$20
+#36   GPT-5.6 Terra                  gpt-5.6-terra                  openai      46.74  45.71  32.56  31.54 rel=2026-07-09  lic=proprietary  $2/$12
+#43   Muse Spark 1.1                 muse-spark-1.1                 meta        46.22  47.91  26.86  28.67 rel=2026-07-09  lic=proprietary  $1.25/$4.25
+#47   GPT-5.5                        gpt-5.5                        openai      45.51  45.86  30.71  27.73 rel=2026-04-23  lic=proprietary  $5/$30
+#49   Claude Sonnet 5                claude-sonnet-5                anthropic   44.91  45.34  29.19  25.76 rel=2026-06-30  lic=proprietary  $2/$10
+#50   GPT-5.5 Pro                    gpt-5.5-pro                    openai       44.8  44.87   None  29.54 rel=2026-04-23  lic=proprietary  $None/$None
+#56   GPT-6.2 Astra Law              gpt-6.2-astra-law              openai      44.05   38.6   None  31.93 rel=2026-11-17  lic=proprietary  $8/$40
+#59   Muse Spark Open                muse-spark-open                meta        43.45  43.98  28.86  27.13 rel=2026-10-15  lic=muse_model_l $1.25/$4.25
+#61   Claude Opus 4.6                claude-opus-4-6                anthropic   43.16  44.22  28.47  24.53 rel=2026-02-05  lic=proprietary  $5/$25
+#64   Claude Opus 4.7                claude-opus-4-7                anthropic   42.79  44.32  31.22  26.71 rel=2026-04-16  lic=proprietary  $5/$25
+#66   Claude Mythos 5.1              claude-mythos-5-1              anthropic   42.31  41.98  32.03  31.96 rel=2026-09-01  lic=proprietary  $None/$None
+#71   GPT-5.6 Luna                   gpt-5.6-luna                   openai      41.99  41.35  27.54  25.84 rel=2026-07-09  lic=proprietary  $0.2/$1.2
+#72   GPT-5.2 Pro                    gpt-5.2-pro-2025-12-11         openai      41.88  40.63   None  17.15 rel=2025-12-11  lic=proprietary  $None/$None
+#73   Grok 4.5                       grok-4.5                       xai         41.86  41.33  26.03  25.27 rel=2026-07-16  lic=proprietary  $2/$6
+#75   DeepSeek-V4-Pro-Max            deepseek-v4-pro-max            deepseek     41.6  42.18  28.34  20.65 rel=2026-04-23  lic=mit          $1.3/$2.6
+#76   Gemini 3.1 Pro                 gemini-3.1-pro-preview         google      41.58  43.77   26.5   20.7 rel=2026-02-19  lic=proprietary  $2/$12
+#78   Gemini 3.5 Flash               gemini-3.5-flash               google      41.16   42.1  24.62  24.51 rel=2026-05-19  lic=proprietary  $1.5/$9
+#84   Seed 2.1 Turbo                 seed-2.1-turbo                 bytedance    40.7  42.74  25.06  24.92 rel=2026-06-24  lic=proprietary  $None/$None
+#87   Muse Spark                     muse-spark                     meta        40.45  39.62  21.19  12.67 rel=2026-04-08  lic=proprietary  $None/$None
+#88   Gemini 3.6 Flash               gemini-3.6-flash               google      40.34  38.95  20.73  21.77 rel=2026-07-21  lic=proprietary  $1.5/$7.5
+#91   GPT-5.4                        gpt-5.4                        openai      40.17  41.19   24.8  22.65 rel=2026-03-05  lic=proprietary  $2.5/$15
+#93   GPT-5.2                        gpt-5.2-2025-12-11             openai         40  39.61  21.86  12.18 rel=2025-12-11  lic=proprietary  $1.75/$14
+#96   Grok-4 Heavy                   grok-4-heavy                   xai         39.65  38.09   17.6   None rel=None        lic=proprietary  $None/$None
+#98   GPT-6 Cyber                    gpt-6-cyber                    openai      39.46   None  29.38  28.66 rel=2026-11-05  lic=proprietary  $20/$100
+#101  Seed 2.0 Pro                   seed-2.0-pro                   bytedance   38.05  37.64  21.56  16.23 rel=2026-02-14  lic=proprietary  $0.5/$3
+#103  DeepSeek-V4-Flash-Max          deepseek-v4-flash-max          deepseek     37.8  38.73  26.38  15.75 rel=2026-04-23  lic=mit          $0.09/$0.18
+#110  Gemini 3.8 Flash Cyber         gemini-3.8-flash-cyber         google      37.22   None  27.32  25.06 rel=2026-09-02  lic=proprietary  $None/$None
+#112  Claude Opus 4.5                claude-opus-4-5-20251101       anthropic   37.02  39.01  25.81  15.23 rel=2025-11-24  lic=proprietary  $None/$None
+#120  MiniMax M2.5                   minimax-m2.5                   minimax     35.59  35.84  25.01  15.16 rel=2026-02-12  lic=mit          $0.3/$1.2
+#122  Gemini 3 Flash                 gemini-3-flash-preview         google       35.5  36.57  20.46  15.03 rel=2025-12-17  lic=proprietary  $0.5/$3
+#123  GPT-5.1 Thinking               gpt-5.1-thinking-2025-11-12    openai       35.5  35.31  21.14   None rel=2025-11-12  lic=proprietary  $None/$None
+#125  Claude Sonnet 4.6              claude-sonnet-4-6              anthropic   35.49  37.05  20.97  20.34 rel=2026-02-17  lic=proprietary  $3/$15
+#126  GPT-5.1 Instant                gpt-5.1-instant-2025-11-12     openai       35.4  35.21  20.94   None rel=2025-11-12  lic=proprietary  $1.25/$10
+#127  GPT-5.1                        gpt-5.1-2025-11-13             openai      35.26  35.07  20.75   None rel=2025-11-13  lic=proprietary  $1.25/$10
+#130  Gemini 3.5 Flash Cyber         gemini-3.5-flash-cyber         google      35.09   None  25.36  22.85 rel=2026-07-21  lic=proprietary  $None/$None
+#132  GPT-5.3 Codex                  gpt-5.3-codex                  openai      34.88  36.11  26.48  19.52 rel=2026-02-05  lic=proprietary  $1.75/$14
+#133  DeepSeek-V4-Flash-0423         deepseek-v4-flash-0423         deepseek    34.86  35.98  24.72  13.18 rel=2026-04-23  lic=mit          $0.09/$0.18
+#135  MiniMax M2.7                   minimax-m2.7                   minimax     34.61  33.69  24.21  12.84 rel=2026-03-18  lic=mit          $0.3/$1.2
+#136  MiMo-V2.5                      mimo-v2.5                      xiaomi      34.59  34.86  24.68  17.87 rel=2026-04-22  lic=mit          $0.168/$0.336
+#137  MiMo-V2-Pro                    mimo-v2-pro                    xiaomi      34.28  36.84  22.86  14.53 rel=2026-03-18  lic=proprietary  $None/$None
+#140  Muse Spark 1.2                 muse-spark-1.2                 meta        34.05  32.25  20.45  19.42 rel=2026-08-05  lic=proprietary  $1.25/$4.25
+#142  GPT-5.1 High                   gpt-5.1-high-2025-11-12        openai       33.9  33.57   None   None rel=2025-11-12  lic=proprietary  $None/$None
+#143  Muse Glimmer-30B               muse-glimmer-30b               meta        33.86  33.67  20.32  14.17 rel=2026-08-10  lic=apache_2_0   $0.3/$1.2
+#148  Seed 1.8                       seed-1.8                       bytedance    32.8  32.37  18.49   12.8 rel=2026-02-17  lic=proprietary  $0.25/$2
+#149  GPT-5 High                     gpt-5-high-2025-08-07          openai      32.79  31.79   None   None rel=2025-08-07  lic=proprietary  $None/$None
+#150  GPT-5.2 Codex                  gpt-5.2-codex                  openai      32.78  33.68  21.86  16.28 rel=2026-01-14  lic=proprietary  $1.75/$14
+#151  Grok-4                         grok-4                         xai         32.63  31.98  17.21   None rel=2025-07-09  lic=proprietary  $None/$None
+#152  DeepSeek-V3.2-Speciale         deepseek-v3.2-speciale         deepseek     32.6  31.31  17.59   8.83 rel=2025-12-01  lic=mit          $None/$None
+#153  ERNIE 5.0                      ernie-5.0                      baidu       32.56  32.19   None   None rel=2026-01-22  lic=proprietary  $None/$None
+#154  GPT-5                          gpt-5-2025-08-07               openai      32.38  32.84   25.6   7.23 rel=2025-08-07  lic=proprietary  $None/$None
+#157  DeepSeek-V3.2                  deepseek-v3.2                  deepseek    32.02  32.14  21.84   9.83 rel=2025-12-01  lic=mit          $0.26/$0.38
+#158  Gemma 4 31B                    gemma-4-31b-it                 google      31.89  32.57   None  11.95 rel=2026-04-02  lic=apache_2_0   $0.09/$0.34
+#160  DeepSeek-V3.2 (Thinking)       deepseek-reasoner              deepseek    31.37  31.49   21.7   8.94 rel=2025-12-01  lic=mit          $None/$None
+#162  Claude Sonnet 4.5              claude-sonnet-4-5-20250929     anthropic   31.04  30.34  20.43  15.71 rel=2025-09-29  lic=proprietary  $3/$15
+#165  GPT-5.5 Instant                gpt-5.5-instant                openai      30.89  30.09   None   None rel=2026-05-05  lic=proprietary  $5/$30
+#166  Seed 2.0 Lite                  seed-2.0-lite                  bytedance   30.79  30.45  17.62   None rel=2026-02-14  lic=proprietary  $None/$None
+#167  MiniMax M2.1                   minimax-m2.1                   minimax      30.5  31.03  20.95   15.9 rel=2025-12-23  lic=mit          $0.3/$1.2
+#168  Grok 4 Fast                    grok-4-fast                    xai         30.46  29.57  18.03   1.49 rel=2025-08-28  lic=proprietary  $None/$None
+#169  Grok-3 Mini                    grok-3-mini                    xai         30.35  30.04  18.58   None rel=2025-02-17  lic=proprietary  $None/$None
+#171  GPT-5.1 Medium                 gpt-5.1-medium-2025-11-12      openai      30.21  30.04   None   None rel=2025-11-12  lic=proprietary  $1.25/$10
+#172  o3                             o3-2025-04-16                  openai      29.86  29.67  14.63   2.31 rel=2025-04-16  lic=proprietary  $None/$None
+#173  GPT-Rosalind                   gpt-rosalind-research          openai      29.72  29.56   None  18.52 rel=2026-09-11  lic=proprietary  $5/$25
+#175  Gemini 3.1 Flash-Lite          gemini-3.1-flash-lite-preview  google      29.57   30.2   None   8.15 rel=2026-03-03  lic=proprietary  $0.25/$1.5
+#177  MiMo-V2-Flash                  mimo-v2-flash                  xiaomi      29.47   29.7  16.25   6.39 rel=2025-12-16  lic=mit          $None/$None
+#178  Grok-3                         grok-3                         xai         29.38  29.17  17.49   None rel=2025-02-17  lic=proprietary  $3/$15
+#181  Claude Opus 4.1                claude-opus-4-1-20250805       anthropic   28.87     29  20.99  11.77 rel=2025-08-05  lic=proprietary  $None/$None
+#182  Gemini 2.5 Pro Preview 06-05   gemini-2.5-pro-preview-06-05   google      28.79  27.32  16.51   None rel=2025-06-05  lic=proprietary  $None/$None
+#184  GPT-5.4 mini                   gpt-5.4-mini                   openai      28.49  30.68  18.62  16.18 rel=2026-03-17  lic=proprietary  $0.75/$4.5
+#185  GPT-5.1 Codex                  gpt-5.1-codex                  openai      28.49  28.77  19.86   8.57 rel=2025-11-19  lic=proprietary  $None/$None
+#186  Gemma 4 26B-A4B                gemma-4-26b-a4b-it             google      28.46  28.18   None  10.98 rel=2026-04-02  lic=apache_2_0   $0.07/$0.34
+#187  GPT-5 Medium                   gpt-5-medium-2025-08-07        openai      28.42  27.41   None   None rel=2025-08-07  lic=proprietary  $None/$None
+#188  GPT-5.1 Codex High             gpt-5.1-codex-high             openai      28.42  28.23   None   None rel=2025-11-12  lic=proprietary  $None/$None
+#189  GPT-5.3 Chat                   gpt-5.3-chat-latest            openai      28.25   None   None   None rel=2026-03-04  lic=proprietary  $1.75/$14
+#192  Gemini 3.5 Flash-Lite          gemini-3.5-flash-lite          google      28.04  24.67  12.27   12.7 rel=2026-07-21  lic=proprietary  $0.3/$2.5
+#195  GPT OSS 120B                   gpt-oss-120b                   openai      27.59  22.08   None   None rel=2025-08-05  lic=apache_2_0   $0.037/$0.17
+#197  DeepSeek-V3.2-Exp              deepseek-v3.2-exp              deepseek    27.08  27.04  16.78   4.41 rel=2025-09-29  lic=mit          $None/$None
+#198  Seed 2.0 Mini                  seed-2.0-mini                  bytedance    26.9  28.04   1.27   0.56 rel=2026-02-17  lic=proprietary  $0.1/$0.4
+#200  Claude Opus 4                  claude-opus-4-20250514         anthropic   26.71  26.85  16.97   7.11 rel=2025-05-22  lic=proprietary  $None/$None
+#201  Gemini 2.5 Pro                 gemini-2.5-pro                 google       26.7  26.27  12.31   None rel=2025-05-20  lic=proprietary  $1.25/$10
+#203  GPT OSS 20B High               gpt-oss-20b-high               openai      26.69  26.84   None   None rel=2025-08-05  lic=apache_2_0   $None/$None
+#204  o4-mini                        o4-mini                        openai       26.3  26.37  11.48   5.24 rel=2025-04-16  lic=proprietary  $None/$None
+#205  GPT-5 mini                     gpt-5-mini-2025-08-07          openai      26.23  25.67   None   None rel=2025-08-07  lic=proprietary  $0.25/$2
+#207  GPT-5 Codex                    gpt-5-codex-2025-09-15         openai      25.81  25.68  18.97   None rel=2025-09-15  lic=proprietary  $None/$None
+#208  MiniMax M2                     minimax-m2                     minimax     25.77  25.57  17.36   7.81 rel=2025-10-27  lic=mit          $0.3/$1.2
+#209  MiMo-V2-Omni                   mimo-v2-omni                   xiaomi      25.77  25.83  17.47   5.71 rel=2026-03-18  lic=proprietary  $None/$None
+#217  GPT-5.4 nano                   gpt-5.4-nano                   openai      24.62  26.46  13.31   8.85 rel=2026-03-17  lic=proprietary  $0.2/$1.25
+#221  GPT OSS 120B High              gpt-oss-120b-high              openai       24.3  24.77   None   1.29 rel=2025-08-05  lic=apache_2_0   $None/$None
+#224  ChatGPT-4o Latest              chatgpt-4o-latest              openai      24.03  23.31   None   None rel=2024-05-13  lic=proprietary  $None/$None
+#225  Claude Haiku 4.5               claude-haiku-4-5-20251001      anthropic   23.96  24.22  19.11  11.79 rel=2025-10-15  lic=proprietary  $1/$5
+#229  Claude Sonnet 4                claude-sonnet-4-20250514       anthropic   23.27   23.4  16.17   4.54 rel=2025-05-22  lic=proprietary  $None/$None
+#231  DeepSeek-R1-0528               deepseek-r1-0528               deepseek    23.06  22.69   7.48 -12.94 rel=2025-05-28  lic=mit          $0.5/$2.15
+#234  Claude 3.7 Sonnet              claude-3-7-sonnet-20250219     anthropic   22.88  22.16  13.14   3.73 rel=2025-02-24  lic=proprietary  $None/$None
+#239  Grok-4.20 Beta Reasoning       grok-4.20-beta-0309-reasoning  xai         22.37   14.4   None   1.09 rel=2026-03-09  lic=proprietary  $None/$None
+#242  Grok 4.3                       grok-4.3                       xai         21.02  21.72   None   8.14 rel=2026-05-06  lic=proprietary  $1.25/$2.5
+#243  DeepSeek-V3.1                  deepseek-v3.1                  deepseek    21.01  21.33  11.94  -1.11 rel=2025-01-10  lic=mit          $0.25/$0.95
+#248  Gemma 4 12B                    gemma-4-12b-it                 google      20.79  21.73   None   None rel=2026-05-23  lic=apache_2_0   $None/$None
+#250  Gemini 2.5 Flash               gemini-2.5-flash               google      20.67  20.37   7.88   None rel=2025-05-20  lic=proprietary  $0.3/$2.5
+#254  MiniMax M1 80K                 minimax-m1-80k                 minimax     20.35  20.61    9.1   None rel=2025-06-16  lic=mit          $None/$None
+#255  o3-mini                        o3-mini                        openai      20.25   19.5   4.43   None rel=2025-01-30  lic=proprietary  $None/$None
+#257  o1                             o1-2024-12-17                  openai      19.92  20.32   3.84   None rel=2024-12-17  lic=proprietary  $None/$None
+#259  Grok Code Fast 1               grok-code-fast-1               xai         19.78  19.65  12.48   None rel=2025-08-28  lic=proprietary  $0.2/$1.5
+#261  MiniMax M1 40K                 minimax-m1-40k                 minimax     19.45  19.71   7.66   None rel=2025-06-16  lic=mit          $None/$None
+#264  GPT-4.5                        gpt-4.5                        openai      18.96  19.29   5.13   None rel=2025-02-27  lic=proprietary  $None/$None
+#267  o1-pro                         o1-pro                         openai      18.86   19.3   None   None rel=2024-12-17  lic=proprietary  $None/$None
+#268  Grok-4.1                       grok-4.1-2025-11-17            xai         18.59  19.67   None   None rel=2025-11-17  lic=proprietary  $None/$None
+#271  GPT-5 nano                     gpt-5-nano-2025-08-07          openai      18.28  17.71   None   None rel=2025-08-07  lic=proprietary  $None/$None
+#273  DiffusionGemma 26B-A4B         diffusiongemma-26b-a4b-it      google       18.2  17.96   None  -1.44 rel=2026-06-10  lic=apache_2_0   $None/$None
+#274  ERNIE 5.5 Flash Base           ernie-5.5-flash-base           baidu       18.15  18.45   4.43   None rel=2026-11-05  lic=proprietary  $None/$None
+#275  Claude 3.5 Sonnet              claude-3-5-sonnet-20241022     anthropic   17.96  18.98  10.89   None rel=2024-10-22  lic=proprietary  $None/$None
+#283  GPT OSS 20B                    gpt-oss-20b                    openai      16.83  14.56   None   None rel=2025-08-05  lic=apache_2_0   $0.03/$0.14
+#284  GPT-4.1                        gpt-4.1-2025-04-14             openai       16.8  17.26   4.39   None rel=2025-04-14  lic=proprietary  $2/$8
+#287  Gemini 2.0 Flash Thinking      gemini-2.0-flash-thinking      google      15.88  16.21   None   None rel=2025-01-21  lic=proprietary  $None/$None
+#289  o1-preview                     o1-preview                     openai      15.62  15.83  -4.24   None rel=2024-09-12  lic=proprietary  $None/$None
+#290  Gemini 2.0 Flash               gemini-2.0-flash               google      15.57  14.94   1.28   None rel=2024-12-01  lic=proprietary  $None/$None
+#292  DeepSeek R1 Zero               deepseek-r1-zero               deepseek    15.28  15.63   4.34   None rel=2025-01-20  lic=mit          $None/$None
+#294  Grok-4.1 Thinking              grok-4.1-thinking-2025-11-17   xai         15.18   None   1.34   1.48 rel=2025-11-17  lic=proprietary  $None/$None
+#295  Claude 3.5 Sonnet              claude-3-5-sonnet-20240620     anthropic      15  15.11  12.68   None rel=2024-06-21  lic=proprietary  $None/$None
+#298  DeepSeek-V3                    deepseek-v3                    deepseek    14.43  13.72   5.51   None rel=2024-12-25  lic=mit_+_model_ $0.32/$0.89
+#301  Llama 3.1 405B Instruct        llama-3.1-405b-instruct        meta        13.82  12.98  11.23   None rel=2024-07-23  lic=llama_3_1_co $None/$None
+#302  Llama 4 Maverick               llama-4-maverick               meta        13.78  13.48    3.1   None rel=2025-04-05  lic=llama_4_comm $0.2/$0.8
+#304  DeepSeek R1 Distill Llama 70B  deepseek-r1-distill-llama-70b  deepseek    13.71  14.05   8.54   None rel=2025-01-20  lic=mit          $None/$None
+#307  Llama 3.3 70B Instruct         llama-3.3-70b-instruct         meta         12.9  10.88   9.01   None rel=2024-12-06  lic=llama_3_3_co $0.1/$0.32
+#308  GPT-4o                         gpt-4o-2024-08-06              openai      12.89  14.65  -1.32   None rel=2024-08-06  lic=proprietary  $2.5/$10
+#310  GPT-4.1 mini                   gpt-4.1-mini-2025-04-14        openai      12.77  12.78  -4.06   None rel=2025-04-14  lic=proprietary  $0.4/$1.6
+#311  DeepSeek-V3 0324               deepseek-v3-0324               deepseek    12.68  13.01   4.03   None rel=2025-03-25  lic=mit_+_model_ $0.24/$0.9
+#315  DeepSeek R1 Distill Qwen 32B   deepseek-r1-distill-qwen-32b   deepseek    12.21  12.58   8.12   None rel=2025-01-20  lic=mit          $None/$None
+#316  Gemma 4 E4B                    gemma-4-e4b-it                 google       12.2  12.01   None   0.05 rel=2026-04-02  lic=apache_2_0   $0.02/$0.1
+#320  Gemini 2.0 Flash-Lite          gemini-2.0-flash-lite          google      11.42  11.58   None   None rel=2025-02-05  lic=proprietary  $None/$None
+#324  Gemini 1.5 Pro                 gemini-1.5-pro                 google      11.16  10.95   4.11   None rel=2024-05-01  lic=proprietary  $None/$None
+#326  GPT-4o                         gpt-4o-2024-05-13              openai      10.72  11.39  11.46   None rel=2024-05-13  lic=proprietary  $2.5/$10
+#327  Grok-2                         grok-2                         xai         10.56  10.53    8.9   None rel=2024-08-13  lic=proprietary  $None/$None
+#329  DeepSeek R1 Distill Qwen 14B   deepseek-r1-distill-qwen-14b   deepseek    10.03  10.43   5.52   None rel=2025-01-20  lic=mit          $None/$None
+#330  MedGemma 2 26B-A4B IT          medgemma-2-26b-a4b-it          google         10   2.09   None   None rel=2026-12-03  lic=health_ai_de $None/$None
+#335  Gemini 2.5 Flash-Lite          gemini-2.5-flash-lite          google       9.29   9.88  -3.47   None rel=2025-06-17  lic=creative_com $None/$None
+#336  Claude 3 Opus                  claude-3-opus-20240229         anthropic     9.1   9.01   4.88   None rel=2024-02-29  lic=proprietary  $None/$None
+#338  o1-mini                        o1-mini                        openai       9.04   9.33  14.09   None rel=2024-09-12  lic=proprietary  $None/$None
+#339  MedGemma 4B IT                 medgemma-4b-it                 google       8.62   3.31   None   None rel=2025-05-20  lic=health_ai_de $None/$None
+#340  GPT-4 Turbo                    gpt-4-turbo-2024-04-09         openai       8.39   8.46   6.98   None rel=2024-04-09  lic=proprietary  $10/$30
+#347  Grok-2 mini                    grok-2-mini                    xai          7.74   7.38   5.63   None rel=2024-08-13  lic=proprietary  $None/$None
+#350  DeepSeek R1 Distill Qwen 7B    deepseek-r1-distill-qwen-7b    deepseek     7.42   7.82   1.65   None rel=2025-01-20  lic=mit          $None/$None
+#351  Gemma 3 27B                    gemma-3-27b-it                 google       7.39   7.83   4.98   None rel=2025-03-12  lic=gemma        $0.08/$0.16
+#352  DeepSeek-V2.5                  deepseek-v2.5                  deepseek     7.28   7.34   5.75   None rel=2024-05-08  lic=deepseek     $None/$None
+#355  Llama 4 Scout                  llama-4-scout                  meta          6.9    5.7   0.02   None rel=2025-04-05  lic=llama_4_comm $0.1/$0.3
+#356  Llama 3.1 70B Instruct         llama-3.1-70b-instruct         meta         6.69   5.51   3.42   None rel=2024-07-23  lic=llama_3_1_co $0.4/$0.4
+#362  DeepSeek R1 Distill Llama 8B   deepseek-r1-distill-llama-8b   deepseek     5.99   6.37   2.14   None rel=2025-01-20  lic=mit          $None/$None
+#363  Gemma 4 E2B                    gemma-4-e2b-it                 google        5.5   4.33   None  -6.01 rel=2026-04-02  lic=apache_2_0   $None/$None
+#364  Gemini 1.5 Flash               gemini-1.5-flash               google       5.16   4.79  -0.58   None rel=2024-05-01  lic=proprietary  $None/$None
+#367  Gemma 3 12B                    gemma-3-12b-it                 google       4.75   5.26   2.46   None rel=2025-03-12  lic=gemma        $0.05/$0.15
+#369  Llama 3.2 90B Instruct         llama-3.2-90b-instruct         meta         4.38   5.87   None   None rel=2024-09-25  lic=llama3_2     $None/$None
+#370  Claude 3.5 Haiku               claude-3-5-haiku-20241022      anthropic    4.26   4.39   3.47   None rel=2024-10-22  lic=proprietary  $None/$None
+#376  GPT-4o mini                    gpt-4o-mini-2024-07-18         openai       2.91   3.33  -1.16   None rel=2024-07-18  lic=proprietary  $None/$None
+#381  GPT-4                          gpt-4-0613                     openai       2.21   2.23  -5.42   None rel=2023-06-13  lic=proprietary  $None/$None
+#382  DeepSeek VL2                   deepseek-vl2                   deepseek     1.91  -2.69   None   None rel=2024-12-13  lic=deepseek     $None/$None
+#390  Claude 3 Sonnet                claude-3-sonnet-20240229       anthropic    0.96   0.89  -1.66   None rel=2024-02-29  lic=proprietary  $None/$None
+#391  GPT-4.1 nano                   gpt-4.1-nano-2025-04-14        openai       0.51   0.88 -12.35   None rel=2025-04-14  lic=proprietary  $0.1/$0.4
+#392  DeepSeek VL2 Small             deepseek-vl2-small             deepseek     0.24   -4.8   None   None rel=2024-12-13  lic=deepseek     $None/$None
+#395  Gemini Diffusion               gemini-diffusion               google      -0.27   -0.2   2.22   None rel=2025-05-20  lic=proprietary  $None/$None
+#402  Gemma 2 27B                    gemma-2-27b-it                 google      -1.52  -1.91  -8.13   None rel=2024-06-27  lic=gemma        $None/$None
+#403  Gemini 1.5 Flash 8B            gemini-1.5-flash-8b            google       -1.6  -1.24   None   None rel=2024-03-15  lic=proprietary  $None/$None
+#404  MedGemma 2 E4B IT              medgemma-2-e4b-it              google      -1.66  -3.96   None   None rel=2026-12-03  lic=health_ai_de $None/$None
+#405  Grok-1.5V                      grok-1.5v                      xai         -1.69   -0.9   None   None rel=2024-04-12  lic=proprietary  $None/$None
+#407  Llama 3.2 11B Instruct         llama-3.2-11b-instruct         meta        -2.12  -1.59   None   None rel=2024-09-25  lic=llama_3_2_co $None/$None
+#408  Claude 3 Haiku                 claude-3-haiku-20240307        anthropic   -2.21  -2.28   0.35   None rel=2024-03-13  lic=proprietary  $None/$None
+#410  Gemma 3 4B                     gemma-3-4b-it                  google      -2.75  -3.71  -4.66   None rel=2025-03-12  lic=gemma        $0.05/$0.1
+#412  GPT-5.1 Codex Mini             gpt-5.1-codex-mini             openai      -3.42  -3.28   None   None rel=2025-11-12  lic=proprietary  $None/$None
+#413  Grok-1.5                       grok-1.5                       xai         -3.45  -3.01  -1.11   None rel=2024-03-28  lic=proprietary  $None/$None
+#414  Llama 3.1 8B Instruct          llama-3.1-8b-instruct          meta        -3.46  -4.39  -2.52   None rel=2024-07-23  lic=llama_3_1_co $0.02/$0.04
+#415  DeepSeek R1 Distill Qwen 1.5B  deepseek-r1-distill-qwen-1.5b  deepseek    -3.82  -3.43  -4.93   None rel=2025-01-20  lic=mit          $None/$None
+#416  Grok-4.20 Beta Non-Reasoning   grok-4.20-beta-0309-non-reason xai         -3.88   None   None   None rel=2026-03-09  lic=proprietary  $None/$None
+#424  Gemma 3n E4B Instructed        gemma-3n-e4b-it                google      -5.62  -6.45  -0.44   None rel=2025-06-26  lic=proprietary  $None/$None
+#425  DeepSeek VL2 Tiny              deepseek-vl2-tiny              deepseek    -5.66 -13.49   None   None rel=2024-12-13  lic=deepseek     $None/$None
+#426  Gemma 2 9B                     gemma-2-9b-it                  google      -5.66  -5.98 -11.22   None rel=2024-06-27  lic=gemma        $None/$None
+#427  Gemma 3n E4B Instructed LiteRT gemma-3n-e4b-it-litert-preview google       -6.1  -6.82  -0.38   None rel=2025-05-20  lic=gemma        $None/$None
+#428  Gemini 1.0 Pro                 gemini-1.0-pro                 google      -6.23  -8.85   None   None rel=2024-02-15  lic=proprietary  $None/$None
+#433  Llama 3.2 3B Instruct          llama-3.2-3b-instruct          meta        -6.86  -7.44   None   None rel=2024-09-25  lic=llama_3_2_co $None/$None
+#434  Gemma 3n E4B                   gemma-3n-e4b                   google      -6.96  -7.24   None   None rel=2025-06-26  lic=proprietary  $None/$None
+#437  GPT-3.5 Turbo                  gpt-3.5-turbo-0125             openai     -10.13  -9.45  -4.71   None rel=2023-03-21  lic=proprietary  $0.5/$1.5
+#438  Gemma 3n E2B Instructed LiteRT gemma-3n-e2b-it-litert-preview google     -10.49  -10.7   -4.7   None rel=2025-05-20  lic=gemma        $None/$None
+#439  Gemma 3n E2B                   gemma-3n-e2b                   google     -11.05 -11.24   None   None rel=2025-06-26  lic=proprietary  $None/$None
+#440  Gemma 3n E2B Instructed        gemma-3n-e2b-it                google     -11.53 -11.88  -4.73   None rel=2025-06-26  lic=proprietary  $None/$None
+#441  Gemma 3 1B                     gemma-3-1b-it                  google     -11.59 -13.17 -10.42   None rel=2025-03-12  lic=gemma        $None/$None
+#442  ERNIE 4.5                      ernie-4.5                      baidu      -14.38 -14.32   None   None rel=2025-06-25  lic=proprietary  $None/$None
+#443  DeepSeek-V3.2 (Non-thinking)   deepseek-chat                  deepseek     None   None   None   None rel=2025-12-01  lic=mit          $0.28/$0.42
+#444  DeepSeek-R1                    deepseek-r1                    deepseek     None   None   None   None rel=2025-01-20  lic=mit          $None/$None
+#447  Gemini 3.8 Live                gemini-3.8-live                google       None   None   None   None rel=2026-09-15  lic=proprietary  $None/$None
+#450  GPT-5.6 Cyber                  gpt-5.6-cyber                  openai       None   None   None   None rel=2026-08-10  lic=proprietary  $12.5/$75
+#451  GPT-6 Astra Law                gpt-6-astra-law                openai       None   None   None   None rel=2026-09-17  lic=proprietary  $10/$50
+#452  GPT-6 Rosalind                 gpt-6-rosalind                 openai       None   None   None   None rel=2026-10-30  lic=proprietary  $15/$75
+#453  Grok-2 Image 1212              grok-2-image-1212              xai          None   None   None   None rel=2024-12-12  lic=proprietary  $None/$None
+#454  Grok-4.1 Fast Non-Reasoning    grok-4-1-fast-non-reasoning    xai          None   None   None   None rel=2025-11-17  lic=proprietary  $0.2/$0.5
+#455  Grok-4.1 Fast Reasoning        grok-4-1-fast-reasoning        xai          None   None   None   None rel=2025-11-17  lic=proprietary  $0.2/$0.5
+#456  Grok-4.20 Multi-Agent Beta     grok-4.20-multi-agent-beta-030 xai          None   None   None   None rel=2026-03-09  lic=proprietary  $None/$None
+#457  Grok-4 Fast Non-Reasoning      grok-4-fast-non-reasoning      xai          None   None   None   None rel=2025-08-28  lic=proprietary  $None/$None
+#458  Grok-4 Fast Reasoning          grok-4-fast-reasoning          xai          None   None   None   None rel=2025-08-28  lic=proprietary  $0.2/$0.5
+#463  Llama Guard 4 12B              llama-guard-4-12b              meta         None   None   None   None rel=2025-04-28  lic=llama_4_comm $0.18/$0.18
+#467  o3-pro                         o3-pro-2025-06-10              openai       None   None   None   None rel=2025-06-10  lic=proprietary  $None/$None
+#474  Seed 2.0 Code                  seed-2.0-code                  bytedance    None   None   None   None rel=2026-04-29  lic=proprietary  $0.5/$3

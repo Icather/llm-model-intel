@@ -1,0 +1,65 @@
+PASS numbered rows == composite_scores                              56 vs 56
+PASS composite count is 56                                          56
+PASS no NaN / None in the live segment                              
+PASS ranking table rows all have the same column count              [15]
+PASS bold markers balanced on every line                            []
+PASS gemini-helium in pool (google)                                 <sqlite3.Row object at 0x000002A20BAD77F0>
+PASS gemini-helium open_weights=0 lic=Proprietary                   
+PASS gemini-helium is_latest=1                                      
+PASS gemini-helium unscored                                         
+PASS gemini-helium in unrated section                               
+PASS muse-glimmer-1-5 in pool (meta)                                <sqlite3.Row object at 0x000002A20BAD7970>
+PASS muse-glimmer-1-5 open_weights=1 lic=Apache-2.0                 
+PASS muse-glimmer-1-5 is_latest=1                                   
+PASS muse-glimmer-1-5 unscored                                      
+PASS muse-glimmer-1-5 in unrated section                            
+PASS gemini-helium has 3 price rows                                 3
+PASS helium USD standard 1.5/0.075/7.5                              (1.5, 0.075, 7.5)
+PASS muse-glimmer-1-5 has 2 price rows                              2
+PASS glimmer USD standard 0.30/0.04/1.20                            (0.3, 0.04, 1.2)
+PASS gemini-4-hydrogen is_latest=0                                  
+PASS gemini-4-hydrogen still scored                                 
+PASS glm-5.4 has exactly 1 price row (no zombie)                    1
+PASS glm-5.4 still unrated                                          
+PASS llm-stats has a single board date                              ['2026-12-20']
+PASS 55 models covered by llm-stats                                 55
+PASS no llm-stats row outside the board or for untracked ids        
+PASS llm-stats top-5 order matches the page                         ['claude-fable-5-2', 'claude-mythos-5-2', 'gemini-4-neon', 'gpt-6.3-astra', 'claude-opus-5-5']
+PASS deepseek-v4.1-flash aligned to -1017 (#25, 48.79)              (25, 48.79)
+PASS 1214 ranked #156 on llm-stats                                  156
+PASS Kimi K3.1 Pro still leads open weights                         kimi-k3.1-pro
+PASS DeepSeek V4.1 Flash now ahead of ERNIE 5.5 Flash               53.7 vs 53.0
+PASS Anthropic plans recorded                                       ['anthropic-claude-max', 'anthropic-claude-pro', 'anthropic-claude-ultra', 'zhipu-coding-plan-lite', 'zhipu-coding-plan-max', 'zhipu-coding-plan-pro']
+PASS scatter NaN unchanged vs 12/16                                 8 vs 8
+PASS scatter undefined unchanged vs 12/16                           9 vs 9
+PASS html <script> balanced                                         
+PASS html <div> balanced                                            
+PASS scatter lists new unrated models                               
+PASS scatter has all four OpenAI lines                              
+PASS scatter carries new date                                       
+PASS current dataset unchanged (56 scored)                          60 vs 60
+PASS default view = representative models                           
+PASS live segment carries the 12-20 stamp                           
+PASS no stale output path pointer                                   
+PASS title/subtitle carry no regional partition                     
+PASS 12/20 read-the-table note present                              
+PASS 12/20 change-log entry present (exactly once)                  1
+PASS archived vals.ai note recorded                                 
+PASS no 12/16 board claims left in POS                              
+PASS effort ladders: 24 models                                      24
+PASS ladders: one anchor, dy arithmetic, monotone-ready             []
+PASS every scored model has a per-task cost                         []
+PASS no non-positive cost                                           
+PASS helium measured per-task cost                                  
+PASS glimmer estimated per-task cost                                
+PASS new models not in effort_tiers                                 
+PASS models is 61                                                   
+PASS benchmarks is 365                                              
+PASS prices is 136                                                  
+PASS sources is 411                                                 
+PASS signals is 542                                                 
+PASS top score is Fable 5.2 = 64.6                                  64.6
+PASS GPT-6.3 Astra is rank 2 in composite                           gpt-6.3-astra
+PASS Gemini 4 Neon is rank 3 in composite                           gemini-4-neon
+
+63 checks, 0 failed
