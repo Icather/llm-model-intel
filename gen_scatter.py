@@ -160,7 +160,7 @@ for r in rows:
         "hi": r["ci_high"],
         "n": r["n_sources"],
         "price": r["output_per_m"],
-        "cost": (TASK.get(r["mid"]) or {}).get("cny"),
+        "cost": ((TASK.get(r["mid"]) or {}).get("sub_cny") or (TASK.get(r["mid"]) or {}).get("cny")),
         "est": bool((TASK.get(r["mid"]) or {}).get("est", True)),
         "mm": bool(r["multimodal_in"]),
         "vendor": VENDOR_CN.get(r["vid"], r["vid"]),
@@ -176,14 +176,12 @@ with open(os.path.join(HERE, "history.json"), encoding="utf-8") as f:
 # all vendors). The subscription-amortised price for overseas models lives in the
 # master table's dedicated column -- say so here instead of silently re-basing x.
 hist_doc["meta"]["price_note"] = (
-    "横轴=单任务成本(¥/次)：完成一次 Artificial Analysis Intelligence Index 任务的实际花费，"
-    "取 AA intelligenceIndexCostPerTask（USD）×7.1。37 个模型为 AA 实测，16 个为推算（名字前带 ≈）。"
-    "历史代无当年实测，按同一 token 画像从其输出价推算。"
-    "挂牌价（¥/百万 token）仍在 tooltip 里给出，口径=API 按量标准价，境外美元按 7.1 折算。"
-    "促销价/优惠价不入图。"
-    "⚠️ 2026-11-21 起，境外模型在总表中另有一列「订阅折算价」= 挂牌价 × k（"
-    "Anthropic Max 20x k≈2.5%、OpenAI Pro 200 k≈6.3%、Google Ultra 20x k≈5.8%，即满额度下的边际成本），"
-    "该口径**未**用于本图横轴——因为它只对「额度用满」成立，与境内按量价混排会误导。两者不可直接比较。"
+    "横轴=单任务成本(¥/次)：一次 Artificial Analysis Intelligence Index 任务的花费。"
+    "**2026-12-23 起，Anthropic / OpenAI / Google 按订阅口径**：订阅等效单任务成本 = AA 实测单任务成本 × d，"
+    "d＝月费 ÷ 该套餐月 token 额度的 API 等值（token 额度取 tokenews / AI Plan Diff 实测推算，见总表「订阅套餐」表；用满额度才成立）。"
+    "其余厂商仍为 API 按量口径（AA 实测/推算）。两种口径混排仅示意量级，不可当精确对比。"
+    "挂牌价（¥/百万 token）仍在 tooltip 里给出，口径=API 按量标准价，境外美元按 7.1 折算；促销价不入图。"
+    "历史代（空心点）为按输出价推算的估算值。"
 )
 
 hist = []
@@ -350,7 +348,7 @@ const chart = new Chart(ctx, {
     devicePixelRatio: window.devicePixelRatio || 1,
     scales: {
       x: { type:'logarithmic',
-        title:{ display:true, text:'单任务成本 ¥/任务（对数；AA 指数一次任务）', color:'#b8b8c8' },
+        title:{ display:true, text:'单任务成本 ¥/任务（对数；AA 一次任务；Anthropic/OpenAI/Google=订阅折算）', color:'#b8b8c8' },
         // the cost axis spans ~3 decades; Chart.js otherwise emits a tick per minor
         // step and the labels collide into "7050 8060". Keep a clean 1/2/5 ladder.
         afterBuildTicks: (ax)=>{
