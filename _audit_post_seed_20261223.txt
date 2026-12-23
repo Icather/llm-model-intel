@@ -1,0 +1,28 @@
+integrity audit  |  db=D:\workbuddy工作区\电脑调试与tailnet\model_intel\llm_intel.db
+                 |  baseline=D:\workbuddy工作区\电脑调试与tailnet\model_intel\baseline.json
+
+  ERROR 244  missing_rows
+  WARN   22  untraceable_benchmarks
+  WARN    4  undated_benchmarks
+  WARN   19  ignored_single_observation_boards
+
+
+[ERROR] missing_rows  (244)
+    in baseline but never seeded into DB
+     {"model_id": "claude-opus-5-6", "leaderboard": "llm-stats-Overall", "metric": "ts_overall"}
+     {"model_id": "claude-opus-5-6", "leaderboard": "llm-stats-Reasoning", "metric": "ts_reasoning"}
+     {"model_id": "claude-opus-5-6", "leaderboard": "llm-stats-Coding", "metric": "ts_coding"}
+     {"model_id": "claude-opus-5-6", "leaderboard": "llm-stats-Agent", "metric": "ts_agent"}
+     {"model_id": "claude-fable-5-2", "leaderboard": "llm-stats-Overall", "metric": "ts_overall"}
+     {"model_id": "claude-fable-5-2", "leaderboard": "llm-stats-Reasoning", "metric": "ts_reasoning"}
+     {"model_id": "claude-fable-5-2", "leaderboard": "llm-stats-Coding", "metric": "ts_coding"}
+     {"model_id": "claude-fable-5-2", "leaderboard": "llm-stats-Agent", "metric": "ts_agent"}
+     {"model_id": "gpt-ada", "leaderboard": "llm-stats-Overall", "metric": "ts_overall"}
+     {"model_id": "gpt-ada", "leaderboard": "llm-stats-Reasoning", "metric": "ts_reasoning"}
+     {"model_id": "gpt-ada", "leaderboard": "llm-stats-Coding", "metric": "ts_coding"}
+     {"model_id": "gpt-ada", "leaderboard": "llm-stats-Agent", "metric": "ts_agent"}
+    ... and 232 more (use --verbose to list all)
+
+(WARN categories are known/expected conditions; run with --verbose to list them)
+
+244 ERROR finding(s): composite scores or durable data are affected. Fix before trusting a ranking.

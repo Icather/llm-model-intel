@@ -7,11 +7,11 @@
   "tin": 300000,
   "tout": 90000,
   "scale_k": 3.1495,
-  "n_measured": 42,
-  "n_estimated": 17,
+  "n_measured": 45,
+  "n_estimated": 18,
   "proxy_rule": "an unmeasured model sold at exactly the same input/output price as a measured sibling inherits that sibling's measured per-task cost",
   "median_ratio_before_scale": 0.3175,
-  "note": "per-task cost cannot be predicted from list price: measured cost / output price spans ~50x across the measured pool, so `est` rows are a placeholder, not a substitute. They are marked in the chart. ｜ 2026-12-02 重算：Gemini 4 Carbon / Argon 的挂牌价自 12-01 起翻倍（$2/$10→$4/$20），AA 报告的每任务 token 用量不变 → 每任务成本按 ×2 重算（src 标 `aa-model-page@4-20`）。 ｜ 2026-12-06 新增：MiniMax M4（$1.737 / max）、Qwen4-35B-A3B（$0.552 / high）、GLM-5.4（$5.082 / max），均为 AA 模型页实测值，非推算。 ｜ 2026-12-13: GPT-6.3 Astra (medium, $1.0136) / Muse Ember 1.1 (max, $0.0773) added; Muse Ember 1.1 is the cheapest measured per-task cost in the pool. ｜ 2026-12-16: DeepSeek V4.1 Flash 1214 added (AA measured $0.8575 per task at max tier; AA currently lists only the max tier for 1214 -> task_cost.json only, no effort_tiers rungs; the 1017 per-task entry under deepseek-v4.1-flash is kept as the historical row). ｜ 2026-12-20: Gemini Helium (AA measured $2.2802 per task at default high tier; xhigh $3.800), Muse Glimmer 1.5 (AA listing xhigh only and no cost-per-task -> estimated from $0.30/$1.20 list, marked est) added."
+  "note": "per-task cost cannot be predicted from list price: measured cost / output price spans ~50x across the measured pool, so `est` rows are a placeholder, not a substitute. They are marked in the chart. ｜ 2026-12-02 重算：Gemini 4 Carbon / Argon 的挂牌价自 12-01 起翻倍（$2/$10→$4/$20），AA 报告的每任务 token 用量不变 → 每任务成本按 ×2 重算（src 标 `aa-model-page@4-20`）。 ｜ 2026-12-06 新增：MiniMax M4（$1.737 / max）、Qwen4-35B-A3B（$0.552 / high）、GLM-5.4（$5.082 / max），均为 AA 模型页实测值，非推算。 ｜ 2026-12-13: GPT-6.3 Astra (medium, $1.0136) / Muse Ember 1.1 (max, $0.0773) added; Muse Ember 1.1 is the cheapest measured per-task cost in the pool. ｜ 2026-12-16: DeepSeek V4.1 Flash 1214 added (AA measured $0.8575 per task at max tier; AA currently lists only the max tier for 1214 -> task_cost.json only, no effort_tiers rungs; the 1017 per-task entry under deepseek-v4.1-flash is kept as the historical row). ｜ 2026-12-20: Gemini Helium (AA measured $2.2802 per task at default high tier; xhigh $3.800), Muse Glimmer 1.5 (AA listing xhigh only and no cost-per-task -> estimated from $0.30/$1.20 list, marked est) added. 2026-12-23: +4 rows (claude-opus-5-6 / claude-sonnet-5-6 / kimi-k3.2-flash measured on AA; gpt-6.2-cyber estimated by the standard token profile at $40/$200 — AA has no page). gpt-ada has a composite score but NO public price -> deliberately no task_cost row and not plotted."
  },
  "models": {
   "claude-opus-5-5": {
@@ -426,6 +426,34 @@
    "effort": "xhigh",
    "src": "estimated",
    "est": true
+  },
+  "claude-opus-5-6": {
+   "cny": 11.519,
+   "usd": 1.6224370061720166,
+   "effort": "medium",
+   "src": "aa-model-page",
+   "est": false
+  },
+  "claude-sonnet-5-6": {
+   "cny": 5.261,
+   "usd": 0.7409643101756117,
+   "effort": "medium",
+   "src": "aa-model-page",
+   "est": false
+  },
+  "gpt-6.2-cyber": {
+   "cny": 670.843,
+   "usd": 94.485,
+   "effort": null,
+   "src": "estimated",
+   "est": true
+  },
+  "kimi-k3.2-flash": {
+   "cny": 10.951,
+   "usd": 1.5424642104972146,
+   "effort": "max",
+   "src": "aa-model-page",
+   "est": false
   }
  }
 }

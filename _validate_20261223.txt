@@ -1,0 +1,92 @@
+PASS numbered rows == composite_scores                              62 vs 62
+PASS composite count is 62                                          62
+PASS no NaN / None in the live segment                              
+PASS ranking table rows all have the same column count              [15]
+PASS bold markers balanced on every line                            []
+PASS claude-opus-5-6 in pool (anthropic)                            ('anthropic', 0, 'Proprietary', 1)
+PASS claude-opus-5-6 open_weights=0 lic=Proprietary                 
+PASS claude-opus-5-6 is_latest=1                                    
+PASS claude-sonnet-5-6 in pool (anthropic)                          ('anthropic', 0, 'Proprietary', 1)
+PASS claude-sonnet-5-6 open_weights=0 lic=Proprietary               
+PASS claude-sonnet-5-6 is_latest=1                                  
+PASS gpt-6.2-cyber in pool (openai)                                 ('openai', 0, 'Proprietary', 1)
+PASS gpt-6.2-cyber open_weights=0 lic=Proprietary                   
+PASS gpt-6.2-cyber is_latest=1                                      
+PASS gpt-ada in pool (openai)                                       ('openai', 0, 'Proprietary', 1)
+PASS gpt-ada open_weights=0 lic=Proprietary                         
+PASS gpt-ada is_latest=1                                            
+PASS kimi-k3.2-flash in pool (moonshot)                             ('moonshot', 0, None, 1)
+PASS kimi-k3.2-flash open_weights=0 lic=None                        
+PASS kimi-k3.2-flash is_latest=1                                    
+PASS opus/sonnet 5.6 scored                                         
+PASS gpt-6.2-cyber scored                                           
+PASS gpt-ada scored                                                 
+PASS kimi-k3.2-flash unscored                                       
+PASS kimi-k3.2-flash in unrated section                             
+PASS claude-opus-5-6 has a POS entry (not notes fallback)           
+PASS claude-sonnet-5-6 has a POS entry (not notes fallback)         
+PASS gpt-ada has a POS entry (not notes fallback)                   
+PASS gpt-6.2-cyber has a POS entry (not notes fallback)             
+PASS claude-opus-5-6 has 3 price rows                               3
+PASS opus 5.6 USD standard 4/0.2/20                                 (4.0, 0.2, 20.0)
+PASS claude-sonnet-5-6 has 3 price rows                             
+PASS sonnet 5.6 USD standard 2/0.2/10                               (2.0, 0.2, 10.0)
+PASS gpt-6.2-cyber has 2 price rows                                 
+PASS cyber USD standard 40/2/200                                    (40.0, 2.0, 200.0)
+PASS gpt-ada has 0 price rows (no public price)                     
+PASS kimi-k3.2-flash has 1 price row                                
+PASS kimi K3.2 Flash CNY standard 2/0.04/8                          (2.0, 0.04, 8.0)
+PASS claude-opus-5-5 is_latest=0                                    
+PASS claude-opus-5-5 still scored                                   
+PASS claude-sonnet-5-5 is_latest=0                                  
+PASS claude-sonnet-5-5 still scored                                 
+PASS llm-stats has a single board date                              ['2026-12-23']
+PASS 61 models covered by llm-stats                                 61
+PASS no llm-stats row outside the board or for untracked ids        
+PASS llm-stats top-5 order matches the page                         ['claude-opus-5-6', 'claude-fable-5-2', 'gpt-ada', 'claude-mythos-5-2', 'claude-opus-5-5']
+PASS deepseek-v4.1-flash aligned to -1017 (#30, 48.28)              (30, 48.28)
+PASS 1214 ranked #165 on llm-stats                                  165
+PASS helium now on board (50.08)                                    (50.08,)
+PASS glimmer now on board (40.46)                                   (40.46,)
+PASS Kimi K3.1 Pro still leads open weights                         kimi-k3.1-pro
+PASS Anthropic plans recorded                                       ['anthropic-claude-max', 'anthropic-claude-pro', 'anthropic-claude-ultra', 'zhipu-coding-plan-lite', 'zhipu-coding-plan-max', 'zhipu-coding-plan-pro']
+PASS scatter NaN unchanged vs 12/20                                 8 vs 8
+PASS scatter undefined unchanged vs 12/20                           9 vs 9
+PASS html <script> balanced                                         
+PASS html <div> balanced                                            
+PASS scatter footnote lists GPT-Ada (scored but unpriced)           
+PASS scatter has all four OpenAI lines                              
+PASS scatter carries new date                                       
+PASS current dataset +5 (56 priced -> 61 priced)                    65 vs 60
+PASS default view = representative models                           
+PASS new anthropic reps present                                     
+PASS live segment carries the 12-23 stamp                           
+PASS no stale output path pointer                                   
+PASS title/subtitle carry no regional partition                     
+PASS 12/23 read-the-table note present                              
+PASS 12/23 change-log entry present (exactly once)                  1
+PASS archived vals.ai note recorded                                 
+PASS no 12/20 board claims left in POS                              
+PASS effort ladders: 26 models                                      26
+PASS ladders: one anchor, dy arithmetic, monotone-ready             []
+PASS every scored+priced model has a per-task cost                  []
+PASS gpt-ada deliberately has no per-task cost                      
+PASS no non-positive cost                                           
+PASS opus 5.6 measured per-task cost (medium 1.6224)                
+PASS sonnet 5.6 measured per-task cost (medium 0.7410)              
+PASS kimi k3.2 flash measured per-task cost (max 1.5425)            
+PASS cyber estimated per-task cost                                  
+PASS new models effort tiers added                                  
+PASS gpt-ada / cyber / kimi not in effort_tiers                     
+PASS models is 66                                                   
+PASS benchmarks is 390                                              
+PASS prices is 145                                                  
+PASS sources is 426                                                 
+PASS signals is 558                                                 
+PASS top score is Fable 5.2 = 63.5                                  63.5
+PASS Claude Opus 5.6 is rank 2                                      claude-opus-5-6
+PASS GPT-Ada is rank 3                                              gpt-ada
+PASS muse-ember-1.1 dropped to 43.5                                 43.5
+PASS deepseek-v4.1-flash-1214 rose to 39.1                          
+
+90 checks, 0 failed

@@ -1055,6 +1055,122 @@
      "anchor": false
     }
    ]
+  },
+  "claude-opus-5-6": {
+   "aa_name": "Claude Opus 5.6",
+   "aa_slug": "claude-opus-5-6",
+   "aa_default": "medium",
+   "anchor": "medium",
+   "tiers": [
+    {
+     "effort": "low",
+     "level": 20,
+     "aa": 58.707,
+     "dy": -0.205,
+     "xmul": 0.8895,
+     "out_tok": null,
+     "cost_per_task": 1.4432,
+     "anchor": false
+    },
+    {
+     "effort": "medium",
+     "level": 30,
+     "aa": 58.912,
+     "dy": 0.0,
+     "xmul": 1.0,
+     "out_tok": null,
+     "cost_per_task": 1.6224,
+     "anchor": true
+    },
+    {
+     "effort": "high",
+     "level": 40,
+     "aa": 61.202,
+     "dy": 2.29,
+     "xmul": 1.355,
+     "out_tok": null,
+     "cost_per_task": 2.1985,
+     "anchor": false
+    },
+    {
+     "effort": "xhigh",
+     "level": 50,
+     "aa": 61.985,
+     "dy": 3.073,
+     "xmul": 2.1431,
+     "out_tok": null,
+     "cost_per_task": 3.4771,
+     "anchor": false
+    },
+    {
+     "effort": "max",
+     "level": 60,
+     "aa": 64.822,
+     "dy": 5.91,
+     "xmul": 7.1237,
+     "out_tok": null,
+     "cost_per_task": 11.5578,
+     "anchor": false
+    }
+   ]
+  },
+  "claude-sonnet-5-6": {
+   "aa_name": "Claude Sonnet 5.6",
+   "aa_slug": "claude-sonnet-5-6",
+   "aa_default": "medium",
+   "anchor": "medium",
+   "tiers": [
+    {
+     "effort": "low",
+     "level": 20,
+     "aa": 45.924,
+     "dy": -3.142,
+     "xmul": 0.7506,
+     "out_tok": null,
+     "cost_per_task": 0.5562,
+     "anchor": false
+    },
+    {
+     "effort": "medium",
+     "level": 30,
+     "aa": 49.066,
+     "dy": 0.0,
+     "xmul": 1.0,
+     "out_tok": null,
+     "cost_per_task": 0.741,
+     "anchor": true
+    },
+    {
+     "effort": "high",
+     "level": 40,
+     "aa": 54.25,
+     "dy": 5.184,
+     "xmul": 1.9226,
+     "out_tok": null,
+     "cost_per_task": 1.4246,
+     "anchor": false
+    },
+    {
+     "effort": "xhigh",
+     "level": 50,
+     "aa": 57.398,
+     "dy": 8.332,
+     "xmul": 3.818,
+     "out_tok": null,
+     "cost_per_task": 2.829,
+     "anchor": false
+    },
+    {
+     "effort": "max",
+     "level": 60,
+     "aa": 59.14,
+     "dy": 10.074,
+     "xmul": 10.6432,
+     "out_tok": null,
+     "cost_per_task": 7.8862,
+     "anchor": false
+    }
+   ]
   }
  }
 }

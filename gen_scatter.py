@@ -65,8 +65,8 @@ def hist_task_cost(price_cny):
     return (_TIN * (price_cny * 0.25) + _TOUT * price_cny) / 1e6 * _K
 
 TPL = os.path.join(HERE, "scatter_tpl.html")
-OUT = os.path.join(HERE, "scatter_20261220.html")
-DATE = "2026-12-20"
+OUT = os.path.join(HERE, "scatter_20261223.html")
+DATE = "2026-12-23"
 
 # vendor_id -> canonical Chinese name used in history.json + color map
 VENDOR_CN = {
@@ -118,7 +118,8 @@ LEFT JOIN prices p ON p.id = (
              CASE scenario WHEN 'standard' THEN 0 WHEN 'estimated' THEN 1
                            WHEN 'promo' THEN 2 ELSE 3 END,
              captured_at DESC, id DESC LIMIT 1)
-WHERE m.id NOT IN (SELECT model_id FROM composite_scores)
+WHERE (m.id NOT IN (SELECT model_id FROM composite_scores))
+   OR NOT EXISTS (SELECT 1 FROM prices pz WHERE pz.model_id = m.id)
 ORDER BY m.release_date DESC, m.name
 """).fetchall()
 con.close()
@@ -128,12 +129,12 @@ con.close()
 # OpenAI is the documented exception: all four of its lines (Astra / Sol / Terra /
 # Luna) stay visible by default, per user instruction.
 REPRESENTATIVE = {
-    "anthropic": ["claude-opus-5-5", "claude-fable-5-2", "claude-mythos-5-2",
-                  "claude-sonnet-5-5", "claude-haiku-5-5"],
+    "anthropic": ["claude-opus-5-6", "claude-fable-5-2", "claude-mythos-5-2",
+                  "claude-sonnet-5-6", "claude-haiku-5-5"],
     "openai": ["gpt-6.3-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna"],
-    "google": ["gemini-4-neon", "gemini-4-carbon", "gemini-4-hydrogen"],
+    "google": ["gemini-4-neon", "gemini-4-carbon", "gemini-helium"],
     "xai": ["grok-4.7"],
-    "meta": ["muse-wonder", "muse-spark-1-3", "muse-ember-1.1"],
+    "meta": ["muse-wonder", "muse-spark-1-3", "muse-ember-1.1", "muse-glimmer-1-5"],
     "zhipu": ["glm-5.3", "glm-5.3-flash"],
     "alibaba": ["qwen4-max", "qwen4-35b-a3b", "qwen3.8-max", "qwen3.8-flash-next"],
     "tencent": ["hy4-flash", "hy3"],
@@ -937,8 +938,8 @@ if unrated:
     UNRATED_HTML = (
         '<div class="card" style="margin-top:14px">'
         '<div class="sub" style="margin:0 0 6px"><b>待评级</b>'
-        '｜以下模型已入库并已定价，但<b>尚无任何第三方独立评测收录</b>，'
-        '没有可信的能力分，因此<b>不出现在上方散点图中</b>（放进图里会等于编造纵轴）。'
+        '｜以下模型<b>尚无第三方独立评测收录</b>（待评级），或<b>有第三方分但未公布公开定价</b>（如 GPT-Ada），'
+        '因此<b>不出现在上方散点图中</b>（放进图里会等于编造纵轴或编造横轴）。'
         '待 llm-stats / vals.ai / AA 覆盖后自动补入。</div>'
         '<ul style="margin:0;padding-left:20px;line-height:1.9">'
         + "".join(_items) + '</ul></div>')
