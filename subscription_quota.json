@@ -1,9 +1,9 @@
 {
  "_meta": {
-  "captured_at": "2026-12-23",
-  "source": "https://tokenews.xyz/data/explorer.json (Real API Pricing, MIT; generatedAt 2026-12-02, siteUpdatedAt 2026-12-22)",
+  "captured_at": "2026-12-27",
+  "source": "https://tokenews.xyz/data/explorer.json (Real API Pricing, MIT; generatedAt 2026-12-02, siteUpdatedAt 2026-12-26)",
   "formula": "真实混合单价 = 订阅价 ÷ 用户实际能用到的月 token；d = 月费 ÷ API等值 = real_usd_per_mtok ÷ list_blended_usd_per_mtok",
-  "notes": "token 额度全部为第三方实测/推算（厂商不公布）；monthly_yi 单位为亿 token，含缓存读取。confidence: high/medium/low；data_date 为样本日期。entry_plan = 该模型可用套餐中月费最低档。",
+  "notes": "token 额度全部为第三方实测/推算（厂商不公布）；monthly_yi 单位为亿 token，含缓存读取。confidence: high/medium/low；data_date 为样本日期。entry_plan = 该模型可用套餐中月费最低档。2026-12-27 刷新：Google 各档样本更新（Neon Ultra 20x 转为 12-05~12-19 高置信样本、Gemini Helium 新增 AI Pro 直接样本）；Anthropic/OpenAI 无变化。",
   "plans": [
    {
     "plan_id": "anthropic-pro",
@@ -35,7 +35,7 @@
     "vendor_id": "google",
     "fee_usd": 19.99,
     "fee_cny": 141.93,
-    "n_points": 4
+    "n_points": 5
    },
    {
     "plan_id": "google-ai-ultra5x",
@@ -43,7 +43,7 @@
     "vendor_id": "google",
     "fee_usd": 99.99,
     "fee_cny": 709.93,
-    "n_points": 4
+    "n_points": 5
    },
    {
     "plan_id": "google-ai-ultra20x",
@@ -51,7 +51,7 @@
     "vendor_id": "google",
     "fee_usd": 199.99,
     "fee_cny": 1419.93,
-    "n_points": 4
+    "n_points": 5
    },
    {
     "plan_id": "openai-plus",
@@ -501,6 +501,21 @@
    "plan_ref": "google_ai_pro_us"
   },
   {
+   "plan_id": "google-ai-pro",
+   "plan_name": "Google AI Pro",
+   "vendor_id": "google",
+   "fee_usd": 19.99,
+   "model_id": "gemini-helium",
+   "monthly_yi": 14.2,
+   "monthly_tokens": 1420485041,
+   "real_usd_per_mtok": 0.01407,
+   "d": 0.05686,
+   "confidence": "low",
+   "data_date": "2026-12-19",
+   "workload": "gemini",
+   "plan_ref": "google_ai_pro_estimate"
+  },
+  {
    "plan_id": "google-ai-ultra20x",
    "plan_name": "Google AI Ultra 20x",
    "vendor_id": "google",
@@ -521,12 +536,12 @@
    "vendor_id": "google",
    "fee_usd": 199.99,
    "model_id": "gemini-4-carbon",
-   "monthly_yi": 106.16,
-   "monthly_tokens": 10616250000,
-   "real_usd_per_mtok": 0.01884,
-   "d": 0.02854,
+   "monthly_yi": 138.52,
+   "monthly_tokens": 13851712224,
+   "real_usd_per_mtok": 0.01444,
+   "d": 0.02188,
    "confidence": "low",
-   "data_date": "2026-11-25",
+   "data_date": "2026-12-19",
    "workload": "gemini",
    "plan_ref": "google_ai_ultra_20x_estimate"
   },
@@ -536,12 +551,12 @@
    "vendor_id": "google",
    "fee_usd": 199.99,
    "model_id": "gemini-4-hydrogen",
-   "monthly_yi": 283.1,
-   "monthly_tokens": 28310000000,
-   "real_usd_per_mtok": 0.00706,
-   "d": 0.02854,
+   "monthly_yi": 369.38,
+   "monthly_tokens": 36937899265,
+   "real_usd_per_mtok": 0.00541,
+   "d": 0.02188,
    "confidence": "low",
-   "data_date": "2026-11-25",
+   "data_date": "2026-12-19",
    "workload": "gemini",
    "plan_ref": "google_ai_ultra_20x_estimate"
   },
@@ -551,14 +566,29 @@
    "vendor_id": "google",
    "fee_usd": 199.99,
    "model_id": "gemini-4-neon",
-   "monthly_yi": 141.55,
-   "monthly_tokens": 14155000000,
-   "real_usd_per_mtok": 0.01413,
-   "d": 0.0478,
-   "confidence": "medium",
-   "data_date": "2026-11-23~2026-11-25",
+   "monthly_yi": 184.69,
+   "monthly_tokens": 18468949632,
+   "real_usd_per_mtok": 0.01083,
+   "d": 0.02188,
+   "confidence": "high",
+   "data_date": "2026-12-05~2026-12-19",
    "workload": "gemini",
    "plan_ref": "google_ai_ultra_20x_us"
+  },
+  {
+   "plan_id": "google-ai-ultra20x",
+   "plan_name": "Google AI Ultra 20x",
+   "vendor_id": "google",
+   "fee_usd": 199.99,
+   "model_id": "gemini-helium",
+   "monthly_yi": 369.38,
+   "monthly_tokens": 36937899265,
+   "real_usd_per_mtok": 0.00541,
+   "d": 0.02188,
+   "confidence": "low",
+   "data_date": "2026-12-20",
+   "workload": "gemini",
+   "plan_ref": "google_ai_ultra_20x_estimate"
   },
   {
    "plan_id": "google-ai-ultra5x",
@@ -581,12 +611,12 @@
    "vendor_id": "google",
    "fee_usd": 99.99,
    "model_id": "gemini-4-carbon",
-   "monthly_yi": 32.49,
-   "monthly_tokens": 3249372212,
-   "real_usd_per_mtok": 0.03077,
-   "d": 0.04662,
+   "monthly_yi": 34.38,
+   "monthly_tokens": 3438361320,
+   "real_usd_per_mtok": 0.02908,
+   "d": 0.04406,
    "confidence": "low",
-   "data_date": "2026-12-05",
+   "data_date": "2026-12-19",
    "workload": "gemini",
    "plan_ref": "google_ai_ultra_5x_estimate"
   },
@@ -596,12 +626,12 @@
    "vendor_id": "google",
    "fee_usd": 99.99,
    "model_id": "gemini-4-hydrogen",
-   "monthly_yi": 86.65,
-   "monthly_tokens": 8664992564,
-   "real_usd_per_mtok": 0.01154,
-   "d": 0.04662,
+   "monthly_yi": 91.69,
+   "monthly_tokens": 9168963519,
+   "real_usd_per_mtok": 0.01091,
+   "d": 0.04406,
    "confidence": "low",
-   "data_date": "2026-12-05",
+   "data_date": "2026-12-19",
    "workload": "gemini",
    "plan_ref": "google_ai_ultra_5x_estimate"
   },
@@ -611,14 +641,29 @@
    "vendor_id": "google",
    "fee_usd": 99.99,
    "model_id": "gemini-4-neon",
-   "monthly_yi": 43.32,
-   "monthly_tokens": 4332496282,
-   "real_usd_per_mtok": 0.02308,
-   "d": 0.04662,
+   "monthly_yi": 45.84,
+   "monthly_tokens": 4584481760,
+   "real_usd_per_mtok": 0.02181,
+   "d": 0.04406,
    "confidence": "high",
-   "data_date": "2026-11-23~2026-12-05",
+   "data_date": "2026-12-05~2026-12-19",
    "workload": "gemini",
    "plan_ref": "google_ai_ultra_5x_us"
+  },
+  {
+   "plan_id": "google-ai-ultra5x",
+   "plan_name": "Google AI Ultra 5x",
+   "vendor_id": "google",
+   "fee_usd": 99.99,
+   "model_id": "gemini-helium",
+   "monthly_yi": 91.69,
+   "monthly_tokens": 9168963519,
+   "real_usd_per_mtok": 0.01091,
+   "d": 0.04406,
+   "confidence": "low",
+   "data_date": "2026-12-19",
+   "workload": "gemini",
+   "plan_ref": "google_ai_ultra_5x_estimate"
   },
   {
    "plan_id": "openai-plus",
@@ -1141,11 +1186,11 @@
    "plan_id": "google-ai-ultra5x",
    "plan_name": "Google AI Ultra 5x",
    "fee_usd": 99.99,
-   "monthly_yi": 32.49,
-   "real_usd_per_mtok": 0.03077,
-   "d": 0.04662,
+   "monthly_yi": 34.38,
+   "real_usd_per_mtok": 0.02908,
+   "d": 0.04406,
    "confidence": "low",
-   "data_date": "2026-12-05"
+   "data_date": "2026-12-19"
   },
   "gemini-4-hydrogen": {
    "plan_id": "google-ai-pro",
@@ -1166,6 +1211,16 @@
    "d": 0.05686,
    "confidence": "medium",
    "data_date": "2026-11-20~2026-12-03"
+  },
+  "gemini-helium": {
+   "plan_id": "google-ai-pro",
+   "plan_name": "Google AI Pro",
+   "fee_usd": 19.99,
+   "monthly_yi": 14.2,
+   "real_usd_per_mtok": 0.01407,
+   "d": 0.05686,
+   "confidence": "low",
+   "data_date": "2026-12-19"
   },
   "gpt-5.6-sol": {
    "plan_id": "openai-plus",
