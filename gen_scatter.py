@@ -65,8 +65,8 @@ def hist_task_cost(price_cny):
     return (_TIN * (price_cny * 0.25) + _TOUT * price_cny) / 1e6 * _K
 
 TPL = os.path.join(HERE, "scatter_tpl.html")
-OUT = os.path.join(HERE, "scatter_20261227.html")
-DATE = "2026-12-27"
+OUT = os.path.join(HERE, "scatter_20261230.html")
+DATE = "2026-12-30"
 
 # vendor_id -> canonical Chinese name used in history.json + color map
 VENDOR_CN = {
