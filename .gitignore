@@ -49,10 +49,10 @@ _h4.js
 _harness2.js
 
 # ---------- deliverables: only the newest pair is tracked ----------
-master_table_2026*.md
-!master_table_20261230.md
-scatter_2026*.html
-!scatter_20261230.html
+master_table_20*.md
+!master_table_20270103.md
+scatter_20*.html
+!scatter_20270103.html
 
 # ---------- OS / editor ----------
 .DS_Store

@@ -1,12 +1,12 @@
 {
  "_meta": {
-  "source": "artificialanalysis.ai model pages (SSR payload), fetched 2026-11-22 (Gemini 4 Neon + GPT-6.1 Sol added 11/22) ; 2026-12-02: Carbon/Argon cost_per_task rebased x2 (12-01 list price step-up); xmul unchanged ; 2026-12-06: MiniMax M4 / Qwen4-35B-A3B added (GLM-5.4 kept out: still unrated, and AA lists a single effort for it) — AA lists a single effort level for each, so they are anchor-only (no ladder) ; 2026-12-13: GPT-6.3 Astra added (5 rungs; AA also lists a 'persistent' mode at level 70 / $18.53 per task -- a run mode, not an effort rung, excluded). Muse Ember 1.1 is anchor-only (AA lists a single effort) so it lives in task_cost.json only.",
+  "source": "artificialanalysis.ai model pages (SSR payload), fetched 2026-11-22 (Gemini 4 Neon + GPT-6.1 Sol added 11/22) ; 2026-12-02: Carbon/Argon cost_per_task rebased x2 (12-01 list price step-up); xmul unchanged ; 2026-12-06: MiniMax M4 / Qwen4-35B-A3B added (GLM-5.4 kept out: still unrated, and AA lists a single effort for it) — AA lists a single effort level for each, so they are anchor-only (no ladder) ; 2026-12-13: GPT-6.3 Astra added (5 rungs; AA also lists a 'persistent' mode at level 70 / $18.53 per task -- a run mode, not an effort rung, excluded). Muse Ember 1.1 is anchor-only (AA lists a single effort) so it lives in task_cost.json only.; 2027-01-03: grok-5-beta added (AA slug grok-5; 4 rungs low/medium/high/max, default medium; high 59.78 vs max 59.64 both ~60 but high cost $2.98 vs max $6.97); gemini-3-8-flash cost_per_task x2 (price $0.75/$3.75 -> $1.50/$7.50).",
   "index": "AA Intelligence Index (current build)",
   "anchor": "vendor default effort (AA release.defaultEffort)",
   "placement": "tier y = composite + (aa_tier - aa_anchor);  tier x = price * xmul",
   "xmul": "cost per intelligence-index task at that tier / same at anchor (AA intelligenceIndexCostPerTask.cost.total; fallback: output tokens per task)",
   "note": "delta-only translation: the AA index and this composite are not the same ruler, so only tier-to-tier differences are mapped, never absolute values.",
-  "mapped": 24,
+  "mapped": 27,
   "dropped_tiers": {
    "gemini-3-8-flash": [
     "low"
@@ -259,7 +259,7 @@
      "dy": 0.0,
      "xmul": 1.0,
      "out_tok": 82068,
-     "cost_per_task": 6.2586,
+     "cost_per_task": 12.5172,
      "anchor": true
     },
     {
@@ -269,7 +269,7 @@
      "dy": 0.77,
      "xmul": 1.241,
      "out_tok": 98939,
-     "cost_per_task": 7.766,
+     "cost_per_task": 15.532,
      "anchor": false
     }
    ]
@@ -1168,6 +1168,54 @@
      "xmul": 10.6432,
      "out_tok": null,
      "cost_per_task": 7.8862,
+     "anchor": false
+    }
+   ]
+  },
+  "grok-5-beta": {
+   "aa_name": "Grok 5",
+   "aa_slug": "grok-5",
+   "aa_default": "medium",
+   "anchor": "medium",
+   "tiers": [
+    {
+     "effort": "low",
+     "level": 20,
+     "aa": 47.7188989529773,
+     "dy": -9.0506,
+     "xmul": 0.2681,
+     "out_tok": null,
+     "cost_per_task": 0.4717,
+     "anchor": false
+    },
+    {
+     "effort": "medium",
+     "level": 30,
+     "aa": 56.7695362644906,
+     "dy": 0.0,
+     "xmul": 1.0,
+     "out_tok": null,
+     "cost_per_task": 1.7594,
+     "anchor": true
+    },
+    {
+     "effort": "high",
+     "level": 40,
+     "aa": 59.7771491570772,
+     "dy": 3.0076,
+     "xmul": 1.6932,
+     "out_tok": null,
+     "cost_per_task": 2.9791,
+     "anchor": false
+    },
+    {
+     "effort": "max",
+     "level": 60,
+     "aa": 59.6375163284732,
+     "dy": 2.868,
+     "xmul": 3.9589,
+     "out_tok": null,
+     "cost_per_task": 6.9655,
      "anchor": false
     }
    ]

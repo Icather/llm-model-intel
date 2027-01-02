@@ -65,8 +65,8 @@ def hist_task_cost(price_cny):
     return (_TIN * (price_cny * 0.25) + _TOUT * price_cny) / 1e6 * _K
 
 TPL = os.path.join(HERE, "scatter_tpl.html")
-OUT = os.path.join(HERE, "scatter_20261230.html")
-DATE = "2026-12-30"
+OUT = os.path.join(HERE, "scatter_20270103.html")
+DATE = "2027-01-03"
 
 # vendor_id -> canonical Chinese name used in history.json + color map
 VENDOR_CN = {
@@ -133,7 +133,7 @@ REPRESENTATIVE = {
                   "claude-sonnet-5-6", "claude-haiku-5-5"],
     "openai": ["gpt-6.3-astra", "gpt-6.2-sol", "gpt-6.1-terra", "gpt-6-luna"],
     "google": ["gemini-4-neon", "gemini-4-carbon", "gemini-helium"],
-    "xai": ["grok-4.7"],
+    "xai": ["grok-5-beta"],
     "meta": ["muse-wonder", "muse-spark-1-3", "muse-ember-1.1", "muse-glimmer-1-5"],
     "zhipu": ["glm-5.3", "glm-5.3-flash"],
     "alibaba": ["qwen4-max", "qwen4-35b-a3b", "qwen3.8-max", "qwen3.8-flash-next"],
